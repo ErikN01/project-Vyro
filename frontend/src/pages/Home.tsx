@@ -1,0 +1,49 @@
+import { Link } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import './Home.css';
+
+const Home = () => {
+  const { user } = useAuth();
+
+  return (
+    <div className="home">
+      <div className="hero">
+        <h1>Get Rewarded for Your Fitness Journey</h1>
+        <p className="subtitle">
+          Complete challenges and follow progression plans to earn gift cards, points, and badges!
+        </p>
+        {!user ? (
+          <div className="cta-buttons">
+            <Link to="/register" className="btn btn-primary">Get Started</Link>
+            <Link to="/login" className="btn btn-secondary">Login</Link>
+          </div>
+        ) : (
+          <div className="cta-buttons">
+            <Link to="/dashboard" className="btn btn-primary">Go to Dashboard</Link>
+          </div>
+        )}
+      </div>
+
+      <div className="features">
+        <div className="feature-card">
+          <div className="feature-icon">🎯</div>
+          <h3>Challenges</h3>
+          <p>Take on fitness challenges like running 10km and earn rewards like gift cards!</p>
+        </div>
+        <div className="feature-card">
+          <div className="feature-icon">📈</div>
+          <h3>Shop</h3>
+          <p>Explore our shop for amazing rewards.</p>
+        </div>
+        <div className="feature-card">
+          <div className="feature-icon">🏆</div>
+          <h3>Rewards</h3>
+          <p>Earn points, gift cards, and badges as you complete challenges and reach goals.</p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Home;
+
