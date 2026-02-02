@@ -1,8 +1,3 @@
-# Images Folder
+# Images
 
-Place your background image here and name it `runner-background.jpg` (or update the CSS to match your filename).
-
-Supported formats: JPG, PNG, WebP
-
-Recommended size: 1920x1080 or larger for best quality
-
+Put background images here (e.g. runner-background.jpg). JPG, PNG or WebP. Around 1920x1080 works well.
