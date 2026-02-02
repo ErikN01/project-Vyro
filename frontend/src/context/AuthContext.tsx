@@ -1,6 +1,30 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import axios from 'axios';
 
+const apiBase = import.meta.env.VITE_API_URL;
+if (apiBase) axios.defaults.baseURL = apiBase;
+
+axios.interceptors.request.use((config) => {
+  if (config.url?.startsWith('/api') && !config.headers.Authorization) {
+    const token = localStorage.getItem('token');
+    if (token) config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+axios.interceptors.response.use(
+  (res) => res,
+  (err) => {
+    if (err.response?.status === 401) {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      delete axios.defaults.headers.common['Authorization'];
+      window.dispatchEvent(new CustomEvent('auth:401'));
+    }
+    return Promise.reject(err);
+  }
+);
+
 interface User {
   id: string;
   email: string;
@@ -62,6 +86,16 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         });
     }
     setLoading(false);
+  }, []);
+
+  // When any request returns 401, clear auth state so UI shows logged out
+  useEffect(() => {
+    const on401 = () => {
+      setToken(null);
+      setUser(null);
+    };
+    window.addEventListener('auth:401', on401);
+    return () => window.removeEventListener('auth:401', on401);
   }, []);
 
   const login = async (email: string, password: string) => {

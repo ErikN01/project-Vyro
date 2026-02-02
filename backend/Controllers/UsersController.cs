@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MongoDB.Driver;
 using System.Security.Claims;
+using Vyro.Api.Helpers;
 using Vyro.Api.Models;
 
 namespace Vyro.Api.Controllers;
@@ -54,12 +55,18 @@ public class UsersController : ControllerBase
                 activeProgressionPlan = await ProgressionPlans.Find(p => p.Id == user.ActiveProgressionPlan).FirstOrDefaultAsync();
             }
 
+            var level = LevelHelper.GetLevelFromXp(user.Xp);
+            var emblem = LevelHelper.GetEmblemForLevel(level);
+
             return Ok(new
             {
                 id = user.Id,
                 email = user.Email,
                 name = user.Name,
                 points = user.Points,
+                xp = user.Xp,
+                level,
+                emblem,
                 role = user.Role,
                 activeChallenge = activeChallenge,
                 activeProgressionPlan = activeProgressionPlan,

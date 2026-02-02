@@ -51,6 +51,12 @@ A full-stack web application where users can complete fitness challenges and fol
 └── README.md
 ```
 
+## Deploy to production
+
+**Konkret sjekkliste:** Se **`DEPLOY_NOW.md`** – der står nøyaktig hva du skal gjøre (backend + frontend + MongoDB Atlas + SendGrid).
+
+---
+
 ## Setup Instructions
 
 ### Prerequisites

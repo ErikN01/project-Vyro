@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import './WaitlistAdmin.css';
+import { useAuth } from '../context/AuthContext';
 
 interface WaitlistEntry {
-  _id: string;
+  id: string;
   email: string;
   name?: string;
   source?: string;
@@ -17,14 +18,21 @@ interface WaitlistStats {
 }
 
 const WaitlistAdmin = () => {
+  const { user } = useAuth();
   const [entries, setEntries] = useState<WaitlistEntry[]>([]);
   const [stats, setStats] = useState<WaitlistStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
 
   useEffect(() => {
-    fetchData();
-  }, []);
+    // Only fetch data if user is admin
+    if (user?.role === 'admin') {
+      fetchData();
+    } else {
+      setLoading(false);
+    }
+  }, [user]);
 
   const fetchData = async () => {
     try {
@@ -41,8 +49,32 @@ const WaitlistAdmin = () => {
     }
   };
 
+  const deleteEntry = async (id: string) => {
+    if (!window.confirm('Remove this email from the waitlist?')) return;
+
+    try {
+      await axios.delete(`/api/waitlist/${id}`);
+      setMessage('Entry removed from waitlist');
+      // Refresh data after delete
+      fetchData();
+      setTimeout(() => setMessage(''), 3000);
+    } catch (err: any) {
+      setMessage(err.response?.data?.message || 'Failed to remove entry');
+      setTimeout(() => setMessage(''), 3000);
+    }
+  };
+
   if (loading) {
     return <div className="admin-loading">Loading waitlist data...</div>;
+  }
+
+  if (!user || user.role !== 'admin') {
+    return (
+      <div className="waitlist-admin">
+        <h1>Waitlist Overview</h1>
+        <p className="admin-error">Access denied. Admins only.</p>
+      </div>
+    );
   }
 
   if (error) {
@@ -52,6 +84,8 @@ const WaitlistAdmin = () => {
   return (
     <div className="waitlist-admin">
       <h1>Waitlist Overview</h1>
+
+      {message && <div className="admin-message success">{message}</div>}
       
       {stats && (
         <div className="stats-section">
@@ -87,15 +121,24 @@ const WaitlistAdmin = () => {
                 <th>Name</th>
                 <th>Source</th>
                 <th>Date</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody>
               {entries.map((entry) => (
-                <tr key={entry._id}>
+                <tr key={entry.id}>
                   <td>{entry.email}</td>
                   <td>{entry.name || '-'}</td>
                   <td>{entry.source || '-'}</td>
                   <td>{new Date(entry.createdAt).toLocaleDateString('en-US')}</td>
+                  <td>
+                    <button
+                      className="waitlist-remove-btn"
+                      onClick={() => deleteEntry(entry.id)}
+                    >
+                      Remove
+                    </button>
+                  </td>
                 </tr>
               ))}
             </tbody>

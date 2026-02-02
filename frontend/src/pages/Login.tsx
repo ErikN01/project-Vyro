@@ -55,6 +55,9 @@ const Login = () => {
               required
               placeholder="Enter your password"
             />
+            <p className="auth-forgot">
+              <Link to="/forgot-password">Forgot password?</Link>
+            </p>
           </div>
           
           <button type="submit" className="submit-btn" disabled={loading}>

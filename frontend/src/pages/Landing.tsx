@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import axios from 'axios';
 import './Landing.css';
 
@@ -89,21 +90,20 @@ const Landing = () => {
       <div className="features-section">
         <h2>What's waiting for you in Vyro?</h2>
         <div className="features-grid">
-          <div className="feature-item">
-            <div className="feature-icon">🎯</div>
-            <h3>Challenges</h3>
-            <p>Take on fitness challenges and earn rewards</p>
-          </div>
-          <div className="feature-item">
-            <div className="feature-icon">📈</div>
-            <h3>Progression</h3>
-            <p>Follow structured training and see your development</p>
-          </div>
-          <div className="feature-item">
-            <div className="feature-icon">🏆</div>
-            <h3>Rewards</h3>
-            <p>Earn gift cards, points and badges for your achievements</p>
-          </div>
+          <Link to="/challenges" className="feature-link">
+            <div className="feature-item">
+              <div className="feature-icon">🎯</div>
+              <h3>Challenges</h3>
+              <p>Take on fitness challenges and earn rewards</p>
+            </div>
+          </Link>
+          <Link to="/shop" className="feature-link">
+            <div className="feature-item">
+              <div className="feature-icon">🏆</div>
+              <h3>Rewards</h3>
+              <p>Earn gift cards, points and badges for your achievements</p>
+            </div>
+          </Link>
         </div>
       </div>
     </div>

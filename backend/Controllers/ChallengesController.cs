@@ -136,6 +136,12 @@ public class ChallengesController : ControllerBase
                 return NotFound(new { message = "Challenge not found" });
             }
 
+            // Exercise type must match the challenge (e.g. running challenge = running progress)
+            if (!string.Equals(progressDto.ExerciseType, challenge.ExerciseType, StringComparison.OrdinalIgnoreCase))
+            {
+                return BadRequest(new { message = $"Progress must be for the same exercise type as the challenge ({challenge.ExerciseType})." });
+            }
+
             // Create progress entry
             var progress = new UserProgress
             {
@@ -186,22 +192,15 @@ public class ChallengesController : ControllerBase
                     user.Points += points;
                 }
 
+                // XP for level/emblem (same as points or 100 per completion)
+                var xpGain = challenge.Reward.Type == "points" && challenge.Reward.Value is int xpVal
+                    ? xpVal
+                    : 100;
+                user.Xp += xpGain;
+
                 await Users.ReplaceOneAsync(u => u.Id == userId, user);
 
-                // Send email notification
-                try
-                {
-                    await _emailService.SendChallengeCompletedEmailAsync(
-                        user.Email, 
-                        user.Name, 
-                        challenge.Title, 
-                        challenge.Reward.Description
-                    );
-                }
-                catch
-                {
-                    // Don't fail if email fails
-                }
+                // Email notifications removed - only welcome email is sent
 
                 return Ok(new { message = "Challenge completed!", completed = true, reward = challenge.Reward });
             }

@@ -42,3 +42,11 @@ artifacts/
 *.rsuser
 *.suo
 
+# Secrets - DO NOT COMMIT
+.env
+.env.*
+appsettings.Production.json
+appsettings.Development.json
+appsettings.*.json
+!appsettings.json
+!appsettings.*.example.json

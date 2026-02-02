@@ -26,7 +26,7 @@ const Navbar = () => {
               {user?.role === 'admin' && (
                 <Link to="/admin">Admin</Link>
               )}
-              <span className="user-info">👤 {user.name} ({user.points} pts)</span>
+              <Link to="/profile" className="user-info">👤 {user.name} ({user.points} pts)</Link>
               <button onClick={handleLogout} className="logout-btn">Logout</button>
             </>
           ) : (

@@ -133,6 +133,12 @@ public class ProgressionController : ControllerBase
                 return NotFound(new { message = "Progression plan not found" });
             }
 
+            // Exercise type must match the plan
+            if (!string.Equals(progressDto.ExerciseType, plan.ExerciseType, StringComparison.OrdinalIgnoreCase))
+            {
+                return BadRequest(new { message = $"Progress must be for the same exercise type as the plan ({plan.ExerciseType})." });
+            }
+
             // Create progress entry
             var progress = new UserProgress
             {
@@ -176,12 +182,16 @@ public class ProgressionController : ControllerBase
 
             if (completedMilestones.Count > 0)
             {
-                // Give points for completed milestones
                 foreach (var milestone in completedMilestones)
                 {
                     if (milestone.Reward.Type == "points" && milestone.Reward.Value is int points)
                     {
                         user.Points += points;
+                        user.Xp += points;
+                    }
+                    else
+                    {
+                        user.Xp += 100;
                     }
                 }
 

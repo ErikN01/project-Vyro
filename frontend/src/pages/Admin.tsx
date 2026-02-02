@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import './Admin.css';
+import WaitlistAdmin from './WaitlistAdmin';
 
 interface Product {
   _id: string;
@@ -50,11 +51,12 @@ interface Stats {
 
 const Admin = () => {
   const { user } = useAuth();
-  const [activeTab, setActiveTab] = useState<'products' | 'challenges' | 'users' | 'stats'>('stats');
+  const [activeTab, setActiveTab] = useState<'products' | 'challenges' | 'users' | 'stats' | 'waitlist'>('stats');
   const [products, setProducts] = useState<Product[]>([]);
   const [challenges, setChallenges] = useState<Challenge[]>([]);
   const [users, setUsers] = useState<User[]>([]);
   const [stats, setStats] = useState<Stats | null>(null);
+  const [statsError, setStatsError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState('');
   const [editingUser, setEditingUser] = useState<User | null>(null);
@@ -88,11 +90,18 @@ const Admin = () => {
   };
 
   const fetchStats = async () => {
+    setStatsError(null);
     try {
       const response = await axios.get('/api/admin/stats');
       setStats(response.data);
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error fetching stats:', error);
+      const status = error.response?.status;
+      const msg = error.response?.data?.message;
+      if (status === 403) setStatsError('Access denied. You need admin privileges.');
+      else if (status === 401) setStatsError('Please log in again.');
+      else if (!error.response) setStatsError('Backend not reachable. Is it running on the correct port?');
+      else setStatsError(msg || 'Could not load statistics.');
     }
   };
 
@@ -293,28 +302,49 @@ const Admin = () => {
         >
           Users
         </button>
+        <button
+          className={activeTab === 'waitlist' ? 'active' : ''}
+          onClick={() => setActiveTab('waitlist')}
+        >
+          Waitlist
+        </button>
       </div>
 
       <div className="admin-content">
-        {activeTab === 'stats' && stats && (
-          <div className="stats-grid">
-            <div className="stat-card">
-              <h3>Total Users</h3>
-              <p className="stat-value">{stats.totalUsers}</p>
-            </div>
-            <div className="stat-card">
-              <h3>Total Products</h3>
-              <p className="stat-value">{stats.totalProducts}</p>
-            </div>
-            <div className="stat-card">
-              <h3>Total Challenges</h3>
-              <p className="stat-value">{stats.totalChallenges}</p>
-            </div>
-            <div className="stat-card">
-              <h3>Active Challenges</h3>
-              <p className="stat-value">{stats.activeChallenges}</p>
-            </div>
-          </div>
+        {activeTab === 'stats' && (
+          <>
+            {stats ? (
+              <div className="stats-grid">
+                <div className="stat-card">
+                  <h3>Total Users</h3>
+                  <p className="stat-value">{stats.totalUsers}</p>
+                </div>
+                <div className="stat-card">
+                  <h3>Total Products</h3>
+                  <p className="stat-value">{stats.totalProducts}</p>
+                </div>
+                <div className="stat-card">
+                  <h3>Total Challenges</h3>
+                  <p className="stat-value">{stats.totalChallenges}</p>
+                </div>
+                <div className="stat-card">
+                  <h3>Active Challenges</h3>
+                  <p className="stat-value">{stats.activeChallenges}</p>
+                </div>
+              </div>
+            ) : statsError ? (
+              <div className="admin-empty-state">
+                <p>{statsError}</p>
+                <p className="admin-empty-hint">Start the backend (e.g. <code>dotnet run</code> in the backend folder) and ensure you’re logged in as admin.</p>
+                <button type="button" className="btn-retry" onClick={fetchStats}>Retry</button>
+              </div>
+            ) : (
+              <div className="admin-empty-state">
+                <p>Loading statistics…</p>
+                <p className="admin-empty-hint">If this doesn’t update, check that the backend is running and you’re logged in as admin.</p>
+              </div>
+            )}
+          </>
         )}
 
         {activeTab === 'products' && (
@@ -323,6 +353,12 @@ const Admin = () => {
               <h2>Products ({products.length})</h2>
               <button className="btn-add" onClick={() => setShowProductModal(true)}>+ Add Product</button>
             </div>
+            {products.length === 0 ? (
+              <div className="admin-empty-state">
+                <p>No products yet.</p>
+                <p className="admin-empty-hint">Click “+ Add Product” to create one.</p>
+              </div>
+            ) : (
             <div className="items-grid">
               {products.map((product) => (
                 <div key={product._id} className="admin-item-card">
@@ -343,6 +379,7 @@ const Admin = () => {
                 </div>
               ))}
             </div>
+            )}
           </div>
         )}
 
@@ -352,6 +389,12 @@ const Admin = () => {
               <h2>Challenges ({challenges.length})</h2>
               <button className="btn-add" onClick={() => setShowChallengeModal(true)}>+ Add Challenge</button>
             </div>
+            {challenges.length === 0 ? (
+              <div className="admin-empty-state">
+                <p>No challenges yet.</p>
+                <p className="admin-empty-hint">Click “+ Add Challenge” to create one.</p>
+              </div>
+            ) : (
             <div className="items-grid">
               {challenges.map((challenge) => (
                 <div key={challenge._id} className="admin-item-card">
@@ -371,6 +414,7 @@ const Admin = () => {
                 </div>
               ))}
             </div>
+            )}
           </div>
         )}
 
@@ -379,6 +423,12 @@ const Admin = () => {
             <div className="list-header">
               <h2>Users ({users.length})</h2>
             </div>
+            {users.length === 0 ? (
+              <div className="admin-empty-state">
+                <p>No users in the system yet.</p>
+                <p className="admin-empty-hint">Users will appear here after they register.</p>
+              </div>
+            ) : (
             <table className="users-table">
               <thead>
                 <tr>
@@ -468,6 +518,7 @@ const Admin = () => {
                 ))}
               </tbody>
             </table>
+            )}
             
             {/* Edit User Modal */}
             {editingUser && (
@@ -506,6 +557,12 @@ const Admin = () => {
                 </div>
               </div>
             )}
+          </div>
+        )}
+
+        {activeTab === 'waitlist' && (
+          <div className="admin-list">
+            <WaitlistAdmin />
           </div>
         )}
       </div>

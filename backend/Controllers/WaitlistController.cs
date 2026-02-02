@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using MongoDB.Driver;
 using Vyro.Api.DTOs;
 using Vyro.Api.Models;
+using Vyro.Api.Services;
 
 namespace Vyro.Api.Controllers;
 
@@ -10,10 +11,14 @@ namespace Vyro.Api.Controllers;
 public class WaitlistController : ControllerBase
 {
     private readonly IMongoDatabase _database;
+    private readonly IEmailService _emailService;
+    private readonly ILogger<WaitlistController> _logger;
 
-    public WaitlistController(IMongoDatabase database)
+    public WaitlistController(IMongoDatabase database, IEmailService emailService, ILogger<WaitlistController> logger)
     {
         _database = database;
+        _emailService = emailService;
+        _logger = logger;
     }
 
     private IMongoCollection<Waitlist> Waitlist => _database.GetCollection<Waitlist>("waitlists");
@@ -39,6 +44,17 @@ public class WaitlistController : ControllerBase
             };
 
             await Waitlist.InsertOneAsync(waitlistEntry);
+
+            // Try to send welcome email, but don't fail the request if email sending breaks
+            try
+            {
+                await _emailService.SendWelcomeEmailAsync(waitlistEntry.Email, waitlistEntry.Name);
+            }
+            catch (Exception ex)
+            {
+                // Log error but don't fail the request - user is still added to the waitlist
+                _logger.LogError(ex, $"Failed to send welcome email to {waitlistEntry.Email}: {ex.Message}");
+            }
 
             return CreatedAtAction(nameof(AddToWaitlist), new { message = "Successfully added to waitlist!", alreadyExists = false });
         }
@@ -87,6 +103,26 @@ public class WaitlistController : ControllerBase
                 recent,
                 bySource = bySource.Select(x => new { _id = x.Source, count = x.Count })
             });
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(500, new { message = ex.Message });
+        }
+    }
+
+    // Delete a single waitlist entry by id
+    [HttpDelete("{id}")]
+    public async Task<IActionResult> Delete(string id)
+    {
+        try
+        {
+            var result = await Waitlist.DeleteOneAsync(w => w.Id == id);
+            if (result.DeletedCount == 0)
+            {
+                return NotFound(new { message = "Waitlist entry not found" });
+            }
+
+            return Ok(new { message = "Waitlist entry deleted" });
         }
         catch (Exception ex)
         {

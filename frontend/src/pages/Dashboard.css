@@ -115,6 +115,66 @@
   font-weight: 600;
 }
 
+.log-progress-section {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.log-progress-title {
+  font-size: 1rem;
+  color: #4a5568;
+  margin: 0 0 1rem 0;
+  font-weight: 600;
+}
+
+.log-progress-message {
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.log-progress-message.success {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.log-progress-message.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.log-progress-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.log-progress-form .form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.log-progress-form .form-row label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #4a5568;
+}
+
+.log-progress-form .form-row input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 0.9375rem;
+}
+
+.log-progress-form .btn-primary {
+  margin-top: 0.5rem;
+  align-self: flex-start;
+}
+
 .no-active {
   text-align: center;
   padding: 4rem 2rem;

@@ -1,0 +1,37 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning",
+      "Vyro.Api.Services.EmailService": "Information"
+    }
+  },
+  "AllowedHosts": "*",
+  "Cors": {
+    "AllowedOrigins": [
+      "https://vyroexp.com",
+      "https://www.vyroexp.com"
+    ]
+  },
+  "MongoDbSettings": {
+    "ConnectionString": "YOUR_PRODUCTION_MONGODB_CONNECTION_STRING",
+    "DatabaseName": "fitness-rewards"
+  },
+  "JwtSettings": {
+    "Secret": "USE_ENVIRONMENT_VARIABLE_JWT_SECRET",
+    "ExpirationInDays": 7
+  },
+  "AdminSettings": {
+    "AdminEmails": [
+      "erikn01@outlook.com",
+      "marius.g.huseboe@gmail.com",
+      "jonesk@hotmail.no"
+    ]
+  },
+  "FrontendBaseUrl": "https://vyroexp.com",
+  "SendGridSettings": {
+    "ApiKey": "USE_ENVIRONMENT_VARIABLE_SENDGRID_API_KEY",
+    "FromEmail": "vyro.2026@hotmail.com",
+    "FromName": "Vyro Team"
+  }
+}

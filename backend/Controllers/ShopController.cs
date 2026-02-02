@@ -105,20 +105,7 @@ public class ShopController : ControllerBase
                 await Products.ReplaceOneAsync(p => p.Id == id, product);
             }
 
-            // Send email notification
-            try
-            {
-                await _emailService.SendProductRedeemedEmailAsync(
-                    user.Email,
-                    user.Name,
-                    product.Name,
-                    product.PointsCost
-                );
-            }
-            catch
-            {
-                // Don't fail if email fails
-            }
+            // Email notifications removed - only welcome email is sent
 
             return Ok(new { 
                 message = "Product redeemed successfully!", 

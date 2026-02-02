@@ -25,6 +25,43 @@ public class AuthService : IAuthService
     }
 
     private IMongoCollection<User> Users => _database.GetCollection<User>("users");
+    private IMongoCollection<PasswordResetToken> PasswordResetTokens => _database.GetCollection<PasswordResetToken>("passwordresettokens");
+
+    public async Task RequestPasswordResetAsync(string email)
+    {
+        var normalizedEmail = email.ToLower();
+        var user = await Users.Find(u => u.Email == normalizedEmail).FirstOrDefaultAsync();
+        if (user == null)
+            return;
+
+        var token = Guid.NewGuid().ToString("N");
+        var resetToken = new PasswordResetToken
+        {
+            Email = normalizedEmail,
+            Token = token,
+            ExpiresAt = DateTime.UtcNow.AddHours(1)
+        };
+        await PasswordResetTokens.InsertOneAsync(resetToken);
+
+        var baseUrl = _configuration["FrontendBaseUrl"] ?? "http://localhost:3000";
+        var resetLink = $"{baseUrl.TrimEnd('/')}/reset-password?token={Uri.EscapeDataString(token)}";
+        await _emailService.SendPasswordResetEmailAsync(user.Email, resetLink);
+    }
+
+    public async Task ResetPasswordAsync(string token, string newPassword)
+    {
+        var resetRecord = await PasswordResetTokens.Find(t => t.Token == token).FirstOrDefaultAsync();
+        if (resetRecord == null || resetRecord.ExpiresAt < DateTime.UtcNow)
+            throw new Exception("Invalid or expired reset link. Request a new one.");
+
+        var user = await Users.Find(u => u.Email == resetRecord.Email).FirstOrDefaultAsync();
+        if (user == null)
+            throw new Exception("User not found.");
+
+        user.Password = BCrypt.Net.BCrypt.HashPassword(newPassword);
+        await Users.ReplaceOneAsync(u => u.Id == user.Id, user);
+        await PasswordResetTokens.DeleteManyAsync(t => t.Email == resetRecord.Email);
+    }
 
     public async Task<AuthResponseDto> RegisterAsync(RegisterDto registerDto)
     {
@@ -49,6 +86,7 @@ public class AuthService : IAuthService
             Password = hashedPassword,
             Name = registerDto.Name,
             Points = 0,
+            Xp = 0,
             Role = isAdmin ? "admin" : "user",
             CreatedAt = DateTime.UtcNow
         };

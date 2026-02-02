@@ -1,0 +1,307 @@
+/* Profile – single card, crisp text, no glow */
+.profile-page {
+  color: #e2e8f0;
+  padding: 2rem 1.5rem;
+  max-width: 640px;
+  margin: 0 auto;
+  min-height: 60vh;
+  transition: none;
+}
+
+.profile-page * {
+  transition: none;
+}
+
+.profile-loading {
+  color: #94a3b8;
+  padding: 3rem;
+  text-align: center;
+  font-size: 0.9375rem;
+}
+
+.profile-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.profile-header h1 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  color: #f8fafc;
+  margin: 0 0 0.25rem 0;
+  letter-spacing: -0.01em;
+  text-rendering: optimizeLegibility;
+}
+
+.profile-name {
+  display: block;
+  font-size: 0.875rem;
+  color: #94a3b8;
+  font-weight: 400;
+  margin: 0;
+}
+
+/* Single card wrapping emblem + stats */
+.profile-card {
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+.profile-card-inner {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+@media (max-width: 560px) {
+  .profile-card-inner {
+    flex-direction: column;
+  }
+}
+
+.profile-card h2 {
+  margin: 0 0 1rem 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+  text-rendering: optimizeLegibility;
+}
+
+.profile-emblem {
+  flex: 0 0 auto;
+  padding: 1.5rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@media (max-width: 560px) {
+  .profile-emblem {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+}
+
+.profile-stats-section {
+  flex: 1;
+  padding: 1.5rem;
+  min-width: 0;
+}
+
+.emblem-wrapper {
+  width: 200px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+.emblem-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: auto;
+  /* Tone down intense colors so emblems fit the site’s dark, professional look */
+  filter: saturate(0.92) brightness(1.06) contrast(1.02);
+}
+
+.emblem-placeholder {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  color: #94a3b8;
+}
+
+.emblem-placeholder-icon {
+  font-size: 1.5rem;
+  opacity: 0.7;
+}
+
+.emblem-name {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #f8fafc;
+  text-rendering: optimizeLegibility;
+}
+
+.profile-stats {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 0.875rem;
+}
+
+.stat-row:last-child {
+  border-bottom: none;
+}
+
+.stat-label,
+.stat-value {
+  margin: 0;
+  text-rendering: optimizeLegibility;
+  text-shadow: none;
+}
+
+.stat-label {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.stat-value {
+  font-weight: 600;
+  color: #f8fafc;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* Levels & emblems overview – horizontal progression */
+.profile-levels-section {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.profile-levels-section h2 {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+  margin: 0 0 0.25rem 0;
+}
+
+.profile-levels-intro {
+  font-size: 0.8125rem;
+  color: #94a3b8;
+  margin: 0 0 1rem 0;
+}
+
+.emblem-tiers-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  margin: 0 -0.5rem;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+}
+
+.emblem-tiers-grid::-webkit-scrollbar {
+  height: 6px;
+}
+
+.emblem-tiers-grid::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 3px;
+}
+
+.emblem-tiers-grid::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+.emblem-tier-card {
+  flex: 0 0 auto;
+  width: 120px;
+  background: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  padding: 0.875rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-right: 0.5rem;
+}
+
+.emblem-tier-card:last-child {
+  margin-right: 0;
+}
+
+.emblem-tier-card.emblem-tier-current {
+  border-color: rgba(99, 102, 241, 0.5);
+  box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.25);
+}
+
+.emblem-tier-card.emblem-tier-locked .emblem-tier-img {
+  filter: saturate(0.35) brightness(0.55);
+  opacity: 0.75;
+}
+
+.emblem-tier-img-wrap {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.emblem-tier-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.emblem-tier-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.emblem-tier-name {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: #f8fafc;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+
+.emblem-tier-level {
+  font-size: 0.6875rem;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.emblem-tier-xp {
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  color: #64748b;
+}

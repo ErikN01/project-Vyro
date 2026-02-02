@@ -1,0 +1,21 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "MongoDbSettings": {
+    "ConnectionString": "mongodb://localhost:27017",
+    "DatabaseName": "fitness-rewards"
+  },
+  "JwtSettings": {
+    "Secret": "vyro-development-secret-key-2024-change-in-production-32chars",
+    "ExpirationInDays": 7
+  },
+  "SendGridSettings": {
+    "ApiKey": "",
+    "FromEmail": "vyro.2026@hotmail.com",
+    "FromName": "Vyro Team"
+  }
+}

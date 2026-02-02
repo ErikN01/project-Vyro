@@ -9,9 +9,11 @@ interface UserData {
   email: string;
   name: string;
   points: number;
+  xp?: number;
+  level?: number;
   role?: string;
-  activeChallenge?: any;
-  activeProgressionPlan?: any;
+  activeChallenge?: { id?: string; _id?: string; title: string; description: string; exerciseType: string; targetDistance?: number; targetDuration?: number; targetReps?: number; reward?: { description: string } };
+  activeProgressionPlan?: { id?: string; _id?: string; name: string; description: string; duration: number; exerciseType: string };
   completedChallenges: any[];
 }
 
@@ -19,12 +21,14 @@ const Dashboard = () => {
   const { user } = useAuth();
   const [userData, setUserData] = useState<UserData | null>(null);
   const [loading, setLoading] = useState(true);
+  const [progressMessage, setProgressMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+  const [progressLoading, setProgressLoading] = useState(false);
+  const [progressForm, setProgressForm] = useState({ exerciseType: '', distance: '', duration: '', reps: '', notes: '' });
 
   useEffect(() => {
     fetchUserData();
   }, []);
 
-  // Get user data from API
   const fetchUserData = async () => {
     try {
       const response = await axios.get('/api/users/me');
@@ -33,6 +37,56 @@ const Dashboard = () => {
       console.error('Error fetching user data:', error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const submitChallengeProgress = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const challenge = userData?.activeChallenge;
+    const id = challenge?.id ?? challenge?._id;
+    if (!id) return;
+    setProgressLoading(true);
+    setProgressMessage(null);
+    try {
+      await axios.post(`/api/challenges/${id}/progress`, {
+        exerciseType: progressForm.exerciseType || challenge?.exerciseType || 'running',
+        distance: progressForm.distance ? parseFloat(progressForm.distance) : undefined,
+        duration: progressForm.duration ? parseInt(progressForm.duration, 10) : undefined,
+        reps: progressForm.reps ? parseInt(progressForm.reps, 10) : undefined,
+        notes: progressForm.notes || undefined,
+      });
+      setProgressMessage({ type: 'success', text: 'Progress recorded! Check if you completed the challenge.' });
+      setProgressForm({ exerciseType: '', distance: '', duration: '', reps: '', notes: '' });
+      fetchUserData();
+    } catch (err: any) {
+      setProgressMessage({ type: 'error', text: err.response?.data?.message || 'Failed to submit progress' });
+    } finally {
+      setProgressLoading(false);
+    }
+  };
+
+  const submitProgressionProgress = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const plan = userData?.activeProgressionPlan;
+    const id = plan?.id ?? plan?._id;
+    if (!id) return;
+    setProgressLoading(true);
+    setProgressMessage(null);
+    try {
+      await axios.post(`/api/progression/${id}/progress`, {
+        exerciseType: progressForm.exerciseType || plan?.exerciseType || 'running',
+        distance: progressForm.distance ? parseFloat(progressForm.distance) : undefined,
+        duration: progressForm.duration ? parseInt(progressForm.duration, 10) : undefined,
+        reps: progressForm.reps ? parseInt(progressForm.reps, 10) : undefined,
+        notes: progressForm.notes || undefined,
+      });
+      setProgressMessage({ type: 'success', text: 'Progress recorded!' });
+      setProgressForm({ exerciseType: '', distance: '', duration: '', reps: '', notes: '' });
+      fetchUserData();
+    } catch (err: any) {
+      setProgressMessage({ type: 'error', text: err.response?.data?.message || 'Failed to submit progress' });
+    } finally {
+      setProgressLoading(false);
     }
   };
 
@@ -58,15 +112,84 @@ const Dashboard = () => {
               <h3>{userData.activeChallenge.title}</h3>
               <p>{userData.activeChallenge.description}</p>
               <div className="challenge-details">
-                {userData.activeChallenge.targetDistance && (
+                {userData.activeChallenge.targetDistance != null && (
                   <p>Target: {userData.activeChallenge.targetDistance} km</p>
                 )}
-                {userData.activeChallenge.targetDuration && (
+                {userData.activeChallenge.targetDuration != null && (
                   <p>Target: {userData.activeChallenge.targetDuration} minutes</p>
                 )}
-                <p className="reward">Reward: {userData.activeChallenge.reward.description}</p>
+                {userData.activeChallenge.targetReps != null && (
+                  <p>Target: {userData.activeChallenge.targetReps} reps</p>
+                )}
+                {userData.activeChallenge.reward?.description && (
+                  <p className="reward">Reward: {userData.activeChallenge.reward.description}</p>
+                )}
               </div>
               <Link to="/challenges" className="btn">View Challenge</Link>
+              <div className="log-progress-section">
+                <h3 className="log-progress-title">Log progress</h3>
+                {progressMessage && (
+                  <div className={`log-progress-message ${progressMessage.type}`}>{progressMessage.text}</div>
+                )}
+                <form onSubmit={submitChallengeProgress} className="log-progress-form">
+                  <div className="form-row">
+                    <label>Exercise type</label>
+                    <input
+                      type="text"
+                      value={progressForm.exerciseType || userData.activeChallenge.exerciseType || ''}
+                      onChange={(e) => setProgressForm((f) => ({ ...f, exerciseType: e.target.value }))}
+                      placeholder="e.g. running"
+                      required
+                    />
+                  </div>
+                  {userData.activeChallenge.targetDistance != null && (
+                    <div className="form-row">
+                      <label>Distance (km)</label>
+                      <input
+                        type="number"
+                        step="0.1"
+                        value={progressForm.distance}
+                        onChange={(e) => setProgressForm((f) => ({ ...f, distance: e.target.value }))}
+                        placeholder="0"
+                      />
+                    </div>
+                  )}
+                  {userData.activeChallenge.targetDuration != null && (
+                    <div className="form-row">
+                      <label>Duration (min)</label>
+                      <input
+                        type="number"
+                        value={progressForm.duration}
+                        onChange={(e) => setProgressForm((f) => ({ ...f, duration: e.target.value }))}
+                        placeholder="0"
+                      />
+                    </div>
+                  )}
+                  {userData.activeChallenge.targetReps != null && (
+                    <div className="form-row">
+                      <label>Reps</label>
+                      <input
+                        type="number"
+                        value={progressForm.reps}
+                        onChange={(e) => setProgressForm((f) => ({ ...f, reps: e.target.value }))}
+                        placeholder="0"
+                      />
+                    </div>
+                  )}
+                  <div className="form-row">
+                    <label>Notes (optional)</label>
+                    <input
+                      type="text"
+                      value={progressForm.notes}
+                      onChange={(e) => setProgressForm((f) => ({ ...f, notes: e.target.value }))}
+                      placeholder="Optional"
+                    />
+                  </div>
+                  <button type="submit" className="btn btn-primary" disabled={progressLoading}>
+                    {progressLoading ? 'Submitting...' : 'Submit progress'}
+                  </button>
+                </form>
+              </div>
             </div>
           </div>
         ) : userData?.activeProgressionPlan ? (
@@ -77,6 +200,64 @@ const Dashboard = () => {
               <p>{userData.activeProgressionPlan.description}</p>
               <p>Duration: {userData.activeProgressionPlan.duration} weeks</p>
               <Link to="/progression" className="btn">View Plan</Link>
+              <div className="log-progress-section">
+                <h3 className="log-progress-title">Log progress</h3>
+                {progressMessage && (
+                  <div className={`log-progress-message ${progressMessage.type}`}>{progressMessage.text}</div>
+                )}
+                <form onSubmit={submitProgressionProgress} className="log-progress-form">
+                  <div className="form-row">
+                    <label>Exercise type</label>
+                    <input
+                      type="text"
+                      value={progressForm.exerciseType || userData.activeProgressionPlan.exerciseType || ''}
+                      onChange={(e) => setProgressForm((f) => ({ ...f, exerciseType: e.target.value }))}
+                      placeholder="e.g. running"
+                      required
+                    />
+                  </div>
+                  <div className="form-row">
+                    <label>Distance (km)</label>
+                    <input
+                      type="number"
+                      step="0.1"
+                      value={progressForm.distance}
+                      onChange={(e) => setProgressForm((f) => ({ ...f, distance: e.target.value }))}
+                      placeholder="0"
+                    />
+                  </div>
+                  <div className="form-row">
+                    <label>Duration (min)</label>
+                    <input
+                      type="number"
+                      value={progressForm.duration}
+                      onChange={(e) => setProgressForm((f) => ({ ...f, duration: e.target.value }))}
+                      placeholder="0"
+                    />
+                  </div>
+                  <div className="form-row">
+                    <label>Reps</label>
+                    <input
+                      type="number"
+                      value={progressForm.reps}
+                      onChange={(e) => setProgressForm((f) => ({ ...f, reps: e.target.value }))}
+                      placeholder="0"
+                    />
+                  </div>
+                  <div className="form-row">
+                    <label>Notes (optional)</label>
+                    <input
+                      type="text"
+                      value={progressForm.notes}
+                      onChange={(e) => setProgressForm((f) => ({ ...f, notes: e.target.value }))}
+                      placeholder="Optional"
+                    />
+                  </div>
+                  <button type="submit" className="btn btn-primary" disabled={progressLoading}>
+                    {progressLoading ? 'Submitting...' : 'Submit progress'}
+                  </button>
+                </form>
+              </div>
             </div>
           </div>
         ) : (

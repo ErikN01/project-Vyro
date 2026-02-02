@@ -22,6 +22,9 @@ public class User
     [BsonElement("points")]
     public int Points { get; set; } = 0;
 
+    [BsonElement("xp")]
+    public int Xp { get; set; } = 0;
+
     [BsonElement("activeChallenge")]
     [BsonRepresentation(BsonType.ObjectId)]
     public string? ActiveChallenge { get; set; }

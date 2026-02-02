@@ -3,6 +3,7 @@ using MongoDB.Bson.Serialization.Attributes;
 
 namespace Vyro.Api.Models;
 
+[BsonIgnoreExtraElements] // Ignore unknown fields from MongoDB (like _v)
 public class Waitlist
 {
     [BsonId]

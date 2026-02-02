@@ -5,7 +5,10 @@ import Landing from './pages/Landing';
 import Home from './pages/Home';
 import Register from './pages/Register';
 import Login from './pages/Login';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 import Dashboard from './pages/Dashboard';
+import Profile from './pages/Profile';
 import Challenges from './pages/Challenges';
 import ProgressionPlans from './pages/ProgressionPlans';
 import Shop from './pages/Shop';
@@ -26,11 +29,21 @@ function App() {
               <Route path="/app" element={<Home />} />
               <Route path="/register" element={<Register />} />
               <Route path="/login" element={<Login />} />
+              <Route path="/forgot-password" element={<ForgotPassword />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
               <Route
                 path="/dashboard"
                 element={
                   <ProtectedRoute>
                     <Dashboard />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/profile"
+                element={
+                  <ProtectedRoute>
+                    <Profile />
                   </ProtectedRoute>
                 }
               />
@@ -66,7 +79,14 @@ function App() {
                   </ProtectedRoute>
                 }
               />
-              <Route path="/admin/waitlist" element={<WaitlistAdmin />} />
+              <Route
+                path="/admin/waitlist"
+                element={
+                  <ProtectedRoute>
+                    <WaitlistAdmin />
+                  </ProtectedRoute>
+                }
+              />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
