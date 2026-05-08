@@ -15,7 +15,7 @@ const Navbar = () => {
     <nav className="navbar">
       <div className="navbar-container">
         <Link to="/" className="navbar-brand" aria-label="Vyro home">
-          <img className="navbar-logo" src="/images/vyro.png" alt="" />
+          <img className="navbar-logo" src="/images/Vyro-logo2.png" alt="" />
           <span className="navbar-brand-text">Vyro</span>
         </Link>
         <div className="navbar-links">
