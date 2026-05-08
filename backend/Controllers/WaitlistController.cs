@@ -1,6 +1,9 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using MongoDB.Driver;
 using Vyro.Api.DTOs;
+using Vyro.Api.Helpers;
 using Vyro.Api.Models;
 using Vyro.Api.Services;
 
@@ -24,6 +27,7 @@ public class WaitlistController : ControllerBase
     private IMongoCollection<Waitlist> Waitlist => _database.GetCollection<Waitlist>("waitlists");
 
     [HttpPost]
+    [EnableRateLimiting("public-write")]
     public async Task<IActionResult> AddToWaitlist([FromBody] WaitlistDto waitlistDto)
     {
         try
@@ -69,6 +73,7 @@ public class WaitlistController : ControllerBase
     }
 
     [HttpGet]
+    [AdminOnly]
     public async Task<IActionResult> GetAll()
     {
         try
@@ -83,6 +88,7 @@ public class WaitlistController : ControllerBase
     }
 
     [HttpGet("stats")]
+    [AdminOnly]
     public async Task<IActionResult> GetStats()
     {
         try
@@ -112,6 +118,7 @@ public class WaitlistController : ControllerBase
 
     // Delete a single waitlist entry by id
     [HttpDelete("{id}")]
+    [AdminOnly]
     public async Task<IActionResult> Delete(string id)
     {
         try

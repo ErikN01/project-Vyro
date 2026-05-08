@@ -1,0 +1,294 @@
+{
+  "sourceFile": "c:\\Users\\ErikN\\Downloads\\Økonomisksystem - Vyro.xlsx",
+  "count": 36,
+  "products": [
+    {
+      "name": "Basic Blue Ring",
+      "description": "Rarity: Basic • Slot: Ring • Level required: 1 • Cost: 100 coins",
+      "category": "profile-ring",
+      "pointsCost": 100,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Basic Red Ring",
+      "description": "Rarity: Basic • Slot: Ring • Level required: 1 • Cost: 100 coins",
+      "category": "profile-ring",
+      "pointsCost": 100,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Basic Green Ring",
+      "description": "Rarity: Basic • Slot: Ring • Level required: 1 • Cost: 100 coins",
+      "category": "profile-ring",
+      "pointsCost": 100,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Gradient Pulse Ring",
+      "description": "Rarity: Rare • Slot: Ring • Level required: 5 • Cost: 250 coins",
+      "category": "profile-ring",
+      "pointsCost": 250,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Neon Glow Ring",
+      "description": "Rarity: Rare • Slot: Ring • Level required: 5 • Cost: 350 coins",
+      "category": "profile-ring",
+      "pointsCost": 350,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Flame Ring",
+      "description": "Rarity: Epic • Slot: Ring • Level required: 10 • Cost: 700 coins",
+      "category": "profile-ring",
+      "pointsCost": 700,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Ice Ring",
+      "description": "Rarity: Epic • Slot: Ring • Level required: 10 • Cost: 700 coins",
+      "category": "profile-ring",
+      "pointsCost": 700,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Cyber Ring",
+      "description": "Rarity: Epic • Slot: Ring • Level required: 15 • Cost: 850 coins",
+      "category": "profile-ring",
+      "pointsCost": 850,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Galaxy Halo",
+      "description": "Rarity: Legendary • Slot: Ring • Level required: 20 • Cost: 1200 coins",
+      "category": "profile-ring",
+      "pointsCost": 1200,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Titan Aura",
+      "description": "Rarity: Legendary • Slot: Ring • Level required: 25 • Cost: 1500 coins",
+      "category": "profile-ring",
+      "pointsCost": 1500,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Solid Midnight Card",
+      "description": "Rarity: Basic • Slot: Card • Level required: 1 • Cost: 150 coins",
+      "category": "profile-card",
+      "pointsCost": 150,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Vector Elite",
+      "description": "Rarity: Basic • Slot: Card • Level required: 1 • Cost: 150 coins",
+      "category": "profile-card",
+      "pointsCost": 150,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Pixel Grid Card",
+      "description": "Rarity: Rare • Slot: Card • Level required: 5 • Cost: 300 coins",
+      "category": "profile-card",
+      "pointsCost": 300,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Neon City Card",
+      "description": "Rarity: Rare • Slot: Card • Level required: 5 • Cost: 450 coins",
+      "category": "profile-card",
+      "pointsCost": 450,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Animated Lightning Card",
+      "description": "Rarity: Epic • Slot: Card • Level required: 10 • Cost: 650 coins",
+      "category": "profile-card",
+      "pointsCost": 650,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Frozen Horizon GIF Card",
+      "description": "Rarity: Epic • Slot: Card • Level required: 12 • Cost: 800 coins",
+      "category": "profile-card",
+      "pointsCost": 800,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Lava Burst GIF Card",
+      "description": "Rarity: Epic • Slot: Card • Level required: 12 • Cost: 900 coins",
+      "category": "profile-card",
+      "pointsCost": 900,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Hologram Matrix Card",
+      "description": "Rarity: Legendary • Slot: Card • Level required: 20 • Cost: 1200 coins",
+      "category": "profile-card",
+      "pointsCost": 1200,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Champion Banner Card",
+      "description": "Rarity: Legendary • Slot: Card • Level required: 25 • Cost: 1500 coins",
+      "category": "profile-card",
+      "pointsCost": 1500,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Street Cap",
+      "description": "Rarity: Basic • Slot: Hat • Level required: 1 • Cost: 200 coins",
+      "category": "avatar",
+      "pointsCost": 200,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Viking Helmet",
+      "description": "Rarity: Rare • Slot: Hat • Level required: 5 • Cost: 350 coins",
+      "category": "avatar",
+      "pointsCost": 350,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Frost Crown",
+      "description": "Rarity: Epic • Slot: Hat • Level required: 12 • Cost: 700 coins",
+      "category": "avatar",
+      "pointsCost": 700,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Flame Horns",
+      "description": "Rarity: Epic • Slot: Hat • Level required: 15 • Cost: 850 coins",
+      "category": "avatar",
+      "pointsCost": 850,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Hoodie",
+      "description": "Rarity: Basic • Slot: Top • Level required: 1 • Cost: 300 coins",
+      "category": "avatar",
+      "pointsCost": 300,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Armor Jacket",
+      "description": "Rarity: Rare • Slot: Top • Level required: 10 • Cost: 600 coins",
+      "category": "avatar",
+      "pointsCost": 600,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Hologram Chestplate",
+      "description": "Rarity: Legendary • Slot: Top • Level required: 20 • Cost: 1000 coins",
+      "category": "avatar",
+      "pointsCost": 1000,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Joggers",
+      "description": "Rarity: Basic • Slot: Bottom • Level required: 1 • Cost: 250 coins",
+      "category": "avatar",
+      "pointsCost": 250,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Tactical Pants",
+      "description": "Rarity: Rare • Slot: Bottom • Level required: 10 • Cost: 500 coins",
+      "category": "avatar",
+      "pointsCost": 500,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Cyber Legwear",
+      "description": "Rarity: Legendary • Slot: Bottom • Level required: 20 • Cost: 900 coins",
+      "category": "avatar",
+      "pointsCost": 900,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Sneakers",
+      "description": "Rarity: Basic • Slot: Shoes • Level required: 1 • Cost: 250 coins",
+      "category": "avatar",
+      "pointsCost": 250,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Combat Boots",
+      "description": "Rarity: Rare • Slot: Shoes • Level required: 8 • Cost: 450 coins",
+      "category": "avatar",
+      "pointsCost": 450,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Jet Boots",
+      "description": "Rarity: Legendary • Slot: Shoes • Level required: 20 • Cost: 900 coins",
+      "category": "avatar",
+      "pointsCost": 900,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Starter Style Bundle",
+      "description": "Rarity: Rare • Slot: Set • Level required: 8 • Cost: 1200 coins",
+      "category": "bundle",
+      "pointsCost": 1200,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Frost Set Bundle",
+      "description": "Rarity: Legendary • Slot: Set • Level required: 20 • Cost: 1800 coins",
+      "category": "bundle",
+      "pointsCost": 1800,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Inferno Set Bundle",
+      "description": "Rarity: Legendary • Slot: Set • Level required: 20 • Cost: 2200 coins",
+      "category": "bundle",
+      "pointsCost": 2200,
+      "stock": -1,
+      "isActive": true
+    },
+    {
+      "name": "Creator Pack",
+      "description": "Rarity: Legendary • Slot: Set • Level required: 30 • Cost: 3000 coins",
+      "category": "bundle",
+      "pointsCost": 3000,
+      "stock": -1,
+      "isActive": true
+    }
+  ]
+}

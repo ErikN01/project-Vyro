@@ -13,7 +13,6 @@ import Challenges from './pages/Challenges';
 import ProgressionPlans from './pages/ProgressionPlans';
 import Shop from './pages/Shop';
 import Admin from './pages/Admin';
-import WaitlistAdmin from './pages/WaitlistAdmin';
 import ProtectedRoute from './components/ProtectedRoute';
 import './App.css';
 
@@ -76,14 +75,6 @@ function App() {
                 element={
                   <ProtectedRoute>
                     <Admin />
-                  </ProtectedRoute>
-                }
-              />
-              <Route
-                path="/admin/waitlist"
-                element={
-                  <ProtectedRoute>
-                    <WaitlistAdmin />
                   </ProtectedRoute>
                 }
               />

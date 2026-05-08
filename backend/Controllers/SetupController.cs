@@ -9,10 +9,12 @@ namespace Vyro.Api.Controllers;
 public class SetupController : ControllerBase
 {
     private readonly IMongoDatabase _database;
+    private readonly IWebHostEnvironment _environment;
 
-    public SetupController(IMongoDatabase database)
+    public SetupController(IMongoDatabase database, IWebHostEnvironment environment)
     {
         _database = database;
+        _environment = environment;
     }
 
     private IMongoCollection<User> Users => _database.GetCollection<User>("users");
@@ -22,6 +24,11 @@ public class SetupController : ControllerBase
     [HttpPost("make-admin")]
     public async Task<IActionResult> MakeAdmin([FromBody] MakeAdminDto dto)
     {
+        if (!_environment.IsDevelopment())
+        {
+            return NotFound();
+        }
+
         try
         {
             var user = await Users.Find(u => u.Email == dto.Email.ToLower()).FirstOrDefaultAsync();

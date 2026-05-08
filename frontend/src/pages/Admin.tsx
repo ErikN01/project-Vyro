@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
-import { useAuth } from '../context/AuthContext';
 import './Admin.css';
-import WaitlistAdmin from './WaitlistAdmin';
 
 interface Product {
   _id: string;
@@ -50,8 +48,7 @@ interface Stats {
 }
 
 const Admin = () => {
-  const { user } = useAuth();
-  const [activeTab, setActiveTab] = useState<'products' | 'challenges' | 'users' | 'stats' | 'waitlist'>('stats');
+  const [activeTab, setActiveTab] = useState<'products' | 'challenges' | 'users' | 'stats'>('stats');
   const [products, setProducts] = useState<Product[]>([]);
   const [challenges, setChallenges] = useState<Challenge[]>([]);
   const [users, setUsers] = useState<User[]>([]);
@@ -301,12 +298,6 @@ const Admin = () => {
           onClick={() => setActiveTab('users')}
         >
           Users
-        </button>
-        <button
-          className={activeTab === 'waitlist' ? 'active' : ''}
-          onClick={() => setActiveTab('waitlist')}
-        >
-          Waitlist
         </button>
       </div>
 
@@ -560,11 +551,6 @@ const Admin = () => {
           </div>
         )}
 
-        {activeTab === 'waitlist' && (
-          <div className="admin-list">
-            <WaitlistAdmin />
-          </div>
-        )}
       </div>
 
       {/* Add Product Modal - Outside tabs, always available */}
