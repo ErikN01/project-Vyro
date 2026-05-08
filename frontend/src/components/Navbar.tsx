@@ -14,8 +14,9 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        <Link to="/" className="navbar-brand">
-          Vyro
+        <Link to="/" className="navbar-brand" aria-label="Vyro home">
+          <img className="navbar-logo" src="/images/vyro.png" alt="" />
+          <span className="navbar-brand-text">Vyro</span>
         </Link>
         <div className="navbar-links">
           {user ? (
