@@ -13,7 +13,11 @@ import Challenges from './pages/Challenges';
 import ProgressionPlans from './pages/ProgressionPlans';
 import Shop from './pages/Shop';
 import Admin from './pages/Admin';
+import Contact from './pages/Contact';
+import Terms from './pages/Terms';
+import Privacy from './pages/Privacy';
 import ProtectedRoute from './components/ProtectedRoute';
+import Footer from './components/Footer';
 import './App.css';
 
 function App() {
@@ -26,6 +30,9 @@ function App() {
             <Routes>
               <Route path="/" element={<Landing />} />
               <Route path="/app" element={<Home />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/terms" element={<Terms />} />
+              <Route path="/privacy" element={<Privacy />} />
               <Route path="/register" element={<Register />} />
               <Route path="/login" element={<Login />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -81,6 +88,7 @@ function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
+          <Footer />
         </div>
       </Router>
     </AuthProvider>
