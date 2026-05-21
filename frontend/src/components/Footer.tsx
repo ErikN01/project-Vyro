@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="footer-inner">
         <div className="footer-brand">
           <img className="footer-logo" src="/images/Vyro-logo2.png?v=20260508" alt="" />
-          <span>Vyro</span>
+          <span className="vyro-brand-text">Vyro</span>
         </div>
 
         <nav className="footer-links" aria-label="Footer">
