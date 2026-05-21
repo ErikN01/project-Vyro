@@ -22,7 +22,7 @@ const Landing = () => {
 
       <div className="features-section">
         <h2>
-          What&apos;s waiting for you in <span className="vyro-brand-text">Vyro</span>?
+        Take your first step today!
         </h2>
         <div className="features-grid">
           <Link to="/challenges" className="feature-link">
