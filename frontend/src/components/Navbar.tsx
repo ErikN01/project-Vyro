@@ -14,26 +14,40 @@ const Navbar = () => {
   return (
     <nav className="navbar">
       <div className="navbar-container">
-        <Link to="/" className="navbar-brand" aria-label="Vyro home">
-          <img className="navbar-logo" src="/images/Vyro-logo2.png?v=20260508" alt="" />
-          <span className="navbar-brand-text">Vyro</span>
+        <Link to="/" className="navbar-logo-link" aria-label="Vyro home">
+          <img
+            className="navbar-logo"
+            src="/images/Vyro-logo2.png?v=20260521"
+            alt=""
+          />
         </Link>
+
+        <Link to="/" className="navbar-title" aria-label="Vyro home">
+          <span className="navbar-brand-text vyro-brand-text vyro-brand-text--glow">
+            Vyro
+          </span>
+        </Link>
+
         <div className="navbar-links">
           {user ? (
             <>
               <Link to="/dashboard">Dashboard</Link>
               <Link to="/challenges">Challenges</Link>
               <Link to="/shop">Shop</Link>
-              {user?.role === 'admin' && (
-                <Link to="/admin">Admin</Link>
-              )}
-              <Link to="/profile" className="user-info">👤 {user.name} ({user.points} pts)</Link>
-              <button onClick={handleLogout} className="logout-btn">Logout</button>
+              {user?.role === 'admin' && <Link to="/admin">Admin</Link>}
+              <Link to="/profile" className="user-info">
+                👤 {user.name} ({user.points} pts)
+              </Link>
+              <button onClick={handleLogout} className="logout-btn">
+                Logout
+              </button>
             </>
           ) : (
             <>
               <Link to="/login">Login</Link>
-              <Link to="/register" className="register-btn">Register</Link>
+              <Link to="/register" className="register-btn">
+                Register
+              </Link>
             </>
           )}
         </div>
@@ -43,4 +57,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-
