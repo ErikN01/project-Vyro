@@ -5,7 +5,12 @@ const Landing = () => {
   return (
     <div className="landing">
       <div className="landing-hero">
-        <h1>Welcome to Vyro</h1>
+        <h1>
+          Welcome to{' '}
+          <span className="vyro-brand-text-glow">
+            <span className="vyro-brand-text">Vyro</span>
+          </span>
+        </h1>
         <p className="hero-subtitle">
           The future of fitness and rewards. Be part of something big.
         </p>
@@ -16,7 +21,9 @@ const Landing = () => {
       </div>
 
       <div className="features-section">
-        <h2>What's waiting for you in Vyro?</h2>
+        <h2>
+          What&apos;s waiting for you in <span className="vyro-brand-text">Vyro</span>?
+        </h2>
         <div className="features-grid">
           <Link to="/challenges" className="feature-link">
             <div className="feature-item">

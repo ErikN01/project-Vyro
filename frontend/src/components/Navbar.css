@@ -64,38 +64,14 @@
   transform: translate(-50%, -50%) scale(1.04);
 }
 
-.navbar-brand-text {
+.navbar-title .vyro-brand-text {
   line-height: 1;
   font-size: 1em;
   font-weight: 700;
   letter-spacing: -0.02em;
-  position: relative;
 }
 
-.navbar-brand-text::before {
-  content: 'Vyro';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    #e879f9 0%,
-    #d946ef 20%,
-    #c084fc 38%,
-    #a78bfa 52%,
-    #818cf8 62%,
-    #60a5fa 75%,
-    #38bdf8 88%,
-    #22d3ee 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  filter: blur(10px);
-  opacity: 0.3;
-  z-index: -1;
-}
-
-.navbar-title:hover .navbar-brand-text.vyro-brand-text--glow {
+.navbar-title:hover .vyro-brand-text-glow {
   filter: drop-shadow(0 0 12px rgba(232, 121, 249, 0.45))
     drop-shadow(0 0 16px rgba(103, 232, 249, 0.4));
 }
@@ -210,10 +186,6 @@
 
   .navbar-title {
     font-size: 1.5rem;
-  }
-
-  .navbar-brand-text::before {
-    display: none;
   }
 
   .navbar-logo {

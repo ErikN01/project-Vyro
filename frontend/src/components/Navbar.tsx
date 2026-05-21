@@ -23,8 +23,8 @@ const Navbar = () => {
         </Link>
 
         <Link to="/" className="navbar-title" aria-label="Vyro home">
-          <span className="navbar-brand-text vyro-brand-text vyro-brand-text--glow">
-            Vyro
+          <span className="vyro-brand-text-glow">
+            <span className="vyro-brand-text">Vyro</span>
           </span>
         </Link>
 
