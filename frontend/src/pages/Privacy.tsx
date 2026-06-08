@@ -4,7 +4,7 @@ export default function Privacy() {
   return (
     <div className="legal-page">
       <div className="legal-card">
-        <h1>Privacy Policy</h1>
+        <h1>Policy</h1>
         <p className="legal-updated">Last updated: 2026-05-08</p>
 
         <h2>1. What we collect</h2>
@@ -43,4 +43,3 @@ export default function Privacy() {
     </div>
   );
 }
-

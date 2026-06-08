@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import AppStoreButtons from '../components/AppStoreButtons';
 import './Landing.css';
 
 const Landing = () => {
@@ -18,6 +19,7 @@ const Landing = () => {
           We're building a platform where you can earn rewards for training and goals. 
           Track your progress, complete challenges, and level up.
         </p>
+        <AppStoreButtons size="lg" />
       </div>
 
       <div className="features-section">
@@ -32,7 +34,7 @@ const Landing = () => {
               <p>Take on fitness challenges and earn rewards</p>
             </div>
           </Link>
-          <Link to="/shop" className="feature-link">
+          <Link to="/rewards" className="feature-link">
             <div className="feature-item">
               <div className="feature-icon">🏆</div>
               <h3>Rewards</h3>

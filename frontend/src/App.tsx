@@ -10,6 +10,8 @@ import ResetPassword from './pages/ResetPassword';
 import Dashboard from './pages/Dashboard';
 import Profile from './pages/Profile';
 import Challenges from './pages/Challenges';
+import ChallengesPreview from './pages/ChallengesPreview';
+import RewardsPreview from './pages/RewardsPreview';
 import ProgressionPlans from './pages/ProgressionPlans';
 import Shop from './pages/Shop';
 import Admin from './pages/Admin';
@@ -33,6 +35,8 @@ function App() {
               <Route path="/contact" element={<Contact />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/privacy" element={<Privacy />} />
+              <Route path="/challenges" element={<ChallengesPreview />} />
+              <Route path="/rewards" element={<RewardsPreview />} />
               <Route path="/register" element={<Register />} />
               <Route path="/login" element={<Login />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -54,7 +58,7 @@ function App() {
                 }
               />
               <Route
-                path="/challenges"
+                path="/app/challenges"
                 element={
                   <ProtectedRoute>
                     <Challenges />
@@ -96,4 +100,3 @@ function App() {
 }
 
 export default App;
-

@@ -1,0 +1,125 @@
+.marketing-page {
+  min-height: calc(100vh - 4rem);
+  color: #f8fafc;
+  padding: 2.5rem 1.25rem 4.5rem;
+  background-color: #060d18;
+  background-image: url('/images/landing-bg.png?v=3');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  position: relative;
+}
+
+.marketing-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 13, 24, 0.55) 0%,
+    rgba(6, 13, 24, 0.75) 45%,
+    rgba(6, 13, 24, 0.9) 100%
+  );
+  pointer-events: none;
+}
+
+.marketing-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.marketing-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.marketing-hero {
+  text-align: center;
+  margin-bottom: 2.75rem;
+  padding-top: 0.5rem;
+}
+
+.marketing-hero .app-store-buttons {
+  margin-top: 1.5rem;
+}
+
+.marketing-hero h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 0.75rem;
+  color: #fff;
+}
+
+.marketing-hero p {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: rgba(226, 232, 240, 0.88);
+}
+
+.marketing-cta-banner {
+  margin-top: 3rem;
+  padding: 2rem;
+  border-radius: 16px;
+  text-align: center;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  backdrop-filter: blur(12px);
+}
+
+.marketing-cta-banner h2 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+.marketing-cta-banner p {
+  color: rgba(226, 232, 240, 0.85);
+  margin-bottom: 1.25rem;
+}
+
+.marketing-cta-banner .app-store-buttons {
+  margin-bottom: 1rem;
+}
+
+.marketing-btn {
+  display: inline-block;
+  padding: 0.8rem 1.4rem;
+  border-radius: 10px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.marketing-btn-primary {
+  background: linear-gradient(135deg, #a78bfa 0%, #60a5fa 100%);
+  color: #fff;
+  border: none;
+  box-shadow: 0 8px 24px rgba(96, 165, 250, 0.25);
+}
+
+.marketing-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(96, 165, 250, 0.35);
+}
+
+.marketing-btn-secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  margin-left: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .marketing-btn-secondary {
+    margin-left: 0;
+    margin-top: 0.75rem;
+  }
+
+  .marketing-cta-banner .marketing-btn {
+    display: block;
+    width: 100%;
+  }
+}

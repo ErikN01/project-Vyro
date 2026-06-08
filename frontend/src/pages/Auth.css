@@ -2,15 +2,31 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 60vh;
-  padding: 2rem;
+  min-height: calc(100vh - 4rem);
+  padding: 2.5rem 1.25rem;
+  background-color: #060d18;
+  background-image: url('/images/landing-bg.png?v=3');
+  background-size: cover;
+  background-position: center top;
+  position: relative;
+  isolation: isolate;
+}
+
+.auth-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 13, 24, 0.82);
+  z-index: 0;
 }
 
 .auth-card {
-  background: white;
+  position: relative;
+  z-index: 1;
+  background: #fff;
   padding: 2.5rem;
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
   width: 100%;
   max-width: 400px;
 }
@@ -45,6 +61,7 @@
   border-radius: 6px;
   font-size: 1rem;
   transition: border-color 0.3s;
+  box-sizing: border-box;
 }
 
 .form-group input:focus {
@@ -121,4 +138,3 @@
 .auth-footer a:hover {
   text-decoration: underline;
 }
-

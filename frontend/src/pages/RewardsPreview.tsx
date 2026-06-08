@@ -1,0 +1,110 @@
+import { Link } from 'react-router-dom';
+import AppStoreButtons from '../components/AppStoreButtons';
+import { earnMethods, levelTiers, spendCategories } from '../data/rewardsInfo';
+import './Marketing.css';
+import './RewardsPreview.css';
+
+const RewardsPreview = () => {
+  return (
+    <div className="marketing-page rewards-preview">
+      <div className="marketing-inner">
+        <header className="marketing-hero">
+          <h1>Train more. Earn more.</h1>
+          <p>
+            Vyro rewards consistency with XP for your rank and coins you can
+            spend in the shop — like Strava meets a loyalty program for fitness.
+          </p>
+          <AppStoreButtons size="lg" />
+        </header>
+
+        <section className="rewards-dual">
+          <div className="rewards-dual-card">
+            <span className="rewards-dual-icon">⚡</span>
+            <h2>XP — your rank</h2>
+            <p>
+              XP tracks long-term progress. Level up to unlock emblems on your
+              profile and access better challenges.
+            </p>
+          </div>
+          <div className="rewards-dual-card">
+            <span className="rewards-dual-icon">🪙</span>
+            <h2>Coins — your wallet</h2>
+            <p>
+              Coins are earned from challenges and streaks. Spend them on gift
+              cards, badges, and exclusive items in the Vyro shop.
+            </p>
+          </div>
+        </section>
+
+        <section className="rewards-section">
+          <h2 className="rewards-section-title">How you earn</h2>
+          <div className="rewards-cards-row">
+            {earnMethods.map((item) => (
+              <div key={item.title} className="rewards-info-card">
+                <span className="rewards-info-icon">{item.icon}</span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="rewards-section">
+          <h2 className="rewards-section-title">What coins unlock</h2>
+          <div className="rewards-cards-row">
+            {spendCategories.map((item) => (
+              <div key={item.title} className="rewards-info-card">
+                <span className="rewards-info-icon">{item.icon}</span>
+                <h3>{item.title}</h3>
+                <p>{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="rewards-section">
+          <h2 className="rewards-section-title">Rank &amp; emblem tiers</h2>
+          <p className="rewards-section-sub">
+            Level up with XP to unlock emblems — your visible proof of progress.
+          </p>
+          <div className="rewards-tier-table-wrap">
+            <table className="rewards-tier-table">
+              <thead>
+                <tr>
+                  <th>Level</th>
+                  <th>XP needed</th>
+                  <th>Emblem</th>
+                  <th>Unlocks</th>
+                </tr>
+              </thead>
+              <tbody>
+                {levelTiers.map((tier) => (
+                  <tr key={tier.level}>
+                    <td>Lvl {tier.level}</td>
+                    <td>{tier.xpRequired.toLocaleString()} XP</td>
+                    <td className="tier-emblem">{tier.emblem}</td>
+                    <td>{tier.unlocks}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div className="marketing-cta-banner">
+          <h2>See a challenge you like?</h2>
+          <p>Pick one, download Vyro, and start earning XP and coins today.</p>
+          <AppStoreButtons size="lg" />
+          <Link to="/challenges" className="marketing-btn marketing-btn-primary">
+            Browse challenges
+          </Link>
+          <Link to="/register" className="marketing-btn marketing-btn-secondary">
+            Create account
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default RewardsPreview;

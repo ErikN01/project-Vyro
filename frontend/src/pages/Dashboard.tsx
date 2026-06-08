@@ -125,7 +125,7 @@ const Dashboard = () => {
                   <p className="reward">Reward: {userData.activeChallenge.reward.description}</p>
                 )}
               </div>
-              <Link to="/challenges" className="btn">View Challenge</Link>
+              <Link to="/app/challenges" className="btn">View Challenge</Link>
               <div className="log-progress-section">
                 <h3 className="log-progress-title">Log progress</h3>
                 {progressMessage && (
@@ -265,7 +265,7 @@ const Dashboard = () => {
             <h2>Get Started</h2>
             <p>You don't have an active challenge.</p>
             <div className="action-buttons">
-              <Link to="/challenges" className="btn btn-primary">Browse Challenges</Link>
+              <Link to="/app/challenges" className="btn btn-primary">Browse Challenges</Link>
             </div>
           </div>
         )}

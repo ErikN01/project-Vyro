@@ -1,0 +1,78 @@
+.app-store-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  align-items: center;
+}
+
+.store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 1rem 0.55rem 0.85rem;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #fff;
+  background: #0b1220;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  min-width: 10.5rem;
+}
+
+.store-badge:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.store-badge-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+}
+
+.store-badge-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  text-align: left;
+}
+
+.store-badge-line {
+  font-size: 0.62rem;
+  opacity: 0.85;
+}
+
+.store-badge-name {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.app-store-buttons--lg .store-badge {
+  padding: 0.7rem 1.2rem 0.7rem 1rem;
+  min-width: 11.5rem;
+}
+
+.app-store-buttons--lg .store-badge-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.app-store-buttons--lg .store-badge-name {
+  font-size: 1.1rem;
+}
+
+@media (max-width: 480px) {
+  .app-store-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .store-badge {
+    width: 100%;
+    max-width: 16rem;
+    justify-content: center;
+  }
+}
