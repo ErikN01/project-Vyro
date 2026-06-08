@@ -20,6 +20,16 @@
   z-index: 0;
 }
 
+@media (max-width: 768px) {
+  .auth-container {
+    background-position: center 18%;
+  }
+
+  .auth-container::before {
+    background: rgba(6, 13, 24, 0.55);
+  }
+}
+
 .auth-card {
   position: relative;
   z-index: 1;

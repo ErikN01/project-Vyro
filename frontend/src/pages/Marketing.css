@@ -112,6 +112,21 @@
   margin-left: 0.75rem;
 }
 
+@media (max-width: 768px) {
+  .marketing-page {
+    background-position: center 18%;
+  }
+
+  .marketing-page::before {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 13, 24, 0.2) 0%,
+      rgba(6, 13, 24, 0.4) 50%,
+      rgba(6, 13, 24, 0.58) 100%
+    );
+  }
+}
+
 @media (max-width: 600px) {
   .marketing-btn-secondary {
     margin-left: 0;

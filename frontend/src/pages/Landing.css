@@ -158,7 +158,19 @@
 
 @media (max-width: 768px) {
   .landing {
-    background-position: 65% top;
+    min-height: 100dvh;
+    background-position: center 18%;
+  }
+
+  /* Lighter vignette on small screens so the artwork stays visible */
+  .landing::after {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 13, 24, 0.06) 0%,
+      transparent 28%,
+      transparent 62%,
+      rgba(6, 13, 24, 0.22) 100%
+    );
   }
 
   .landing-hero {
