@@ -1,0 +1,118 @@
+.leaderboard-table-wrap {
+  overflow-x: auto;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(10px);
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  color: rgba(226, 232, 240, 0.92);
+}
+
+.leaderboard-table th {
+  background: rgba(0, 0, 0, 0.25);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.leaderboard-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.leaderboard-row--top1 {
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.leaderboard-row--top2 {
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.leaderboard-row--top3 {
+  background: rgba(180, 83, 9, 0.08);
+}
+
+.lb-rank {
+  font-weight: 700;
+  width: 4rem;
+}
+
+.lb-medal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.lb-medal--1 {
+  background: linear-gradient(135deg, #fcd34d, #f59e0b);
+  color: #1a1a2e;
+}
+
+.lb-medal--2 {
+  background: linear-gradient(135deg, #e2e8f0, #94a3b8);
+  color: #1a1a2e;
+}
+
+.lb-medal--3 {
+  background: linear-gradient(135deg, #fdba74, #c2410c);
+  color: #fff;
+}
+
+.lb-name {
+  font-weight: 600;
+  color: #fff;
+}
+
+.lb-country {
+  margin-left: 0.4rem;
+  font-size: 0.75rem;
+  color: rgba(148, 163, 184, 0.9);
+  font-weight: 500;
+}
+
+.lb-emblem {
+  color: #c4b5fd;
+  font-weight: 500;
+}
+
+.lb-xp {
+  color: #93c5fd;
+  font-weight: 600;
+}
+
+.lb-weekly {
+  color: #6ee7b7;
+  font-weight: 600;
+}
+
+.leaderboard-note {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(148, 163, 184, 0.9);
+}
+
+@media (max-width: 640px) {
+  .leaderboard-table th:nth-child(3),
+  .leaderboard-table td:nth-child(3) {
+    display: none;
+  }
+}

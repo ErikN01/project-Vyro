@@ -31,6 +31,9 @@ const Navbar = () => {
             <>
               <Link to="/dashboard">Dashboard</Link>
               <Link to="/app/challenges">My challenges</Link>
+              <Link to="/leaderboard" className={isActive('/leaderboard')}>
+                Leaderboard
+              </Link>
               <Link to="/shop">Shop</Link>
               {user?.role === 'admin' && <Link to="/admin">Admin</Link>}
               <Link to="/profile" className="user-info">
@@ -47,6 +50,9 @@ const Navbar = () => {
               </Link>
               <Link to="/rewards" className={isActive('/rewards')}>
                 Rewards
+              </Link>
+              <Link to="/leaderboard" className={isActive('/leaderboard')}>
+                Leaderboard
               </Link>
               <Link to="/login" className={isActive('/login')}>
                 Login

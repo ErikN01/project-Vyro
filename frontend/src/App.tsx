@@ -12,6 +12,7 @@ import Profile from './pages/Profile';
 import Challenges from './pages/Challenges';
 import ChallengesPreview from './pages/ChallengesPreview';
 import RewardsPreview from './pages/RewardsPreview';
+import LeaderboardPreview from './pages/LeaderboardPreview';
 import ProgressionPlans from './pages/ProgressionPlans';
 import Shop from './pages/Shop';
 import Admin from './pages/Admin';
@@ -37,6 +38,7 @@ function App() {
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/challenges" element={<ChallengesPreview />} />
               <Route path="/rewards" element={<RewardsPreview />} />
+              <Route path="/leaderboard" element={<LeaderboardPreview />} />
               <Route path="/register" element={<Register />} />
               <Route path="/login" element={<Login />} />
               <Route path="/forgot-password" element={<ForgotPassword />} />
