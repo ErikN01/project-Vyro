@@ -24,11 +24,8 @@ const Navbar = () => {
           <img
             className="navbar-title-logo"
             src="/images/Vyro-logo2.png?v=20260521"
-            alt=""
+            alt="Vyro"
           />
-          <span className="vyro-brand-text-glow">
-            <span className="vyro-brand-text">Vyro</span>
-          </span>
         </Link>
 
         <div className="navbar-links">
