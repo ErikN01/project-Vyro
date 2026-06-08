@@ -21,6 +21,11 @@ const Navbar = () => {
         <div className="navbar-spacer" aria-hidden="true" />
 
         <Link to="/" className="navbar-title" aria-label="Vyro home">
+          <img
+            className="navbar-title-logo"
+            src="/images/Vyro-logo2.png?v=20260521"
+            alt=""
+          />
           <span className="vyro-brand-text-glow">
             <span className="vyro-brand-text">Vyro</span>
           </span>

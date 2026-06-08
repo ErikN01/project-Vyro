@@ -27,12 +27,26 @@
 .navbar-title {
   grid-column: 2;
   justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
   text-decoration: none;
   font-size: 1.85rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.2;
   padding: 0.1rem 0;
+}
+
+.navbar-title-logo {
+  width: 2.25rem;
+  height: 2.25rem;
+  object-fit: contain;
+  object-position: center;
+  flex-shrink: 0;
+  display: block;
+  transform: scale(1.35);
+  transform-origin: center;
 }
 
 .navbar-title .vyro-brand-text {
@@ -119,6 +133,13 @@
     grid-row: 1;
     justify-self: start;
     font-size: 1.5rem;
+    gap: 0.4rem;
+  }
+
+  .navbar-title-logo {
+    width: 1.85rem;
+    height: 1.85rem;
+    transform: scale(1.25);
   }
 
   .navbar-links {
