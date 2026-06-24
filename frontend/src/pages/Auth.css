@@ -22,7 +22,11 @@
 
 @media (max-width: 768px) {
   .auth-container {
-    background-image: url('/images/landing-bg-mobile.jpg');
+    background-image:
+      radial-gradient(ellipse at 15% 25%, rgba(120, 60, 220, 0.45) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 65%, rgba(40, 90, 220, 0.35) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 85%, rgba(80, 30, 180, 0.25) 0%, transparent 45%),
+      linear-gradient(160deg, #06091a 0%, #0d1440 40%, #130a2e 70%, #060d18 100%);
     background-position: center 18%;
   }
 
