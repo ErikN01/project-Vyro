@@ -159,7 +159,7 @@
 @media (max-width: 768px) {
   .landing {
     min-height: 100dvh;
-    background-image: url('/images/landing-bg-mobile.webp');
+    background-image: url('/images/landing-bg-mobile.jpg');
     background-position: center 18%;
   }
 
