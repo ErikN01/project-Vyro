@@ -135,6 +135,20 @@ public class AuthService : IAuthService
             throw new Exception("Invalid credentials");
         }
 
+        if (user.IsBanned)
+            throw new Exception("This account has been banned.");
+
+        if (user.IsSuspended && (user.SuspendedUntil == null || user.SuspendedUntil > DateTime.UtcNow))
+            throw new Exception("This account is suspended.");
+
+        // Auto-lift expired suspensions
+        if (user.IsSuspended && user.SuspendedUntil <= DateTime.UtcNow)
+        {
+            user.IsSuspended = false;
+            user.SuspendedUntil = null;
+            await Users.ReplaceOneAsync(u => u.Id == user.Id, user);
+        }
+
         // Generate token and return
         var token = GenerateToken(user.Id!);
 

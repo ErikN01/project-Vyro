@@ -30,6 +30,9 @@ public class Challenge
     [BsonElement("reward")]
     public Reward Reward { get; set; } = new();
 
+    [BsonElement("xpReward")]
+    public int XpReward { get; set; } = 100;
+
     [BsonElement("difficulty")]
     public string Difficulty { get; set; } = "medium";
 
@@ -46,7 +49,7 @@ public class Reward
     public string Type { get; set; } = string.Empty; // giftcard, points, badge
 
     [BsonElement("value")]
-    public object Value { get; set; } = new();
+    public int Value { get; set; } = 0;
 
     [BsonElement("description")]
     public string Description { get; set; } = string.Empty;

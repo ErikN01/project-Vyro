@@ -56,6 +56,11 @@
   color: #fca5a5;
 }
 
+.preview-difficulty--elite {
+  background: rgba(251, 146, 60, 0.15);
+  color: #fdba74;
+}
+
 .preview-challenge-card h2 {
   font-size: 1.35rem;
   margin-bottom: 0.5rem;

@@ -187,6 +187,7 @@ public class AdminController : ControllerBase
                 TargetDuration = challengeDto.TargetDuration,
                 TargetReps = challengeDto.TargetReps,
                 Reward = challengeDto.Reward,
+                XpReward = challengeDto.XpReward > 0 ? challengeDto.XpReward : 100,
                 Difficulty = challengeDto.Difficulty ?? "medium",
                 IsActive = challengeDto.IsActive ?? true,
                 CreatedAt = DateTime.UtcNow
@@ -225,6 +226,7 @@ public class AdminController : ControllerBase
             if (challengeDto.TargetDuration.HasValue) challenge.TargetDuration = challengeDto.TargetDuration;
             if (challengeDto.TargetReps.HasValue) challenge.TargetReps = challengeDto.TargetReps;
             if (challengeDto.Reward != null) challenge.Reward = challengeDto.Reward;
+            if (challengeDto.XpReward.HasValue && challengeDto.XpReward > 0) challenge.XpReward = challengeDto.XpReward.Value;
             if (challengeDto.Difficulty != null) challenge.Difficulty = challengeDto.Difficulty;
             if (challengeDto.IsActive.HasValue) challenge.IsActive = challengeDto.IsActive.Value;
 
@@ -298,6 +300,20 @@ public class AdminController : ControllerBase
         }
     }
 
+    private static UserAdminDto ToAdminDto(User u) => new()
+    {
+        Id = u.Id,
+        Email = u.Email,
+        Name = u.Name,
+        Points = u.Points,
+        Role = u.Role,
+        IsBanned = u.IsBanned,
+        IsSuspended = u.IsSuspended,
+        SuspendedUntil = u.SuspendedUntil,
+        BanReason = u.BanReason,
+        CreatedAt = u.CreatedAt
+    };
+
     // Update user role
     [HttpPut("users/{id}/role")]
     public async Task<IActionResult> UpdateUserRole(string id, [FromBody] UpdateRoleDto roleDto)
@@ -317,7 +333,7 @@ public class AdminController : ControllerBase
 
             user.Role = roleDto.Role;
             await Users.ReplaceOneAsync(u => u.Id == id, user);
-            return Ok(new { message = "User role updated", user });
+            return Ok(new { message = "User role updated", user = ToAdminDto(user) });
         }
         catch (Exception ex)
         {
@@ -345,7 +361,7 @@ public class AdminController : ControllerBase
             user.IsBanned = true;
             user.BanReason = banDto.Reason;
             await Users.ReplaceOneAsync(u => u.Id == id, user);
-            return Ok(new { message = "User banned successfully", user });
+            return Ok(new { message = "User banned successfully", user = ToAdminDto(user) });
         }
         catch (Exception ex)
         {
@@ -373,7 +389,7 @@ public class AdminController : ControllerBase
             user.IsBanned = false;
             user.BanReason = null;
             await Users.ReplaceOneAsync(u => u.Id == id, user);
-            return Ok(new { message = "User unbanned successfully", user });
+            return Ok(new { message = "User unbanned successfully", user = ToAdminDto(user) });
         }
         catch (Exception ex)
         {
@@ -404,7 +420,7 @@ public class AdminController : ControllerBase
                 user.SuspendedUntil = DateTime.UtcNow.AddDays(suspendDto.Days);
             }
             await Users.ReplaceOneAsync(u => u.Id == id, user);
-            return Ok(new { message = "User suspended successfully", user });
+            return Ok(new { message = "User suspended successfully", user = ToAdminDto(user) });
         }
         catch (Exception ex)
         {
@@ -432,7 +448,7 @@ public class AdminController : ControllerBase
             user.IsSuspended = false;
             user.SuspendedUntil = null;
             await Users.ReplaceOneAsync(u => u.Id == id, user);
-            return Ok(new { message = "User unsuspended successfully", user });
+            return Ok(new { message = "User unsuspended successfully", user = ToAdminDto(user) });
         }
         catch (Exception ex)
         {
@@ -459,7 +475,7 @@ public class AdminController : ControllerBase
 
             user.Points += rewardDto.Points;
             await Users.ReplaceOneAsync(u => u.Id == id, user);
-            return Ok(new { message = $"Reward given: {rewardDto.Points} points", user });
+            return Ok(new { message = $"Reward given: {rewardDto.Points} points", user = ToAdminDto(user) });
         }
         catch (Exception ex)
         {
@@ -489,7 +505,7 @@ public class AdminController : ControllerBase
             if (updateDto.Points.HasValue) user.Points = updateDto.Points.Value;
 
             await Users.ReplaceOneAsync(u => u.Id == id, user);
-            return Ok(new { message = "User updated successfully", user });
+            return Ok(new { message = "User updated successfully", user = ToAdminDto(user) });
         }
         catch (Exception ex)
         {

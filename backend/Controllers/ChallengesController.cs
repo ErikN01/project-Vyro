@@ -186,17 +186,14 @@ public class ChallengesController : ControllerBase
                     user.CompletedChallenges.Add(id);
                 }
 
-                // Give points if reward type is points
-                if (challenge.Reward.Type == "points" && challenge.Reward.Value is int points)
+                // Give coins if reward type is points
+                if (challenge.Reward.Type == "points")
                 {
-                    user.Points += points;
+                    user.Points += challenge.Reward.Value;
                 }
 
-                // XP for level/emblem (same as points or 100 per completion)
-                var xpGain = challenge.Reward.Type == "points" && challenge.Reward.Value is int xpVal
-                    ? xpVal
-                    : 100;
-                user.Xp += xpGain;
+                // XP is always awarded independently of reward type
+                user.Xp += challenge.XpReward > 0 ? challenge.XpReward : 100;
 
                 await Users.ReplaceOneAsync(u => u.Id == userId, user);
 

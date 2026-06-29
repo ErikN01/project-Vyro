@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Vyro.Api.DTOs;
 using Vyro.Api.Services;
 
@@ -17,6 +18,7 @@ public class AuthController : ControllerBase
 
     // Register new user
     [HttpPost("register")]
+    [EnableRateLimiting("public-write")]
     public async Task<IActionResult> Register([FromBody] RegisterDto registerDto)
     {
         try
@@ -32,6 +34,7 @@ public class AuthController : ControllerBase
 
     // Login user
     [HttpPost("login")]
+    [EnableRateLimiting("public-write")]
     public async Task<IActionResult> Login([FromBody] LoginDto loginDto)
     {
         try
@@ -47,6 +50,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("forgot-password")]
+    [EnableRateLimiting("public-write")]
     public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordDto dto)
     {
         try

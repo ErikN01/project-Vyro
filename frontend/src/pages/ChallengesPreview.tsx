@@ -40,7 +40,7 @@ function mapApiChallenge(c: ApiChallenge): ShowcaseChallenge {
     title: c.title,
     description: c.description,
     exerciseType: c.exerciseType,
-    difficulty: (['easy', 'medium', 'hard'].includes(c.difficulty)
+    difficulty: (['easy', 'medium', 'hard', 'elite'].includes(c.difficulty)
       ? c.difficulty
       : 'medium') as ShowcaseChallenge['difficulty'],
     durationLabel: duration,

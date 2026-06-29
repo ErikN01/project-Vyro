@@ -14,6 +14,7 @@ import ChallengesPreview from './pages/ChallengesPreview';
 import RewardsPreview from './pages/RewardsPreview';
 import LeaderboardPreview from './pages/LeaderboardPreview';
 import ProgressionPlans from './pages/ProgressionPlans';
+import RoutePlanner from './pages/RoutePlanner';
 import Shop from './pages/Shop';
 import Admin from './pages/Admin';
 import Contact from './pages/Contact';
@@ -75,6 +76,7 @@ function App() {
                   </ProtectedRoute>
                 }
               />
+              <Route path="/routes" element={<RoutePlanner />} />
               <Route
                 path="/shop"
                 element={

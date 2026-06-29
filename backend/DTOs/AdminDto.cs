@@ -33,6 +33,7 @@ public class CreateChallengeDto
     public int? TargetDuration { get; set; }
     public int? TargetReps { get; set; }
     public Reward Reward { get; set; } = new();
+    public int XpReward { get; set; } = 100;
     public string? Difficulty { get; set; }
     public bool? IsActive { get; set; }
 }
@@ -46,6 +47,7 @@ public class UpdateChallengeDto
     public int? TargetDuration { get; set; }
     public int? TargetReps { get; set; }
     public Reward? Reward { get; set; }
+    public int? XpReward { get; set; }
     public string? Difficulty { get; set; }
     public bool? IsActive { get; set; }
 }
@@ -75,4 +77,18 @@ public class UpdateUserDto
     public string? Name { get; set; }
     public string? Email { get; set; }
     public int? Points { get; set; }
+}
+
+public class UserAdminDto
+{
+    public string? Id { get; set; }
+    public string Email { get; set; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
+    public int Points { get; set; }
+    public string Role { get; set; } = "user";
+    public bool IsBanned { get; set; }
+    public bool IsSuspended { get; set; }
+    public DateTime? SuspendedUntil { get; set; }
+    public string? BanReason { get; set; }
+    public DateTime CreatedAt { get; set; }
 }
