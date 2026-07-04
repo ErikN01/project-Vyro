@@ -6,14 +6,13 @@ export default function VyroMobileBg() {
 
   useEffect(() => {
     if (!hostRef.current) return;
-    // Explicit type after null guard so inner closures see HTMLDivElement, not null
     const host: HTMLDivElement = hostRef.current;
 
     const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
     function ring(
       cx: number, cy: number, r: number,
-      frac: number, col: string, sw: number, _glow: number,
+      frac: number, col: string, sw: number,
     ) {
       const C = 2 * Math.PI * r;
       const cx1 = cx.toFixed(1), cy1 = cy.toFixed(1), r1 = r.toFixed(1);
@@ -22,15 +21,22 @@ export default function VyroMobileBg() {
       return (
         // Track
         `<circle cx="${cx1}" cy="${cy1}" r="${r1}" fill="none" stroke="rgba(120,120,180,.13)" stroke-width="${sw.toFixed(1)}"/>` +
-        // Glow — wider semi-transparent arc instead of filter:drop-shadow (GPU-safe on iOS)
+        // Glow — wider semi-transparent arc (no filter:drop-shadow, stays on GPU layer)
         `<circle cx="${cx1}" cy="${cy1}" r="${r1}" fill="none" stroke="${col}" stroke-width="${(sw * 3).toFixed(1)}" stroke-linecap="round" stroke-dasharray="${dash}" transform="${rot}" opacity="0.18"/>` +
         // Progress arc
         `<circle cx="${cx1}" cy="${cy1}" r="${r1}" fill="none" stroke="${col}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" stroke-dasharray="${dash}" transform="${rot}"/>`
       );
     }
 
-    function spinG(cx: number, cy: number, dur: number, dir: number, inner: string) {
-      return `<g data-spin="${dur}" data-dir="${dir}" data-cx="${cx.toFixed(1)}" data-cy="${cy.toFixed(1)}">${inner}</g>`;
+    // CSS animation on the <g> instead of rAF transform updates.
+    // CSS animations run on the compositor thread on iOS → no scroll flicker.
+    // transform-box:fill-box + transform-origin:center rotates around (cx,cy)
+    // because all circles share the same center, so the group bbox is centered there.
+    function spinG(dur: number, dir: number, inner: string) {
+      const anim = dir === 1 ? 'vmb-spin-cw' : 'vmb-spin-ccw';
+      const style = `transform-box:fill-box;transform-origin:center center;` +
+                    `animation:${anim} ${dur}s linear infinite;will-change:transform;`;
+      return `<g style="${style}">${inner}</g>`;
     }
 
     function build(W: number, H: number): string {
@@ -40,7 +46,6 @@ export default function VyroMobileBg() {
       const cy = H * 0.46;
       const baseR = minD * 0.30;
       const sw = clamp(minD * 0.02, 6, 16);
-      const glow = clamp(minD * 0.012, 5, 12);
 
       // Three concentric rings: outer violet (72%), middle magenta (48%) reversed, inner blue (90%)
       const centralDefs: Array<[number, number, string, number, number]> = [
@@ -50,10 +55,10 @@ export default function VyroMobileBg() {
       ];
       let central = '';
       for (const [r, frac, col, dur, dir] of centralDefs) {
-        central += spinG(cx, cy, dur, dir, ring(cx, cy, r, frac, col, sw, glow));
+        central += spinG(dur, dir, ring(cx, cy, r, frac, col, sw));
       }
 
-      // Five scattered member rings at viewport-relative positions
+      // Five scattered member rings (static — no rotation)
       const scatterDefs: Array<[number, number, number, string, number]> = [
         [0.13, 0.15,  minD * 0.075, '#a06bff', 0.60],
         [0.86, 0.18,  minD * 0.055, '#4d9fff', 0.82],
@@ -64,7 +69,7 @@ export default function VyroMobileBg() {
       let extra = '';
       for (const [fx, fy, sr, col, frac] of scatterDefs) {
         const ssw = clamp(sr * 0.28, 3, 7);
-        extra += `<g>${ring(W * fx, H * fy, sr, frac, col, ssw, glow * 0.7)}</g>`;
+        extra += `<g>${ring(W * fx, H * fy, sr, frac, col, ssw)}</g>`;
       }
 
       return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${central}${extra}</svg>`;
@@ -74,7 +79,6 @@ export default function VyroMobileBg() {
       host.innerHTML = build(host.clientWidth, host.clientHeight);
     }
 
-    // Throttle resize redraws to one rAF
     let schedRaf: number | null = null;
     function schedule() {
       if (schedRaf !== null) cancelAnimationFrame(schedRaf);
@@ -92,25 +96,7 @@ export default function VyroMobileBg() {
     }
     window.addEventListener('orientationchange', schedule);
 
-    // rAF-driven rotation — deliberately not CSS keyframes so it keeps running
-    // even when the OS has "reduce motion" enabled (avoids a frozen look).
-    const t0 = performance.now();
-    let animRaf: number;
-
-    function tick() {
-      const now = (performance.now() - t0) / 1000;
-      host.querySelectorAll<SVGGElement>('[data-spin]').forEach(g => {
-        const dur = +(g.dataset.spin ?? 1);
-        const dir = +(g.dataset.dir ?? 1);
-        const ang = ((dir * (now / dur) * 360) % 360 + 360) % 360;
-        g.setAttribute('transform', `rotate(${ang.toFixed(2)} ${g.dataset.cx ?? 0} ${g.dataset.cy ?? 0})`);
-      });
-      animRaf = requestAnimationFrame(tick);
-    }
-    animRaf = requestAnimationFrame(tick);
-
     return () => {
-      cancelAnimationFrame(animRaf);
       if (schedRaf !== null) cancelAnimationFrame(schedRaf);
       ro?.disconnect();
       if (!window.ResizeObserver) window.removeEventListener('resize', schedule);

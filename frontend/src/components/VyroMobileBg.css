@@ -31,3 +31,15 @@
     display: none;
   }
 }
+
+/* Ring rotation — CSS animations run on the compositor thread on iOS,
+   so they don't trigger repaints during scroll (unlike rAF transforms). */
+@keyframes vmb-spin-cw {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes vmb-spin-ccw {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
