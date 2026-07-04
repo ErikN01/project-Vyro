@@ -343,9 +343,12 @@
   .route-map {
     height: 400px;
   }
+}
 
+/* Mobile/tablet: transparent so VyroMobileBg animated rings show through */
+@media (max-width: 1023px) {
   .route-planner {
-    background-image: url('/images/landing-bg-mobile.jpg');
-    background-position: center top;
+    background-image: none;
+    background-color: transparent;
   }
 }

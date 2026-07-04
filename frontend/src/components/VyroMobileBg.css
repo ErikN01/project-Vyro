@@ -1,0 +1,26 @@
+.vyro-mobile-bg {
+  position: fixed;
+  inset: 0;
+  height: 100dvh; /* avoids layout jump when mobile URL bar hides/shows */
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 42%, rgba(139, 92, 246, 0.20) 0%, transparent 55%),
+    radial-gradient(120% 65% at 8% 105%,  rgba(60, 110, 224, 0.18) 0%, transparent 55%),
+    linear-gradient(180deg, #0a0a1e 0%, #08091a 45%, #06060f 100%);
+}
+
+.vyro-mobile-bg > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Hidden on desktop — the existing desktop background takes over above this breakpoint */
+@media (min-width: 1024px) {
+  .vyro-mobile-bg {
+    display: none;
+  }
+}

@@ -112,10 +112,11 @@
   margin-left: 0.75rem;
 }
 
-@media (max-width: 768px) {
+/* Mobile/tablet: transparent so VyroMobileBg animated rings show through */
+@media (max-width: 1023px) {
   .marketing-page {
-    background-image: url('/images/landing-bg-mobile.jpg');
-    background-position: center top;
+    background-image: none;
+    background-color: transparent;
   }
 
   .marketing-page::before {
@@ -123,7 +124,7 @@
       180deg,
       rgba(6, 13, 24, 0.2) 0%,
       rgba(6, 13, 24, 0.4) 50%,
-      rgba(6, 13, 24, 0.58) 100%
+      rgba(6, 13, 24, 0.55) 100%
     );
   }
 }

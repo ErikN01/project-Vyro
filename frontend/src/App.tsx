@@ -22,6 +22,7 @@ import Terms from './pages/Terms';
 import Privacy from './pages/Privacy';
 import ProtectedRoute from './components/ProtectedRoute';
 import Footer from './components/Footer';
+import VyroMobileBg from './components/VyroMobileBg';
 import './App.css';
 
 function App() {
@@ -29,6 +30,7 @@ function App() {
     <AuthProvider>
       <Router>
         <div className="app">
+          <VyroMobileBg />
           <Navbar />
           <main className="main-content">
             <Routes>

@@ -156,14 +156,13 @@
   font-size: 1rem;
 }
 
-@media (max-width: 768px) {
+/* Mobile/tablet: transparent so VyroMobileBg animated rings show through */
+@media (max-width: 1023px) {
   .landing {
-    min-height: 100dvh;
-    background-image: url('/images/landing-bg-mobile.jpg');
-    background-position: center top;
+    background-image: none;
+    background-color: transparent;
   }
 
-  /* Lighter vignette on small screens so the artwork stays visible */
   .landing::after {
     background: linear-gradient(
       180deg,
@@ -172,6 +171,13 @@
       transparent 62%,
       rgba(6, 13, 24, 0.22) 100%
     );
+  }
+}
+
+/* Phone-only layout adjustments */
+@media (max-width: 768px) {
+  .landing {
+    min-height: 100dvh;
   }
 
   .landing-hero {
