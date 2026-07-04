@@ -8,6 +8,13 @@
     radial-gradient(120% 90% at 50% 42%, rgba(139, 92, 246, 0.20) 0%, transparent 55%),
     radial-gradient(120% 65% at 8% 105%,  rgba(60, 110, 224, 0.18) 0%, transparent 55%),
     linear-gradient(180deg, #0a0a1e 0%, #08091a 45%, #06060f 100%);
+  /* Force the element onto its own GPU compositing layer so rAF transform
+     updates don't trigger a software repaint on iOS during scroll. */
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  will-change: transform;
 }
 
 .vyro-mobile-bg > svg {

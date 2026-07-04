@@ -137,10 +137,6 @@ export default function RoutePlanner() {
     <div className="route-planner">
       <div className="route-planner-header">
         <h1>Route Planner</h1>
-        <p className="route-planner-sub">
-          Click on the map to place waypoints. Save your route and export it as a GPX file
-          to use in the Vyro app.
-        </p>
       </div>
 
       <div className="route-planner-layout">

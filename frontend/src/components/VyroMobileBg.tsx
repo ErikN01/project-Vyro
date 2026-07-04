@@ -13,15 +13,19 @@ export default function VyroMobileBg() {
 
     function ring(
       cx: number, cy: number, r: number,
-      frac: number, col: string, sw: number, glow: number,
+      frac: number, col: string, sw: number, _glow: number,
     ) {
       const C = 2 * Math.PI * r;
+      const cx1 = cx.toFixed(1), cy1 = cy.toFixed(1), r1 = r.toFixed(1);
+      const dash = `${(C * frac).toFixed(1)} ${C.toFixed(1)}`;
+      const rot  = `rotate(-90 ${cx1} ${cy1})`;
       return (
-        `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="rgba(120,120,180,.13)" stroke-width="${sw.toFixed(1)}"/>` +
-        `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round"` +
-        ` stroke-dasharray="${(C * frac).toFixed(1)} ${C.toFixed(1)}"` +
-        ` transform="rotate(-90 ${cx.toFixed(1)} ${cy.toFixed(1)})"` +
-        ` style="filter:drop-shadow(0 0 ${glow.toFixed(1)}px ${col}99)"/>`
+        // Track
+        `<circle cx="${cx1}" cy="${cy1}" r="${r1}" fill="none" stroke="rgba(120,120,180,.13)" stroke-width="${sw.toFixed(1)}"/>` +
+        // Glow — wider semi-transparent arc instead of filter:drop-shadow (GPU-safe on iOS)
+        `<circle cx="${cx1}" cy="${cy1}" r="${r1}" fill="none" stroke="${col}" stroke-width="${(sw * 3).toFixed(1)}" stroke-linecap="round" stroke-dasharray="${dash}" transform="${rot}" opacity="0.18"/>` +
+        // Progress arc
+        `<circle cx="${cx1}" cy="${cy1}" r="${r1}" fill="none" stroke="${col}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" stroke-dasharray="${dash}" transform="${rot}"/>`
       );
     }
 
