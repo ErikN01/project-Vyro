@@ -10,44 +10,48 @@ export default function VyroMobileBg() {
 
     const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
+    // One ring = faint full track + a partial progress arc starting at the top.
+    // No filter:drop-shadow — SVG filters break GPU compositing on iOS and cause
+    // scroll flicker. Glow is approximated with a wider semi-transparent arc instead.
     function ring(
       cx: number, cy: number, r: number,
       frac: number, col: string, sw: number,
     ) {
-      const C = 2 * Math.PI * r;
+      const C   = 2 * Math.PI * r;
       const cx1 = cx.toFixed(1), cy1 = cy.toFixed(1), r1 = r.toFixed(1);
       const dash = `${(C * frac).toFixed(1)} ${C.toFixed(1)}`;
       const rot  = `rotate(-90 ${cx1} ${cy1})`;
       return (
-        // Track
         `<circle cx="${cx1}" cy="${cy1}" r="${r1}" fill="none" stroke="rgba(120,120,180,.13)" stroke-width="${sw.toFixed(1)}"/>` +
-        // Glow — wider semi-transparent arc (no filter:drop-shadow, stays on GPU layer)
+        // Glow layer (wider, semi-transparent — GPU-safe replacement for drop-shadow)
         `<circle cx="${cx1}" cy="${cy1}" r="${r1}" fill="none" stroke="${col}" stroke-width="${(sw * 3).toFixed(1)}" stroke-linecap="round" stroke-dasharray="${dash}" transform="${rot}" opacity="0.18"/>` +
         // Progress arc
         `<circle cx="${cx1}" cy="${cy1}" r="${r1}" fill="none" stroke="${col}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" stroke-dasharray="${dash}" transform="${rot}"/>`
       );
     }
 
-    // CSS animation on the <g> instead of rAF transform updates.
-    // CSS animations run on the compositor thread on iOS → no scroll flicker.
-    // transform-box:fill-box + transform-origin:center rotates around (cx,cy)
-    // because all circles share the same center, so the group bbox is centered there.
+    // Wrap a ring in a <g> that the rAF loop will rotate.
+    // We use CSS style.transform (compositor-threaded) rather than the SVG transform
+    // attribute (main-thread painted) — this is what prevents iOS scroll flicker.
+    // transform-box:fill-box + transform-origin:center rotates around (cx,cy) because
+    // all circles in the group share the same center, making the bbox centered there.
     function spinG(dur: number, dir: number, inner: string) {
-      const anim = dir === 1 ? 'vmb-spin-cw' : 'vmb-spin-ccw';
-      const style = `transform-box:fill-box;transform-origin:center center;` +
-                    `animation:${anim} ${dur}s linear infinite;will-change:transform;`;
-      return `<g style="${style}">${inner}</g>`;
+      return (
+        `<g data-spin="${dur}" data-dir="${dir}"` +
+        ` style="transform-box:fill-box;transform-origin:center center;will-change:transform;">` +
+        `${inner}</g>`
+      );
     }
 
     function build(W: number, H: number): string {
       if (W < 2 || H < 2) return '';
       const minD = Math.min(W, H);
-      const cx = W / 2;
-      const cy = H * 0.46;
+      const cx   = W / 2;
+      const cy   = H * 0.46;
       const baseR = minD * 0.30;
-      const sw = clamp(minD * 0.02, 6, 16);
+      const sw    = clamp(minD * 0.02, 6, 16);
 
-      // Three concentric rings: outer violet (72%), middle magenta (48%) reversed, inner blue (90%)
+      // Three concentric rings: outer violet 72%, middle magenta 48% reversed, inner blue 90%
       const centralDefs: Array<[number, number, string, number, number]> = [
         [baseR,        0.72, '#8b5cf6', 22,  1],
         [baseR * 0.75, 0.48, '#d855f0', 17, -1],
@@ -58,7 +62,7 @@ export default function VyroMobileBg() {
         central += spinG(dur, dir, ring(cx, cy, r, frac, col, sw));
       }
 
-      // Five scattered member rings (static — no rotation)
+      // Five scattered member rings — static, no rotation
       const scatterDefs: Array<[number, number, number, string, number]> = [
         [0.13, 0.15,  minD * 0.075, '#a06bff', 0.60],
         [0.86, 0.18,  minD * 0.055, '#4d9fff', 0.82],
@@ -96,7 +100,26 @@ export default function VyroMobileBg() {
     }
     window.addEventListener('orientationchange', schedule);
 
+    // rAF animation loop — rotation is computed from elapsed time so it stays
+    // continuous across SVG rebuilds (resize/rotate). Uses g.style.transform
+    // (CSS transform → compositor thread) not setAttribute (SVG attr → main thread).
+    const t0 = performance.now();
+    let animRaf: number;
+
+    function tick() {
+      const now = (performance.now() - t0) / 1000;
+      host.querySelectorAll<SVGGElement>('[data-spin]').forEach(g => {
+        const dur = +(g.dataset.spin ?? 1);
+        const dir = +(g.dataset.dir ?? 1);
+        const ang = ((dir * (now / dur) * 360) % 360 + 360) % 360;
+        g.style.transform = `rotate(${ang.toFixed(2)}deg)`;
+      });
+      animRaf = requestAnimationFrame(tick);
+    }
+    animRaf = requestAnimationFrame(tick);
+
     return () => {
+      cancelAnimationFrame(animRaf);
       if (schedRaf !== null) cancelAnimationFrame(schedRaf);
       ro?.disconnect();
       if (!window.ResizeObserver) window.removeEventListener('resize', schedule);
