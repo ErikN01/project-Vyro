@@ -2,107 +2,85 @@ import { useEffect, useRef } from 'react';
 import './VyroMobileBg.css';
 
 export default function VyroMobileBg() {
-  const hostRef = useRef<HTMLDivElement>(null);
-  const iconRef = useRef<HTMLDivElement>(null);
+  const foilRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!hostRef.current || !iconRef.current) return;
-    const host: HTMLDivElement = hostRef.current;
-    const iconLayer: HTMLDivElement = iconRef.current;
+    if (!foilRef.current) return;
+    const foil: HTMLDivElement = foilRef.current;
 
-    function icon(opacity: number) {
-      return `stroke:#ffffff;opacity:${opacity};fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;`;
+    // rAF-driven sweep — immune to OS/browser "reduce motion" pausing CSS animations.
+    // Reproduces the same 0% → 200% over 26s timing as the old @keyframes rule.
+    const t0 = performance.now();
+    const DURATION = 26000;
+    let raf: number;
+
+    function tick() {
+      const pct = ((performance.now() - t0) % DURATION) / DURATION * 200;
+      foil.style.backgroundPosition = pct.toFixed(2) + '% 50%';
+      raf = requestAnimationFrame(tick);
     }
+    raf = requestAnimationFrame(tick);
 
-    function build(W: number, H: number): string {
-      if (W < 2 || H < 2) return '';
-      const s = Math.min(W, H) / 440;
-      function pt(x: number, y: number): [number, number] {
-        return [x * (W / 720), y * (H / 440)];
-      }
-
-      let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">`;
-
-      // Route/activity path — quiet gap below store buttons, above closing tagline
-      // (~68% H), never under the nav or any text
-      const r1 = pt(40, 300),  r2 = pt(90, 280),  r3 = pt(100, 310),
-            r4 = pt(150, 296), r5 = pt(220, 276),  r6 = pt(260, 292);
-      svg += `<path d="M${r1[0]} ${r1[1]} C ${r2[0]} ${r2[1]}, ${r3[0]} ${r3[1]}, ${r4[0]} ${r4[1]} S ${r5[0]} ${r5[1]}, ${r6[0]} ${r6[1]}" style="${icon(0.16)}"/>`;
-      svg += `<circle cx="${r1[0]}" cy="${r1[1]}" r="4" fill="#ffffff" opacity=".22"/>`;
-      svg += `<circle cx="${r6[0]}" cy="${r6[1]}" r="4" fill="#ffffff" opacity=".22"/>`;
-
-      // Reward coin — same quiet gap, right side (~83% W, ~68% H)
-      const cx = W * 0.833, cy = H * 0.68, cr = 34 * s;
-      svg += `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(6)">` +
-             `<circle r="${cr.toFixed(1)}" style="${icon(0.18)}"/>` +
-             `<circle r="${(cr * 0.76).toFixed(1)}" style="${icon(0.13)}"/>` +
-             `<path d="M${(-cr * 0.38).toFixed(1)} ${(-cr * 0.33).toFixed(1)} L0 ${(cr * 0.38).toFixed(1)} L${(cr * 0.38).toFixed(1)} ${(-cr * 0.33).toFixed(1)}" style="${icon(0.2)}"/>` +
-             `</g>`;
-
-      // XP lightning spark — mid-right (~65% W, 68% H)
-      const sx = W * 0.653, sy = H * 0.682;
-      svg += `<path transform="rotate(6 ${sx.toFixed(1)} ${sy.toFixed(1)})" d="`
-           + `M${sx.toFixed(1)} ${(sy - 50 * s).toFixed(1)} `
-           + `L${(sx - 22 * s).toFixed(1)} ${sy.toFixed(1)} `
-           + `L${(sx - 4 * s).toFixed(1)} ${sy.toFixed(1)} `
-           + `L${(sx - 26 * s).toFixed(1)} ${(sy + 44 * s).toFixed(1)} `
-           + `L${(sx + 12 * s).toFixed(1)} ${(sy - 8 * s).toFixed(1)} `
-           + `L${(sx - 8 * s).toFixed(1)} ${(sy - 8 * s).toFixed(1)} Z" style="${icon(0.17)}"/>`;
-
-      // Cadence / heartbeat pulse — bottom-left, simple zig-zag
-      const p = [pt(60, 380), pt(110, 380), pt(128, 340), pt(150, 410), pt(168, 380), pt(210, 380)];
-      svg += `<path d="M${p.map(q => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' L')}" style="${icon(0.15)}"/>`;
-
-      // Level-up chevrons — bottom-right (~83% W, 82% H), echo brand mark
-      const chx = W * 0.833, chy = H * 0.818;
-      svg += `<g transform="translate(${chx.toFixed(1)},${chy.toFixed(1)})">` +
-             `<path d="M${(-22 * s).toFixed(1)} ${(20 * s).toFixed(1)} L0 ${(-6 * s).toFixed(1)} L${(22 * s).toFixed(1)} ${(20 * s).toFixed(1)}" style="${icon(0.2)}"/>` +
-             `<path d="M${(-22 * s).toFixed(1)} ${(34 * s).toFixed(1)} L0 ${(8 * s).toFixed(1)} L${(22 * s).toFixed(1)} ${(34 * s).toFixed(1)}" style="${icon(0.13)}"/>` +
-             `</g>`;
-
-      // Checkpoint ring — same quiet gap, left-of-center (~21% W, ~68% H)
-      const ringP = pt(150, 300);
-      svg += `<circle cx="${ringP[0].toFixed(1)}" cy="${ringP[1].toFixed(1)}" r="${(14 * s).toFixed(1)}" style="${icon(0.14)}"/>`;
-
-      svg += '</svg>';
-      return svg;
-    }
-
-    function render() {
-      iconLayer.innerHTML = build(host.clientWidth, host.clientHeight);
-    }
-
-    let raf: number | null = null;
-    function schedule() {
-      if (raf !== null) cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(render);
-    }
-
-    render();
-
-    let ro: ResizeObserver | undefined;
-    if (window.ResizeObserver) {
-      ro = new ResizeObserver(schedule);
-      ro.observe(host);
-    } else {
-      window.addEventListener('resize', schedule);
-    }
-    window.addEventListener('orientationchange', schedule);
-
-    return () => {
-      if (raf !== null) cancelAnimationFrame(raf);
-      ro?.disconnect();
-      if (!window.ResizeObserver) window.removeEventListener('resize', schedule);
-      window.removeEventListener('orientationchange', schedule);
-    };
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   return (
-    <div className="vyro-mobile-bg" ref={hostRef} aria-hidden>
-      <div className="vyro-foil" />
-      <div className="vyro-vignette" />
-      <div className="vyro-bottom-fade" />
-      <div className="vyro-icons" ref={iconRef} />
-    </div>
+    <>
+      {/* Background — position:absolute so it spans the full .app height (not just
+          one viewport like position:fixed). z-index:-1 keeps it behind all page
+          content; .app's stacking context (from its fadeIn animation) ensures
+          z-index:-1 children are still visible above .app's own background. */}
+      <div className="vyro-page-bg" aria-hidden>
+        <div className="vyro-foil" ref={foilRef} />
+        <div className="vyro-vignette" />
+        <div className="vyro-bottom-fade" />
+      </div>
+
+      {/* Four corner icons — fixed 90×90px boxes anchored to corners of .app with
+          CSS variable clearances. Corner placement is the one zone guaranteed to
+          stay empty regardless of how the real copy reflows. */}
+
+      {/* Top-left: winding route/activity path with two endpoint dots */}
+      <div className="vyro-icon-corner vyro-icon-tl" aria-hidden>
+        <svg viewBox="0 0 90 90" fill="none">
+          <path d="M6 40 C 20 26, 30 54, 46 42 S 74 20, 84 34"
+            stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.18" />
+          <circle cx="6"  cy="40" r="3.5" fill="#ffffff" opacity="0.24" />
+          <circle cx="84" cy="34" r="3.5" fill="#ffffff" opacity="0.24" />
+        </svg>
+      </div>
+
+      {/* Top-right: reward coin — outer ring, inner ring, chevron "V" */}
+      <div className="vyro-icon-corner vyro-icon-tr" aria-hidden>
+        <svg viewBox="0 0 90 90" fill="none">
+          <g transform="translate(45,45) rotate(6)">
+            <circle r="34" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.2" />
+            <circle r="26" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.14" />
+            <path d="M-13 -11 L0 13 L13 -11"
+              stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.22" />
+          </g>
+        </svg>
+      </div>
+
+      {/* Bottom-left: cadence / heartbeat pulse */}
+      <div className="vyro-icon-corner vyro-icon-bl" aria-hidden>
+        <svg viewBox="0 0 90 90" fill="none">
+          <path d="M8 50 L28 50 L34 36 L42 62 L48 50 L82 50"
+            stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.17" />
+        </svg>
+      </div>
+
+      {/* Bottom-right: stacked level-up chevrons echoing the Vyro brand mark */}
+      <div className="vyro-icon-corner vyro-icon-br" aria-hidden>
+        <svg viewBox="0 0 90 90" fill="none">
+          <g transform="translate(45,44)">
+            <path d="M-20 18 L0 -6 L20 18"
+              stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.22" />
+            <path d="M-20 32 L0 8 L20 32"
+              stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.14" />
+          </g>
+        </svg>
+      </div>
+    </>
   );
 }

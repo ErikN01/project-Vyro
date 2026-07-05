@@ -1,8 +1,16 @@
-.vyro-mobile-bg {
-  position: fixed;
+/* ─── Positioned ancestor requirement ──────────────────────────────────────
+   .app must be position:relative so the absolute children below are
+   sized relative to the full page height, not the viewport.
+   That's set in App.css.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* ─── Background ─────────────────────────────────────────────────────────── */
+
+.vyro-page-bg {
+  position: absolute;
   inset: 0;
-  height: 100dvh;
-  z-index: 0;
+  z-index: -1;       /* behind all page content; visible because .app's stacking
+                        context (from its fadeIn animation) doesn't clip z-index:-1 */
   overflow: hidden;
   background: #07070d;
 }
@@ -17,10 +25,10 @@
     #07070d 0%, #4d9fff 18%, #8b5cf6 32%, #07070d 46%,
     #07070d 58%, #d855f0 74%, #4d9fff 88%, #07070d 100%);
   background-size: 220% 220%;
+  background-position: 0% 50%;  /* updated each frame by rAF in the component */
   opacity: 0.55;
   filter: blur(2px);
   transform: rotate(-8deg);
-  animation: vyroChrome 26s linear infinite;
 }
 
 .vyro-vignette {
@@ -29,40 +37,48 @@
   background: radial-gradient(140% 120% at 50% 50%, transparent 30%, #07070d 82%);
 }
 
-/* Fades to #07070d before the section boundary — prevents a hard seam.
-   The section immediately below must also use #07070d as its background. */
+/* Fades to #07070d before the footer — the footer/bottom-nav must also
+   use #07070d so the fade lands with no visible seam. */
 .vyro-bottom-fade {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 18%;
+  height: 22%;
   background: linear-gradient(180deg, transparent, #07070d 92%);
   pointer-events: none;
 }
 
-.vyro-icons {
-  position: absolute;
-  inset: 0;
+/* ─── Corner icons ───────────────────────────────────────────────────────── */
+
+:root {
+  --vyro-nav-clearance:    72px;   /* set to real nav bar height */
+  --vyro-footer-clearance: 90px;   /* set to real footer/bottom-nav height */
 }
 
-.vyro-icons > svg {
+.vyro-icon-corner {
   position: absolute;
-  inset: 0;
+  width: 90px;
+  height: 90px;
+  pointer-events: none;
+  z-index: -1;   /* same layer as background — always behind page content */
+}
+
+.vyro-icon-corner svg {
   width: 100%;
   height: 100%;
   display: block;
 }
 
-@keyframes vyroChrome {
-  0%   { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
-}
+.vyro-icon-tl { top:    var(--vyro-nav-clearance);    left:  16px; }
+.vyro-icon-tr { top:    var(--vyro-nav-clearance);    right: 16px; }
+.vyro-icon-bl { bottom: var(--vyro-footer-clearance); left:  16px; }
+.vyro-icon-br { bottom: var(--vyro-footer-clearance); right: 16px; }
 
-@media (prefers-reduced-motion: reduce) {
-  .vyro-foil { animation: none; }
-}
-
+/* Hidden on desktop — desktop background takes over above this breakpoint */
 @media (min-width: 1024px) {
-  .vyro-mobile-bg { display: none; }
+  .vyro-page-bg,
+  .vyro-icon-corner {
+    display: none;
+  }
 }
