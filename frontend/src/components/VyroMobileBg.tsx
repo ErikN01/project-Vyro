@@ -23,15 +23,16 @@ export default function VyroMobileBg() {
 
       let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">`;
 
-      // Route/activity path — top-left, winding cubic-bezier with two endpoint dots
-      const r1 = pt(40, 120), r2 = pt(90, 90),  r3 = pt(100, 150),
-            r4 = pt(150, 130), r5 = pt(220, 80), r6 = pt(260, 110);
+      // Route/activity path — top-left, within top ~10% of viewport so it never
+      // sits behind the hero heading
+      const r1 = pt(40, 34),  r2 = pt(90, 14),  r3 = pt(100, 44),
+            r4 = pt(150, 30), r5 = pt(220, 10),  r6 = pt(260, 26);
       svg += `<path d="M${r1[0]} ${r1[1]} C ${r2[0]} ${r2[1]}, ${r3[0]} ${r3[1]}, ${r4[0]} ${r4[1]} S ${r5[0]} ${r5[1]}, ${r6[0]} ${r6[1]}" style="${icon(0.16)}"/>`;
       svg += `<circle cx="${r1[0]}" cy="${r1[1]}" r="4" fill="#ffffff" opacity=".22"/>`;
       svg += `<circle cx="${r6[0]}" cy="${r6[1]}" r="4" fill="#ffffff" opacity=".22"/>`;
 
-      // Reward coin — right side (~83% W, 27% H): outer ring, inner ring, chevron/"V" mark
-      const cx = W * 0.833, cy = H * 0.273, cr = 42 * s;
+      // Reward coin — pinned near top edge (~83% W, ~7.5% H) to clear hero heading
+      const cx = W * 0.833, cy = H * 0.075, cr = 34 * s;
       svg += `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(6)">` +
              `<circle r="${cr.toFixed(1)}" style="${icon(0.18)}"/>` +
              `<circle r="${(cr * 0.76).toFixed(1)}" style="${icon(0.13)}"/>` +
@@ -59,9 +60,9 @@ export default function VyroMobileBg() {
              `<path d="M${(-22 * s).toFixed(1)} ${(34 * s).toFixed(1)} L0 ${(8 * s).toFixed(1)} L${(22 * s).toFixed(1)} ${(34 * s).toFixed(1)}" style="${icon(0.13)}"/>` +
              `</g>`;
 
-      // Checkpoint ring — top-right (~35% W, 14% H)
-      const ringP = pt(250, 60);
-      svg += `<circle cx="${ringP[0].toFixed(1)}" cy="${ringP[1].toFixed(1)}" r="${(16 * s).toFixed(1)}" style="${icon(0.14)}"/>`;
+      // Checkpoint ring — left of coin, clear of heading (~21% W, ~4% H)
+      const ringP = pt(150, 18);
+      svg += `<circle cx="${ringP[0].toFixed(1)}" cy="${ringP[1].toFixed(1)}" r="${(14 * s).toFixed(1)}" style="${icon(0.14)}"/>`;
 
       svg += '</svg>';
       return svg;
@@ -100,6 +101,7 @@ export default function VyroMobileBg() {
     <div className="vyro-mobile-bg" ref={hostRef} aria-hidden>
       <div className="vyro-foil" />
       <div className="vyro-vignette" />
+      <div className="vyro-bottom-fade" />
       <div className="vyro-icons" ref={iconRef} />
     </div>
   );

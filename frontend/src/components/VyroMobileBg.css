@@ -29,6 +29,18 @@
   background: radial-gradient(140% 120% at 50% 50%, transparent 30%, #07070d 82%);
 }
 
+/* Fades to #07070d before the section boundary — prevents a hard seam.
+   The section immediately below must also use #07070d as its background. */
+.vyro-bottom-fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30%;
+  background: linear-gradient(180deg, transparent, #07070d 92%);
+  pointer-events: none;
+}
+
 .vyro-icons {
   position: absolute;
   inset: 0;
