@@ -4,20 +4,37 @@
   height: 100dvh;
   z-index: 0;
   overflow: hidden;
-  background:
-    radial-gradient(120% 90% at 50% 42%, rgba(139, 92, 246, 0.20) 0%, transparent 55%),
-    radial-gradient(120% 65% at 8% 105%,  rgba(60, 110, 224, 0.18) 0%, transparent 55%),
-    linear-gradient(180deg, #0a0a1e 0%, #08091a 45%, #06060f 100%);
-  /* Own GPU compositing layer — keeps rAF style.transform updates off the
-     main thread paint path so they don't conflict with iOS scroll compositing. */
-  -webkit-transform: translateZ(0);
-  transform: translateZ(0);
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-  will-change: transform;
+  background: #07070d;
 }
 
-.vyro-mobile-bg > svg {
+.vyro-foil {
+  position: absolute;
+  left: -40%;
+  top: -30%;
+  width: 180%;
+  height: 160%;
+  background: linear-gradient(120deg,
+    #07070d 0%, #4d9fff 18%, #8b5cf6 32%, #07070d 46%,
+    #07070d 58%, #d855f0 74%, #4d9fff 88%, #07070d 100%);
+  background-size: 220% 220%;
+  opacity: 0.55;
+  filter: blur(2px);
+  transform: rotate(-8deg);
+  animation: vyroChrome 26s linear infinite;
+}
+
+.vyro-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(140% 120% at 50% 50%, transparent 30%, #07070d 82%);
+}
+
+.vyro-icons {
+  position: absolute;
+  inset: 0;
+}
+
+.vyro-icons > svg {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -25,9 +42,15 @@
   display: block;
 }
 
-/* Hidden on desktop — the existing desktop background takes over */
+@keyframes vyroChrome {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vyro-foil { animation: none; }
+}
+
 @media (min-width: 1024px) {
-  .vyro-mobile-bg {
-    display: none;
-  }
+  .vyro-mobile-bg { display: none; }
 }

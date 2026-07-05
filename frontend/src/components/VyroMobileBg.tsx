@@ -3,90 +3,78 @@ import './VyroMobileBg.css';
 
 export default function VyroMobileBg() {
   const hostRef = useRef<HTMLDivElement>(null);
+  const iconRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!hostRef.current) return;
+    if (!hostRef.current || !iconRef.current) return;
     const host: HTMLDivElement = hostRef.current;
+    const iconLayer: HTMLDivElement = iconRef.current;
 
-    const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
-
-    // One ring = faint full track + a partial progress arc starting at the top.
-    // No filter:drop-shadow — SVG filters break GPU compositing on iOS and cause
-    // scroll flicker. Glow is approximated with a wider semi-transparent arc instead.
-    function ring(
-      cx: number, cy: number, r: number,
-      frac: number, col: string, sw: number,
-    ) {
-      const C   = 2 * Math.PI * r;
-      const cx1 = cx.toFixed(1), cy1 = cy.toFixed(1), r1 = r.toFixed(1);
-      const dash = `${(C * frac).toFixed(1)} ${C.toFixed(1)}`;
-      const rot  = `rotate(-90 ${cx1} ${cy1})`;
-      return (
-        `<circle cx="${cx1}" cy="${cy1}" r="${r1}" fill="none" stroke="rgba(120,120,180,.13)" stroke-width="${sw.toFixed(1)}"/>` +
-        // Glow layer (wider, semi-transparent — GPU-safe replacement for drop-shadow)
-        `<circle cx="${cx1}" cy="${cy1}" r="${r1}" fill="none" stroke="${col}" stroke-width="${(sw * 3).toFixed(1)}" stroke-linecap="round" stroke-dasharray="${dash}" transform="${rot}" opacity="0.18"/>` +
-        // Progress arc
-        `<circle cx="${cx1}" cy="${cy1}" r="${r1}" fill="none" stroke="${col}" stroke-width="${sw.toFixed(1)}" stroke-linecap="round" stroke-dasharray="${dash}" transform="${rot}"/>`
-      );
-    }
-
-    // Wrap a ring in a <g> that the rAF loop will rotate.
-    // We use CSS style.transform (compositor-threaded) rather than the SVG transform
-    // attribute (main-thread painted) — this is what prevents iOS scroll flicker.
-    // transform-box:fill-box + transform-origin:center rotates around (cx,cy) because
-    // all circles in the group share the same center, making the bbox centered there.
-    function spinG(dur: number, dir: number, inner: string) {
-      return (
-        `<g data-spin="${dur}" data-dir="${dir}"` +
-        ` style="transform-box:fill-box;transform-origin:center center;will-change:transform;">` +
-        `${inner}</g>`
-      );
+    function icon(opacity: number) {
+      return `stroke:#ffffff;opacity:${opacity};fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;`;
     }
 
     function build(W: number, H: number): string {
       if (W < 2 || H < 2) return '';
-      const minD = Math.min(W, H);
-      const cx   = W / 2;
-      const cy   = H * 0.46;
-      const baseR = minD * 0.30;
-      const sw    = clamp(minD * 0.02, 6, 16);
-
-      // Three concentric rings: outer violet 72%, middle magenta 48% reversed, inner blue 90%
-      const centralDefs: Array<[number, number, string, number, number]> = [
-        [baseR,        0.72, '#8b5cf6', 22,  1],
-        [baseR * 0.75, 0.48, '#d855f0', 17, -1],
-        [baseR * 0.53, 0.90, '#4d9fff', 13,  1],
-      ];
-      let central = '';
-      for (const [r, frac, col, dur, dir] of centralDefs) {
-        central += spinG(dur, dir, ring(cx, cy, r, frac, col, sw));
+      const s = Math.min(W, H) / 440;
+      function pt(x: number, y: number): [number, number] {
+        return [x * (W / 720), y * (H / 440)];
       }
 
-      // Five scattered member rings — static, no rotation
-      const scatterDefs: Array<[number, number, number, string, number]> = [
-        [0.13, 0.15,  minD * 0.075, '#a06bff', 0.60],
-        [0.86, 0.18,  minD * 0.055, '#4d9fff', 0.82],
-        [0.14, 0.84,  minD * 0.050, '#d855f0', 0.45],
-        [0.85, 0.80,  minD * 0.090, '#8b5cf6', 0.70],
-        [0.50, 0.085, minD * 0.040, '#5fc8ff', 0.90],
-      ];
-      let extra = '';
-      for (const [fx, fy, sr, col, frac] of scatterDefs) {
-        const ssw = clamp(sr * 0.28, 3, 7);
-        extra += `<g>${ring(W * fx, H * fy, sr, frac, col, ssw)}</g>`;
-      }
+      let svg = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">`;
 
-      return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${central}${extra}</svg>`;
+      // Route/activity path — top-left, winding cubic-bezier with two endpoint dots
+      const r1 = pt(40, 120), r2 = pt(90, 90),  r3 = pt(100, 150),
+            r4 = pt(150, 130), r5 = pt(220, 80), r6 = pt(260, 110);
+      svg += `<path d="M${r1[0]} ${r1[1]} C ${r2[0]} ${r2[1]}, ${r3[0]} ${r3[1]}, ${r4[0]} ${r4[1]} S ${r5[0]} ${r5[1]}, ${r6[0]} ${r6[1]}" style="${icon(0.16)}"/>`;
+      svg += `<circle cx="${r1[0]}" cy="${r1[1]}" r="4" fill="#ffffff" opacity=".22"/>`;
+      svg += `<circle cx="${r6[0]}" cy="${r6[1]}" r="4" fill="#ffffff" opacity=".22"/>`;
+
+      // Reward coin — right side (~83% W, 27% H): outer ring, inner ring, chevron/"V" mark
+      const cx = W * 0.833, cy = H * 0.273, cr = 42 * s;
+      svg += `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)}) rotate(6)">` +
+             `<circle r="${cr.toFixed(1)}" style="${icon(0.18)}"/>` +
+             `<circle r="${(cr * 0.76).toFixed(1)}" style="${icon(0.13)}"/>` +
+             `<path d="M${(-cr * 0.38).toFixed(1)} ${(-cr * 0.33).toFixed(1)} L0 ${(cr * 0.38).toFixed(1)} L${(cr * 0.38).toFixed(1)} ${(-cr * 0.33).toFixed(1)}" style="${icon(0.2)}"/>` +
+             `</g>`;
+
+      // XP lightning spark — mid-right (~65% W, 68% H)
+      const sx = W * 0.653, sy = H * 0.682;
+      svg += `<path transform="rotate(6 ${sx.toFixed(1)} ${sy.toFixed(1)})" d="`
+           + `M${sx.toFixed(1)} ${(sy - 50 * s).toFixed(1)} `
+           + `L${(sx - 22 * s).toFixed(1)} ${sy.toFixed(1)} `
+           + `L${(sx - 4 * s).toFixed(1)} ${sy.toFixed(1)} `
+           + `L${(sx - 26 * s).toFixed(1)} ${(sy + 44 * s).toFixed(1)} `
+           + `L${(sx + 12 * s).toFixed(1)} ${(sy - 8 * s).toFixed(1)} `
+           + `L${(sx - 8 * s).toFixed(1)} ${(sy - 8 * s).toFixed(1)} Z" style="${icon(0.17)}"/>`;
+
+      // Cadence / heartbeat pulse — bottom-left, simple zig-zag
+      const p = [pt(60, 380), pt(110, 380), pt(128, 340), pt(150, 410), pt(168, 380), pt(210, 380)];
+      svg += `<path d="M${p.map(q => `${q[0].toFixed(1)} ${q[1].toFixed(1)}`).join(' L')}" style="${icon(0.15)}"/>`;
+
+      // Level-up chevrons — bottom-right (~83% W, 82% H), echo brand mark
+      const chx = W * 0.833, chy = H * 0.818;
+      svg += `<g transform="translate(${chx.toFixed(1)},${chy.toFixed(1)})">` +
+             `<path d="M${(-22 * s).toFixed(1)} ${(20 * s).toFixed(1)} L0 ${(-6 * s).toFixed(1)} L${(22 * s).toFixed(1)} ${(20 * s).toFixed(1)}" style="${icon(0.2)}"/>` +
+             `<path d="M${(-22 * s).toFixed(1)} ${(34 * s).toFixed(1)} L0 ${(8 * s).toFixed(1)} L${(22 * s).toFixed(1)} ${(34 * s).toFixed(1)}" style="${icon(0.13)}"/>` +
+             `</g>`;
+
+      // Checkpoint ring — top-right (~35% W, 14% H)
+      const ringP = pt(250, 60);
+      svg += `<circle cx="${ringP[0].toFixed(1)}" cy="${ringP[1].toFixed(1)}" r="${(16 * s).toFixed(1)}" style="${icon(0.14)}"/>`;
+
+      svg += '</svg>';
+      return svg;
     }
 
     function render() {
-      host.innerHTML = build(host.clientWidth, host.clientHeight);
+      iconLayer.innerHTML = build(host.clientWidth, host.clientHeight);
     }
 
-    let schedRaf: number | null = null;
+    let raf: number | null = null;
     function schedule() {
-      if (schedRaf !== null) cancelAnimationFrame(schedRaf);
-      schedRaf = requestAnimationFrame(render);
+      if (raf !== null) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(render);
     }
 
     render();
@@ -100,32 +88,19 @@ export default function VyroMobileBg() {
     }
     window.addEventListener('orientationchange', schedule);
 
-    // rAF animation loop — rotation is computed from elapsed time so it stays
-    // continuous across SVG rebuilds (resize/rotate). Uses g.style.transform
-    // (CSS transform → compositor thread) not setAttribute (SVG attr → main thread).
-    const t0 = performance.now();
-    let animRaf: number;
-
-    function tick() {
-      const now = (performance.now() - t0) / 1000;
-      host.querySelectorAll<SVGGElement>('[data-spin]').forEach(g => {
-        const dur = +(g.dataset.spin ?? 1);
-        const dir = +(g.dataset.dir ?? 1);
-        const ang = ((dir * (now / dur) * 360) % 360 + 360) % 360;
-        g.style.transform = `rotate(${ang.toFixed(2)}deg)`;
-      });
-      animRaf = requestAnimationFrame(tick);
-    }
-    animRaf = requestAnimationFrame(tick);
-
     return () => {
-      cancelAnimationFrame(animRaf);
-      if (schedRaf !== null) cancelAnimationFrame(schedRaf);
+      if (raf !== null) cancelAnimationFrame(raf);
       ro?.disconnect();
       if (!window.ResizeObserver) window.removeEventListener('resize', schedule);
       window.removeEventListener('orientationchange', schedule);
     };
   }, []);
 
-  return <div className="vyro-mobile-bg" ref={hostRef} aria-hidden />;
+  return (
+    <div className="vyro-mobile-bg" ref={hostRef} aria-hidden>
+      <div className="vyro-foil" />
+      <div className="vyro-vignette" />
+      <div className="vyro-icons" ref={iconRef} />
+    </div>
+  );
 }
