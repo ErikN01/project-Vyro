@@ -44,9 +44,9 @@ export default function VyroMobileBg() {
       <div className="vyro-icon-corner vyro-icon-tl" aria-hidden>
         <svg viewBox="0 0 90 90" fill="none">
           <path d="M6 40 C 20 26, 30 54, 46 42 S 74 20, 84 34"
-            stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.18" />
-          <circle cx="6"  cy="40" r="3.5" fill="#ffffff" opacity="0.24" />
-          <circle cx="84" cy="34" r="3.5" fill="#ffffff" opacity="0.24" />
+            stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.38" />
+          <circle cx="6"  cy="40" r="3.5" fill="#ffffff" opacity="0.45" />
+          <circle cx="84" cy="34" r="3.5" fill="#ffffff" opacity="0.45" />
         </svg>
       </div>
 
@@ -54,10 +54,10 @@ export default function VyroMobileBg() {
       <div className="vyro-icon-corner vyro-icon-tr" aria-hidden>
         <svg viewBox="0 0 90 90" fill="none">
           <g transform="translate(45,45) rotate(6)">
-            <circle r="34" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.2" />
-            <circle r="26" stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.14" />
+            <circle r="34" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.4" />
+            <circle r="26" stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.28" />
             <path d="M-13 -11 L0 13 L13 -11"
-              stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.22" />
+              stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.45" />
           </g>
         </svg>
       </div>
@@ -66,7 +66,7 @@ export default function VyroMobileBg() {
       <div className="vyro-icon-corner vyro-icon-bl" aria-hidden>
         <svg viewBox="0 0 90 90" fill="none">
           <path d="M8 50 L28 50 L34 36 L42 62 L48 50 L82 50"
-            stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.17" />
+            stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.36" />
         </svg>
       </div>
 
@@ -75,9 +75,9 @@ export default function VyroMobileBg() {
         <svg viewBox="0 0 90 90" fill="none">
           <g transform="translate(45,44)">
             <path d="M-20 18 L0 -6 L20 18"
-              stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.22" />
+              stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.45" />
             <path d="M-20 32 L0 8 L20 32"
-              stroke="#ffffff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" opacity="0.14" />
+              stroke="#ffffff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" opacity="0.30" />
           </g>
         </svg>
       </div>

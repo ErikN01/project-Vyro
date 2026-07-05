@@ -62,12 +62,17 @@
   height: 90px;
   pointer-events: none;
   z-index: -1;   /* same layer as background — always behind page content */
+  /* Soft dark radial scrim so the white strokes stay legible over both the
+     bright and dark bands of the animated foil sweep as it moves past */
+  background: radial-gradient(circle, rgba(0,0,0,.4) 0%, rgba(0,0,0,.15) 55%, transparent 75%);
 }
 
 .vyro-icon-corner svg {
   width: 100%;
   height: 100%;
   display: block;
+  /* Drop shadow reinforces the dark halo, keeping strokes readable at all times */
+  filter: drop-shadow(0 1px 4px rgba(0,0,0,.7));
 }
 
 .vyro-icon-tl { top:    var(--vyro-nav-clearance);    left:  16px; }
