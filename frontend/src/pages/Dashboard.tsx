@@ -33,8 +33,8 @@ const Dashboard = () => {
     try {
       const response = await axios.get('/api/users/me');
       setUserData(response.data);
-    } catch (error) {
-      console.error('Error fetching user data:', error);
+    } catch {
+      // API unavailable — show dashboard with Firebase user data
     } finally {
       setLoading(false);
     }
@@ -273,7 +273,7 @@ const Dashboard = () => {
         <div className="stats">
           <div className="stat-card">
             <h3>Completed Challenges</h3>
-            <p className="stat-value">{userData?.completedChallenges.length || 0}</p>
+            <p className="stat-value">{userData?.completedChallenges?.length ?? 0}</p>
           </div>
         </div>
       </div>
