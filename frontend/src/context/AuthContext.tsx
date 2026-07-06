@@ -34,7 +34,8 @@ export const useAuth = () => {
 };
 
 async function fetchUserProfile(uid: string, email: string, displayName: string | null): Promise<User> {
-  const ref = doc(db, 'users', uid);
+  // Friend's Firestore structure: users/{uid}/profile_info/main
+  const ref = doc(db, 'users', uid, 'profile_info', 'main');
   const snap = await getDoc(ref);
   if (snap.exists()) {
     const data = snap.data();
@@ -84,8 +85,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       const { user: firebaseUser } = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(firebaseUser, { displayName: name });
 
-      // Create a profile document in Firestore so the app can read it too
-      await setDoc(doc(db, 'users', firebaseUser.uid), {
+      // Create profile at the same path the mobile app uses: users/{uid}/profile_info/main
+      await setDoc(doc(db, 'users', firebaseUser.uid, 'profile_info', 'main'), {
         name,
         email,
         points: 0,
