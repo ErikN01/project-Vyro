@@ -1,4 +1,4 @@
-import { Link, useNavigate, useLocation } from 'react-router-dom';
+﻿import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './Navbar.css';
 
@@ -42,7 +42,7 @@ const Navbar = () => {
               <Link to="/shop">Shop</Link>
               {user?.role === 'admin' && <Link to="/admin">Admin</Link>}
               <Link to="/profile" className="user-info">
-                👤 {user.name} ({user.points} pts)
+                ðŸ‘¤ {user.name} ({user.points} pts)
               </Link>
               <button onClick={handleLogout} className="logout-btn">
                 Logout
@@ -65,9 +65,6 @@ const Navbar = () => {
               <Link to="/login" className={isActive('/login')}>
                 Login
               </Link>
-              <Link to="/register" className="register-btn">
-                Register
-              </Link>
             </>
           )}
         </div>
@@ -77,3 +74,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
