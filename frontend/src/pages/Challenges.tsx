@@ -59,7 +59,7 @@ const Challenges = () => {
   if (loading) {
     return (
       <div className="loading">
-        {slowLoad ? 'Server is starting up, please wait…' : 'Loading challenges…'}
+        {slowLoad ? 'Fetching challenges from the app...' : 'Loading challenges…'}
       </div>
     );
   }
@@ -130,5 +130,6 @@ const Challenges = () => {
 };
 
 export default Challenges;
+
 
 

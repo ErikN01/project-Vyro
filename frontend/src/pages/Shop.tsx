@@ -82,7 +82,7 @@ const Shop = () => {
   if (loading) {
     return (
       <div className="loading">
-        {slowLoad ? 'Server is starting up, please wait...' : 'Loading shop...'}
+        {slowLoad ? 'Fetching shop items from the app...' : 'Loading shop...'}
       </div>
     );
   }
@@ -168,5 +168,6 @@ const Shop = () => {
 };
 
 export default Shop;
+
 
 
