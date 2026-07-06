@@ -1,6 +1,7 @@
 ﻿import { useEffect, useState } from 'react';
 import axios from 'axios';
 import './Challenges.css';
+import { getCachedChallenges } from '../lib/preload';
 
 interface Challenge {
   _id: string;
@@ -19,12 +20,13 @@ interface Challenge {
 }
 
 const Challenges = () => {
-  const [challenges, setChallenges] = useState<Challenge[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [challenges, setChallenges] = useState<Challenge[]>(() => getCachedChallenges() ?? []);
+  const [loading, setLoading] = useState(() => getCachedChallenges() === null);
   const [message, setMessage] = useState('');
   const [slowLoad, setSlowLoad] = useState(false);
 
   useEffect(() => {
+    if (getCachedChallenges()) { setLoading(false); return; }
     fetchChallenges();
     const t = setTimeout(() => setSlowLoad(true), 6000);
     return () => clearTimeout(t);
@@ -130,6 +132,7 @@ const Challenges = () => {
 };
 
 export default Challenges;
+
 
 
 

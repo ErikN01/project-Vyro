@@ -2,6 +2,7 @@
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import './Shop.css';
+import { getCachedProducts } from '../lib/preload';
 
 interface Product {
   _id: string;
@@ -15,13 +16,14 @@ interface Product {
 
 const Shop = () => {
   const { user } = useAuth();
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [products, setProducts] = useState<Product[]>(() => getCachedProducts() ?? []);
+  const [loading, setLoading] = useState(() => getCachedProducts() === null);
   const [message, setMessage] = useState('');
   const [slowLoad, setSlowLoad] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   useEffect(() => {
+    if (getCachedProducts()) { setLoading(false); return; }
     fetchProducts();
     const t = setTimeout(() => setSlowLoad(true), 6000);
     return () => clearTimeout(t);
@@ -168,6 +170,7 @@ const Shop = () => {
 };
 
 export default Shop;
+
 
 
 

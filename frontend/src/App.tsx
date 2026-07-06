@@ -1,6 +1,5 @@
 ﻿import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { useEffect } from 'react';
-import axios from 'axios';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import Landing from './pages/Landing';
@@ -25,13 +24,11 @@ import Privacy from './pages/Privacy';
 import ProtectedRoute from './components/ProtectedRoute';
 import Footer from './components/Footer';
 import VyroMobileBg from './components/VyroMobileBg';
+import { preloadAll } from './lib/preload';
 import './App.css';
 
 function App() {
-  useEffect(() => {
-    // Pre-warm Railway so cold start happens in background while user reads the landing page
-    axios.get('/api/challenges').catch(() => {});
-  }, []);
+  useEffect(() => { preloadAll(); }, []);
 
   return (
     <AuthProvider>
@@ -113,3 +110,4 @@ function App() {
 }
 
 export default App;
+
