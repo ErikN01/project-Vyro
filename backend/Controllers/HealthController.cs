@@ -7,6 +7,7 @@ namespace Vyro.Api.Controllers;
 public class HealthController : ControllerBase
 {
     [HttpGet]
+    [HttpHead]
     public IActionResult Get()
     {
         return Ok(new { status = "OK", message = "Vyro API is running" });
