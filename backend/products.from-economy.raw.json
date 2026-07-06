@@ -1,0 +1,269 @@
+{
+  "source": {
+    "file": "c:\\Users\\ErikN\\Downloads\\Økonomisksystem - Vyro.xlsx",
+    "sheet": "Overview",
+    "rowCount": 25,
+    "headers": [
+      "Vyro XP + Coin Economic System",
+      "__EMPTY",
+      "__EMPTY_1",
+      "__EMPTY_2",
+      "__EMPTY_3",
+      "__EMPTY_4",
+      "__EMPTY_5",
+      "__EMPTY_6"
+    ]
+  },
+  "rows": [
+    {
+      "Vyro XP + Coin Economic System": "Purpose: complete design of progression (XP), spending (Vyro Coins), player pacing, cosmetic sinks, and control rules.",
+      "__EMPTY": null,
+      "__EMPTY_1": null,
+      "__EMPTY_2": null,
+      "__EMPTY_3": null,
+      "__EMPTY_4": null,
+      "__EMPTY_5": null,
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "Currency System",
+      "__EMPTY": null,
+      "__EMPTY_1": null,
+      "__EMPTY_2": null,
+      "__EMPTY_3": null,
+      "__EMPTY_4": "Max Level",
+      "__EMPTY_5": null,
+      "__EMPTY_6": "XP per Coin"
+    },
+    {
+      "Vyro XP + Coin Economic System": "Currency",
+      "__EMPTY": "Used For",
+      "__EMPTY_1": "How It Is Earned",
+      "__EMPTY_2": "How It Is Used",
+      "__EMPTY_3": null,
+      "__EMPTY_4": 100,
+      "__EMPTY_5": null,
+      "__EMPTY_6": 10
+    },
+    {
+      "Vyro XP + Coin Economic System": "XP",
+      "__EMPTY": "Leveling, tiers, unlock status",
+      "__EMPTY_1": "Challenges, steps, running, cycling, weekly content",
+      "__EMPTY_2": "Cannot be spent",
+      "__EMPTY_3": null,
+      "__EMPTY_4": null,
+      "__EMPTY_5": null,
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "Vyro Coins",
+      "__EMPTY": "Cosmetic purchasing",
+      "__EMPTY_1": "Challenges, streaks, daily bonus, weekly completion, premium",
+      "__EMPTY_2": "Rings, cards, avatar items, bundles",
+      "__EMPTY_3": null,
+      "__EMPTY_4": null,
+      "__EMPTY_5": null,
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": null,
+      "__EMPTY": null,
+      "__EMPTY_1": null,
+      "__EMPTY_2": null,
+      "__EMPTY_3": null,
+      "__EMPTY_4": "Free Daily Coin Cap",
+      "__EMPTY_5": null,
+      "__EMPTY_6": "Premium Daily Coin Cap"
+    },
+    {
+      "Vyro XP + Coin Economic System": null,
+      "__EMPTY": null,
+      "__EMPTY_1": null,
+      "__EMPTY_2": null,
+      "__EMPTY_3": null,
+      "__EMPTY_4": 200,
+      "__EMPTY_5": null,
+      "__EMPTY_6": 400
+    },
+    {
+      "Vyro XP + Coin Economic System": "Core Reward Rules",
+      "__EMPTY": null,
+      "__EMPTY_1": null,
+      "__EMPTY_2": null,
+      "__EMPTY_3": null,
+      "__EMPTY_4": "Economy Guardrails",
+      "__EMPTY_5": null,
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "• XP is abundant and exists only for progression.",
+      "__EMPTY": null,
+      "__EMPTY_1": null,
+      "__EMPTY_2": null,
+      "__EMPTY_3": null,
+      "__EMPTY_4": "• Free and premium daily caps prevent inflation.",
+      "__EMPTY_5": null,
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "• Coins are controlled so cosmetics remain meaningful.",
+      "__EMPTY": null,
+      "__EMPTY_1": null,
+      "__EMPTY_2": null,
+      "__EMPTY_3": null,
+      "__EMPTY_4": "• Epic and legendary cosmetics require both coins and levels.",
+      "__EMPTY_5": null,
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "• Premium accelerates pace but does not bypass level gates.",
+      "__EMPTY": null,
+      "__EMPTY_1": null,
+      "__EMPTY_2": null,
+      "__EMPTY_3": null,
+      "__EMPTY_4": "• Elite challenges are high-value but limited in frequency.",
+      "__EMPTY_5": null,
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "• The entire economy is cosmetic-only: no gameplay power is sold.",
+      "__EMPTY": null,
+      "__EMPTY_1": null,
+      "__EMPTY_2": null,
+      "__EMPTY_3": null,
+      "__EMPTY_4": "• Bundles create large sinks for advanced users and payers.",
+      "__EMPTY_5": null,
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "• Starter items are fast; prestige items are long-term goals.",
+      "__EMPTY": null,
+      "__EMPTY_1": null,
+      "__EMPTY_2": null,
+      "__EMPTY_3": null,
+      "__EMPTY_4": "• Shop prices are anchored to target earn times per persona.",
+      "__EMPTY_5": null,
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "Player Pacing Summary",
+      "__EMPTY": null,
+      "__EMPTY_1": null,
+      "__EMPTY_2": null,
+      "__EMPTY_3": null,
+      "__EMPTY_4": null,
+      "__EMPTY_5": null,
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "Persona",
+      "__EMPTY": "XP / calendar day",
+      "__EMPTY_1": "Coins / calendar day",
+      "__EMPTY_2": "Days to Lv10",
+      "__EMPTY_3": "Days to Lv20",
+      "__EMPTY_4": "Days to 700-coin item",
+      "__EMPTY_5": "Days to 1,500-coin item",
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "Casual Free",
+      "__EMPTY": 369.0478968,
+      "__EMPTY_1": 72.6190754,
+      "__EMPTY_2": 20,
+      "__EMPTY_3": 77,
+      "__EMPTY_4": 10,
+      "__EMPTY_5": 21,
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "Active Free",
+      "__EMPTY": 971.4295714,
+      "__EMPTY_1": 150.0001,
+      "__EMPTY_2": 8,
+      "__EMPTY_3": 30,
+      "__EMPTY_4": 5,
+      "__EMPTY_5": 10,
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "Hardcore Free",
+      "__EMPTY": 2171.430571,
+      "__EMPTY_1": 301.4287714,
+      "__EMPTY_2": 4,
+      "__EMPTY_3": 14,
+      "__EMPTY_4": 3,
+      "__EMPTY_5": 5,
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "Active Premium",
+      "__EMPTY": 1457.144357,
+      "__EMPTY_1": 247.1430571,
+      "__EMPTY_2": 5,
+      "__EMPTY_3": 20,
+      "__EMPTY_4": 3,
+      "__EMPTY_5": 7,
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "Catalog & Economy Output",
+      "__EMPTY": null,
+      "__EMPTY_1": null,
+      "__EMPTY_2": null,
+      "__EMPTY_3": null,
+      "__EMPTY_4": null,
+      "__EMPTY_5": null,
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "Total shop items",
+      "__EMPTY": null,
+      "__EMPTY_1": null,
+      "__EMPTY_2": null,
+      "__EMPTY_3": 36,
+      "__EMPTY_4": null,
+      "__EMPTY_5": "• Blue cells are editable inputs.",
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "Total catalog coin sink",
+      "__EMPTY": null,
+      "__EMPTY_1": null,
+      "__EMPTY_2": null,
+      "__EMPTY_3": 27400,
+      "__EMPTY_4": null,
+      "__EMPTY_5": "• Black text is formula-driven output.",
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "Average item price",
+      "__EMPTY": null,
+      "__EMPTY_1": null,
+      "__EMPTY_2": null,
+      "__EMPTY_3": 761.1111111,
+      "__EMPTY_4": null,
+      "__EMPTY_5": "• Use this workbook to rebalance challenge rewards or shop prices.",
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "Median item price",
+      "__EMPTY": null,
+      "__EMPTY_1": null,
+      "__EMPTY_2": null,
+      "__EMPTY_3": 675,
+      "__EMPTY_4": null,
+      "__EMPTY_5": "• Level gating preserves prestige even when coins are purchased.",
+      "__EMPTY_6": null
+    },
+    {
+      "Vyro XP + Coin Economic System": "Highest price",
+      "__EMPTY": null,
+      "__EMPTY_1": null,
+      "__EMPTY_2": null,
+      "__EMPTY_3": 3000,
+      "__EMPTY_4": null,
+      "__EMPTY_5": "• The model aligns with Vyro's cosmetic-only economy.",
+      "__EMPTY_6": null
+    }
+  ]
+}

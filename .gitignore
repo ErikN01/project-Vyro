@@ -21,3 +21,7 @@ frontend/.env.production
 # OS
 .DS_Store
 Thumbs.db
+
+# Credentials / local notes — never commit
+atlas.txt
+*.url
