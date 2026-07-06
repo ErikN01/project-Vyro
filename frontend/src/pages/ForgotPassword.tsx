@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import { sendPasswordResetEmail } from 'firebase/auth';
+import { auth } from '../lib/firebase';
 import './Auth.css';
 
 const ForgotPassword = () => {
@@ -15,10 +16,10 @@ const ForgotPassword = () => {
     setMessage('');
     setLoading(true);
     try {
-      await axios.post('/api/auth/forgot-password', { email });
+      await sendPasswordResetEmail(auth, email);
       setMessage('If an account exists with this email, you will receive a reset link.');
-    } catch (err: any) {
-      setError(err.response?.data?.message || 'Something went wrong.');
+    } catch {
+      setError('Something went wrong. Please try again.');
     } finally {
       setLoading(false);
     }

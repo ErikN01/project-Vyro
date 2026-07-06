@@ -2,12 +2,14 @@ import { useState, useCallback, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { MapContainer, TileLayer, Polyline, Marker, useMapEvents } from 'react-leaflet';
 import L from 'leaflet';
-import axios from 'axios';
+import {
+  collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, Timestamp,
+} from 'firebase/firestore';
+import { db } from '../lib/firebase';
 import { useAuth } from '../context/AuthContext';
 import 'leaflet/dist/leaflet.css';
 import './RoutePlanner.css';
 
-// Fix Leaflet default marker icons broken by bundlers
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
@@ -33,9 +35,7 @@ function haversineKm(a: Waypoint, b: Waypoint): number {
   const dLng = ((b.lng - a.lng) * Math.PI) / 180;
   const h =
     Math.sin(dLat / 2) ** 2 +
-    Math.cos((a.lat * Math.PI) / 180) *
-      Math.cos((b.lat * Math.PI) / 180) *
-      Math.sin(dLng / 2) ** 2;
+    Math.cos((a.lat * Math.PI) / 180) * Math.cos((b.lat * Math.PI) / 180) * Math.sin(dLng / 2) ** 2;
   return R * 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
 }
 
@@ -45,7 +45,29 @@ function totalDistance(wps: Waypoint[]): number {
   return d;
 }
 
-// Invisible component that captures map clicks
+function buildGpx(name: string, waypoints: Waypoint[]): string {
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  let gpx = `<?xml version="1.0" encoding="UTF-8"?>\n`;
+  gpx += `<gpx version="1.1" creator="Vyro" xmlns="http://www.topografix.com/GPX/1/1">\n`;
+  gpx += `  <metadata><name>${esc(name)}</name></metadata>\n`;
+  gpx += `  <trk>\n    <name>${esc(name)}</name>\n    <trkseg>\n`;
+  for (const wp of waypoints) {
+    gpx += `      <trkpt lat="${wp.lat.toFixed(6)}" lon="${wp.lng.toFixed(6)}"/>\n`;
+  }
+  gpx += `    </trkseg>\n  </trk>\n</gpx>\n`;
+  return gpx;
+}
+
+function downloadGpx(route: SavedRoute) {
+  const blob = new Blob([buildGpx(route.name, route.waypoints)], { type: 'application/gpx+xml' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${route.name.replace(/[^a-z0-9_\-. ]/gi, '_')}.gpx`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
 function MapClickHandler({ onMapClick }: { onMapClick: (latlng: L.LatLng) => void }) {
   useMapEvents({ click: (e) => onMapClick(e.latlng) });
   return null;
@@ -63,9 +85,25 @@ export default function RoutePlanner() {
   useEffect(() => { if (user) fetchRoutes(); }, [user]);
 
   const fetchRoutes = async () => {
+    if (!user) return;
     try {
-      const res = await axios.get('/api/routes');
-      setSavedRoutes(res.data);
+      const q = query(
+        collection(db, 'users', user.id, 'routes'),
+        orderBy('createdAt', 'desc'),
+      );
+      const snap = await getDocs(q);
+      const routes: SavedRoute[] = snap.docs.map((d) => {
+        const data = d.data();
+        const ts = data.createdAt instanceof Timestamp ? data.createdAt.toDate() : new Date(data.createdAt);
+        return {
+          id: d.id,
+          name: data.name ?? 'My Route',
+          distanceKm: data.distanceKm ?? 0,
+          createdAt: ts.toISOString(),
+          waypoints: data.waypoints ?? [],
+        };
+      });
+      setSavedRoutes(routes);
     } catch {}
   };
 
@@ -78,6 +116,7 @@ export default function RoutePlanner() {
   const clearRoute = () => { setWaypoints([]); setLoadedRoute(null); };
 
   const saveRoute = async () => {
+    if (!user) return;
     if (waypoints.length < 2) {
       setMessage({ type: 'error', text: 'Add at least 2 points before saving.' });
       return;
@@ -85,15 +124,16 @@ export default function RoutePlanner() {
     setSaving(true);
     setMessage(null);
     try {
-      await axios.post('/api/routes', {
+      await addDoc(collection(db, 'users', user.id, 'routes'), {
         name: routeName.trim() || 'My Route',
         waypoints,
-        distanceKm: totalDistance(waypoints),
+        distanceKm: Math.round(totalDistance(waypoints) * 100) / 100,
+        createdAt: new Date(),
       });
       setMessage({ type: 'success', text: 'Route saved!' });
       fetchRoutes();
-    } catch (err: any) {
-      setMessage({ type: 'error', text: err.response?.data?.message || 'Failed to save route.' });
+    } catch {
+      setMessage({ type: 'error', text: 'Failed to save route.' });
     } finally {
       setSaving(false);
     }
@@ -106,29 +146,12 @@ export default function RoutePlanner() {
   };
 
   const deleteRoute = async (id: string) => {
+    if (!user) return;
     try {
-      await axios.delete(`/api/routes/${id}`);
+      await deleteDoc(doc(db, 'users', user.id, 'routes', id));
       setSavedRoutes((prev) => prev.filter((r) => r.id !== id));
       if (loadedRoute === id) clearRoute();
     } catch {}
-  };
-
-  const exportGpx = (id: string, name: string) => {
-    const apiBase = import.meta.env.VITE_API_URL || '';
-    const token = localStorage.getItem('token');
-    // Build a fetch-based download so we can attach the auth header
-    fetch(`${apiBase}/api/routes/${id}/export/gpx`, {
-      headers: { Authorization: `Bearer ${token}` },
-    })
-      .then((res) => res.blob())
-      .then((blob) => {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `${name}.gpx`;
-        a.click();
-        URL.revokeObjectURL(url);
-      });
   };
 
   const distKm = totalDistance(waypoints);
@@ -140,26 +163,19 @@ export default function RoutePlanner() {
       </div>
 
       <div className="route-planner-layout">
-        {/* ── Map ── */}
         <div className="route-map-wrap">
-          <MapContainer
-            center={[59.9139, 10.7522]}
-            zoom={13}
-            className="route-map"
-          >
+          <MapContainer center={[59.9139, 10.7522]} zoom={13} className="route-map">
             <TileLayer
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
               url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
             <MapClickHandler onMapClick={handleMapClick} />
-
             {waypoints.length > 1 && (
               <Polyline
                 positions={waypoints.map((w) => [w.lat, w.lng])}
                 pathOptions={{ color: '#a78bfa', weight: 4, opacity: 0.9 }}
               />
             )}
-
             {waypoints.map((wp, i) => (
               <Marker
                 key={i}
@@ -168,21 +184,14 @@ export default function RoutePlanner() {
               />
             ))}
           </MapContainer>
-
-          {/* Map overlay: distance pill */}
           {waypoints.length > 1 && (
-            <div className="route-distance-pill">
-              {distKm.toFixed(2)} km
-            </div>
+            <div className="route-distance-pill">{distKm.toFixed(2)} km</div>
           )}
         </div>
 
-        {/* ── Sidebar ── */}
         <div className="route-sidebar">
-          {/* Controls */}
           <div className="route-controls-card">
             <h2>Current route</h2>
-
             <div className="route-name-row">
               <label htmlFor="routeName">Name</label>
               <input
@@ -194,7 +203,6 @@ export default function RoutePlanner() {
                 placeholder="My Route"
               />
             </div>
-
             <div className="route-stats">
               <div className="route-stat">
                 <span className="route-stat-label">Waypoints</span>
@@ -207,9 +215,7 @@ export default function RoutePlanner() {
             </div>
 
             {message && (
-              <div className={`route-message route-message--${message.type}`}>
-                {message.text}
-              </div>
+              <div className={`route-message route-message--${message.type}`}>{message.text}</div>
             )}
 
             {!user && waypoints.length >= 2 && (
@@ -233,20 +239,13 @@ export default function RoutePlanner() {
                   Log in to save
                 </Link>
               )}
-              <button className="route-btn route-btn--ghost" onClick={undoLast} disabled={waypoints.length === 0}>
-                Undo
-              </button>
-              <button className="route-btn route-btn--ghost" onClick={clearRoute} disabled={waypoints.length === 0}>
-                Clear
-              </button>
+              <button className="route-btn route-btn--ghost" onClick={undoLast} disabled={waypoints.length === 0}>Undo</button>
+              <button className="route-btn route-btn--ghost" onClick={clearRoute} disabled={waypoints.length === 0}>Clear</button>
             </div>
 
-            <p className="route-hint">
-              Click anywhere on the map to add a point. Undo removes the last point.
-            </p>
+            <p className="route-hint">Click anywhere on the map to add a point. Undo removes the last point.</p>
           </div>
 
-          {/* Saved routes */}
           {savedRoutes.length > 0 && (
             <div className="route-saved-card">
               <h2>Saved routes</h2>
@@ -259,9 +258,7 @@ export default function RoutePlanner() {
                     </div>
                     <div className="route-saved-actions">
                       <button className="route-icon-btn" title="Load" onClick={() => loadRoute(r)}>↩</button>
-                      <button className="route-icon-btn route-icon-btn--export" title="Export GPX" onClick={() => exportGpx(r.id, r.name)}>
-                        ↓ GPX
-                      </button>
+                      <button className="route-icon-btn route-icon-btn--export" title="Export GPX" onClick={() => downloadGpx(r)}>↓ GPX</button>
                       <button className="route-icon-btn route-icon-btn--delete" title="Delete" onClick={() => deleteRoute(r.id)}>✕</button>
                     </div>
                   </li>

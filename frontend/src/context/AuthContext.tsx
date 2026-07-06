@@ -1,41 +1,24 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import axios from 'axios';
-
-const apiBase = import.meta.env.VITE_API_URL;
-if (apiBase) axios.defaults.baseURL = apiBase;
-
-axios.interceptors.request.use((config) => {
-  if (config.url?.startsWith('/api') && !config.headers.Authorization) {
-    const token = localStorage.getItem('token');
-    if (token) config.headers.Authorization = `Bearer ${token}`;
-  }
-  return config;
-});
-
-axios.interceptors.response.use(
-  (res) => res,
-  (err) => {
-    if (err.response?.status === 401) {
-      localStorage.removeItem('token');
-      localStorage.removeItem('user');
-      delete axios.defaults.headers.common['Authorization'];
-      window.dispatchEvent(new CustomEvent('auth:401'));
-    }
-    return Promise.reject(err);
-  }
-);
+import {
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  updateProfile,
+} from 'firebase/auth';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { auth, db } from '../lib/firebase';
 
 interface User {
   id: string;
   email: string;
   name: string;
   points: number;
-  role?: string;
+  role: string;
 }
 
 interface AuthContextType {
   user: User | null;
-  token: string | null;
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => void;
@@ -46,114 +29,81 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const useAuth = () => {
   const context = useContext(AuthContext);
-  if (!context) {
-    throw new Error('useAuth must be used within an AuthProvider');
-  }
+  if (!context) throw new Error('useAuth must be used within an AuthProvider');
   return context;
 };
 
+async function fetchUserProfile(uid: string, email: string, displayName: string | null): Promise<User> {
+  const ref = doc(db, 'users', uid);
+  const snap = await getDoc(ref);
+  if (snap.exists()) {
+    const data = snap.data();
+    return {
+      id: uid,
+      email,
+      name: data.name ?? displayName ?? email,
+      points: data.points ?? 0,
+      role: data.role ?? 'user',
+    };
+  }
+  return { id: uid, email, name: displayName ?? email, points: 0, role: 'user' };
+}
+
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
-  const [token, setToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Check if user is already logged in and fetch fresh user data
   useEffect(() => {
-    const storedToken = localStorage.getItem('token');
-    const storedUser = localStorage.getItem('user');
-    
-    if (storedToken && storedUser) {
-      setToken(storedToken);
-      setUser(JSON.parse(storedUser));
-      axios.defaults.headers.common['Authorization'] = `Bearer ${storedToken}`;
-      
-      // Fetch fresh user data to get updated role
-      axios.get('/api/users/me')
-        .then(response => {
-          const userData = response.data;
-          const updatedUser = {
-            id: userData.id,
-            email: userData.email,
-            name: userData.name,
-            points: userData.points,
-            role: userData.role || 'user'
-          };
-          setUser(updatedUser);
-          localStorage.setItem('user', JSON.stringify(updatedUser));
-        })
-        .catch(() => {
-          // If fetch fails, keep stored user
-        });
-    }
-    setLoading(false);
-  }, []);
-
-  // When any request returns 401, clear auth state so UI shows logged out
-  useEffect(() => {
-    const on401 = () => {
-      setToken(null);
-      setUser(null);
-    };
-    window.addEventListener('auth:401', on401);
-    return () => window.removeEventListener('auth:401', on401);
+    const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
+      if (firebaseUser) {
+        const profile = await fetchUserProfile(
+          firebaseUser.uid,
+          firebaseUser.email ?? '',
+          firebaseUser.displayName,
+        );
+        setUser(profile);
+      } else {
+        setUser(null);
+      }
+      setLoading(false);
+    });
+    return unsub;
   }, []);
 
   const login = async (email: string, password: string) => {
     try {
-      const response = await axios.post('/api/auth/login', { email, password });
-      const { token: newToken, user: userData } = response.data;
-      
-      // Ensure role is included
-      const userWithRole = {
-        ...userData,
-        role: userData.role || 'user'
-      };
-      
-      // Save token and user to state and localStorage
-      setToken(newToken);
-      setUser(userWithRole);
-      localStorage.setItem('token', newToken);
-      localStorage.setItem('user', JSON.stringify(userWithRole));
-      axios.defaults.headers.common['Authorization'] = `Bearer ${newToken}`;
-    } catch (error: any) {
-      throw new Error(error.response?.data?.message || 'Login failed');
+      await signInWithEmailAndPassword(auth, email, password);
+      // onAuthStateChanged above will update the user state automatically
+    } catch {
+      throw new Error('Invalid email or password.');
     }
   };
 
   const register = async (name: string, email: string, password: string) => {
     try {
-      const response = await axios.post('/api/auth/register', { name, email, password });
-      const { token: newToken, user: userData } = response.data;
-      
-      // Ensure role is included
-      const userWithRole = {
-        ...userData,
-        role: userData.role || 'user'
-      };
-      
-      // Save token and user
-      setToken(newToken);
-      setUser(userWithRole);
-      localStorage.setItem('token', newToken);
-      localStorage.setItem('user', JSON.stringify(userWithRole));
-      axios.defaults.headers.common['Authorization'] = `Bearer ${newToken}`;
-    } catch (error: any) {
-      throw new Error(error.response?.data?.message || 'Registration failed');
+      const { user: firebaseUser } = await createUserWithEmailAndPassword(auth, email, password);
+      await updateProfile(firebaseUser, { displayName: name });
+
+      // Create a profile document in Firestore so the app can read it too
+      await setDoc(doc(db, 'users', firebaseUser.uid), {
+        name,
+        email,
+        points: 0,
+        role: 'user',
+        createdAt: new Date(),
+      });
+    } catch (err: any) {
+      if (err.code === 'auth/email-already-in-use') throw new Error('An account with this email already exists.');
+      if (err.code === 'auth/weak-password') throw new Error('Password must be at least 6 characters.');
+      throw new Error('Registration failed. Please try again.');
     }
   };
 
-  const logout = () => {
-    setToken(null);
-    setUser(null);
-    localStorage.removeItem('token');
-    localStorage.removeItem('user');
-    delete axios.defaults.headers.common['Authorization'];
-  };
+  const logout = () => signOut(auth);
 
   return (
-    <AuthContext.Provider value={{ user, token, login, register, logout, loading }}>
+    <AuthContext.Provider value={{ user, login, register, logout, loading }}>
       {children}
     </AuthContext.Provider>
   );
 };
-
