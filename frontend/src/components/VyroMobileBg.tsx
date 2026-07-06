@@ -8,8 +8,6 @@ const DASH_DURATION = 6000;
 
 const START_X = ((-20) / 720) * 100;
 const START_Y = (360  / 440) * 100;
-const END_X   = (700  / 720) * 100;
-const END_Y   = (190  / 440) * 100;
 
 function ease(t: number) { return (1 - Math.cos(t * Math.PI)) / 2; }
 
@@ -83,16 +81,6 @@ export default function VyroMobileBg() {
         {/* Start: blue glow dot */}
         <div className="vyro-route-dot"
           style={{ left: `${START_X.toFixed(2)}%`, top: `${START_Y.toFixed(2)}%` }} />
-
-        {/* End: checkpoint ring + checkmark */}
-        <div className="vyro-route-checkpoint"
-          style={{ left: `${END_X.toFixed(2)}%`, top: `${END_Y.toFixed(2)}%` }}>
-          <svg width="34" height="34" viewBox="0 0 34 34">
-            <circle cx="17" cy="17" r="14" fill="none" stroke="#ffffff" strokeWidth="2" />
-            <path d="M10 17.5 L14.5 22 L24 11" fill="none" stroke="#ffffff"
-              strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
       </div>
     </div>
   );

@@ -87,15 +87,6 @@
   pointer-events: none;
 }
 
-.vyro-route-checkpoint {
-  position: absolute;
-  width: 34px;
-  height: 34px;
-  transform: translate(-50%, -50%);
-  filter: drop-shadow(0 0 8px rgba(216,85,240,.8));
-  pointer-events: none;
-}
-
 @media (min-width: 1024px) {
   .vyro-page-bg {
     display: none;
