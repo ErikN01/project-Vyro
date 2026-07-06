@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import './Shop.css';
@@ -18,10 +18,13 @@ const Shop = () => {
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState('');
+  const [slowLoad, setSlowLoad] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
 
   useEffect(() => {
     fetchProducts();
+    const t = setTimeout(() => setSlowLoad(true), 6000);
+    return () => clearTimeout(t);
   }, []);
 
   // Get all products from API
@@ -77,7 +80,11 @@ const Shop = () => {
   const categories = ['all', ...new Set(products.map(p => p.category))];
 
   if (loading) {
-    return <div className="loading">Loading shop...</div>;
+    return (
+      <div className="loading">
+        {slowLoad ? 'Server is starting up, please wait...' : 'Loading shop...'}
+      </div>
+    );
   }
 
   return (
@@ -161,3 +168,5 @@ const Shop = () => {
 };
 
 export default Shop;
+
+

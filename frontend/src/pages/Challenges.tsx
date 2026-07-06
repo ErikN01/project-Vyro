@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+﻿import { useEffect, useState } from 'react';
 import axios from 'axios';
 import './Challenges.css';
 
@@ -22,9 +22,12 @@ const Challenges = () => {
   const [challenges, setChallenges] = useState<Challenge[]>([]);
   const [loading, setLoading] = useState(true);
   const [message, setMessage] = useState('');
+  const [slowLoad, setSlowLoad] = useState(false);
 
   useEffect(() => {
     fetchChallenges();
+    const t = setTimeout(() => setSlowLoad(true), 6000);
+    return () => clearTimeout(t);
   }, []);
 
   // Get all challenges from API
@@ -54,7 +57,11 @@ const Challenges = () => {
   };
 
   if (loading) {
-    return <div className="loading">Loading challenges...</div>;
+    return (
+      <div className="loading">
+        {slowLoad ? 'Server is starting up, please wait…' : 'Loading challenges…'}
+      </div>
+    );
   }
 
   return (
@@ -123,4 +130,5 @@ const Challenges = () => {
 };
 
 export default Challenges;
+
 
