@@ -4,6 +4,19 @@
   max-width: 1400px;
   margin: 0 auto;
   animation: fadeIn 0.5s ease-out;
+  position: relative;
+}
+
+.dashboard::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: #060d18;
+  background-image: url('/images/landing-bg.png?v=3');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
 }
 
 .dashboard-header {
