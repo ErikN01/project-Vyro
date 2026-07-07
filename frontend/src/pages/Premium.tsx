@@ -48,8 +48,8 @@ export default function Premium() {
               {FREE_FEATURES.map(f => (
                 <li key={f}><span className="pf-check pf-check--yes">✓</span>{f}</li>
               ))}
-              <li><span className="pf-check pf-check--warn">✓</span>Ads shown</li>
-              <li><span className="pf-check pf-check--warn">✓</span>Standard rewards only</li>
+              <li><span className="pf-check pf-check--yes">✓</span>Ads shown</li>
+              <li><span className="pf-check pf-check--yes">✓</span>Standard rewards only</li>
             </ul>
             <Link to="/register" className="premium-plan-btn premium-plan-btn--free">
               Get started
