@@ -86,6 +86,79 @@
   background: rgba(255, 255, 255, 0.18);
 }
 
+.contact-faq {
+  margin-bottom: 2.5rem;
+}
+
+.contact-faq h2,
+.contact-email-section h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.contact-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.contact-faq-item {
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.contact-faq-item:last-child {
+  border-bottom: none;
+}
+
+.contact-faq-q {
+  font-weight: 600;
+  color: #f8fafc;
+  margin: 0 0 0.35rem 0;
+  font-size: 0.95rem;
+}
+
+.contact-faq-a {
+  color: rgba(148, 163, 184, 0.9);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.contact-email-section {
+  background: rgba(139, 92, 246, 0.07);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.contact-email-section p {
+  color: #94a3b8;
+  margin: 0 0 1rem 0;
+  font-size: 0.9rem;
+}
+
+.contact-email-btn {
+  display: inline-block;
+  background: rgba(139, 92, 246, 0.18);
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  color: #c4b5fd;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.contact-email-btn:hover {
+  background: rgba(139, 92, 246, 0.3);
+  color: #ddd6fe;
+}
+
 @media (max-width: 768px) {
   .contact-page {
     padding: 1.75rem 1rem 3rem;

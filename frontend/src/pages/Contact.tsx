@@ -1,90 +1,61 @@
-import { useState } from 'react';
 import './Contact.css';
 
+const FAQ = [
+  {
+    q: 'How do I earn coins?',
+    a: 'Complete challenges, maintain daily streaks, and spin the daily wheel to earn coins.',
+  },
+  {
+    q: 'What is Vyro Premium?',
+    a: 'Premium removes all ads, gives you a free daily spin (no ad required), doubles your challenge rewards, and unlocks exclusive challenges. Available as a monthly or yearly in-app purchase.',
+  },
+  {
+    q: 'Where can I spend my coins?',
+    a: 'Coins can be spent in the Vyro shop on gift cards, badges, and exclusive items.',
+  },
+  {
+    q: 'My progress isn\'t syncing — what do I do?',
+    a: 'Make sure you\'re connected to the internet and logged in with the same account on both the app and website. Try logging out and back in.',
+  },
+  {
+    q: 'How do I cancel my Premium subscription?',
+    a: 'Subscriptions are managed through the App Store (iOS) or Google Play (Android). Go to your subscription settings in the respective store to cancel.',
+  },
+  {
+    q: 'I found a bug or have a suggestion',
+    a: 'We\'d love to hear it! Send us an email at the address below and we\'ll get back to you as soon as possible.',
+  },
+];
+
 export default function Contact() {
-  const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
-
-  // Netlify Forms works by static HTML parsing. The hidden form below ensures
-  // Netlify detects the form name at build time.
-  const formName = 'contact';
-
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setStatus('idle');
-
-    try {
-      const form = e.currentTarget;
-      const formData = new FormData(form);
-
-      const body = new URLSearchParams();
-      for (const [k, v] of formData.entries()) {
-        body.append(k, String(v));
-      }
-
-      const res = await fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body.toString(),
-      });
-
-      if (!res.ok) throw new Error('Failed');
-      form.reset();
-      setStatus('success');
-    } catch {
-      setStatus('error');
-    }
-  };
-
   return (
     <div className="contact-page">
-      {/* Netlify form detection */}
-      <form name={formName} data-netlify="true" hidden>
-        <input type="text" name="name" />
-        <input type="email" name="email" />
-        <textarea name="message" />
-      </form>
-
       <div className="contact-card">
-        <h1>Contact</h1>
-        <p className="contact-subtitle">Send us a message and we’ll get back to you.</p>
+        <h1>Support</h1>
+        <p className="contact-subtitle">
+          Find answers below or reach out directly — we're happy to help.
+        </p>
 
-        {status === 'success' && (
-          <div className="contact-alert success">Message sent. Thanks!</div>
-        )}
-        {status === 'error' && (
-          <div className="contact-alert error">Could not send message. Please try again.</div>
-        )}
+        <section className="contact-faq">
+          <h2>Frequently asked questions</h2>
+          <div className="contact-faq-list">
+            {FAQ.map(item => (
+              <div key={item.q} className="contact-faq-item">
+                <p className="contact-faq-q">{item.q}</p>
+                <p className="contact-faq-a">{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
-        <form
-          className="contact-form"
-          name={formName}
-          method="POST"
-          data-netlify="true"
-          onSubmit={onSubmit}
-        >
-          <input type="hidden" name="form-name" value={formName} />
-
-          <label>
-            Name
-            <input name="name" type="text" autoComplete="name" required />
-          </label>
-
-          <label>
-            Email
-            <input name="email" type="email" autoComplete="email" required />
-          </label>
-
-          <label>
-            Message
-            <textarea name="message" rows={6} required />
-          </label>
-
-          <button type="submit" className="contact-submit">
-            Send message
-          </button>
-        </form>
+        <section className="contact-email-section">
+          <h2>Still need help?</h2>
+          <p>Email us and we'll get back to you within 1–2 business days.</p>
+          <a className="contact-email-btn" href="mailto:support@vyroexp.com">
+            support@vyroexp.com
+          </a>
+        </section>
       </div>
     </div>
   );
 }
-

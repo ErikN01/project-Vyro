@@ -41,6 +41,13 @@ const Landing = () => {
               <p>Earn gift cards, points and badges for your achievements</p>
             </div>
           </Link>
+          <Link to="/premium" className="feature-link">
+            <div className="feature-item feature-item--premium">
+              <div className="feature-icon">⚡</div>
+              <h3>Premium</h3>
+              <p>No ads, 2× rewards and exclusive challenges</p>
+            </div>
+          </Link>
         </div>
       </div>
     </div>

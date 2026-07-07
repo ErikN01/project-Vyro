@@ -276,6 +276,14 @@ const Dashboard = () => {
             <p className="stat-value">{userData?.completedChallenges?.length ?? 0}</p>
           </div>
         </div>
+
+        <Link to="/premium" className="dashboard-premium-cta">
+          <div className="dashboard-premium-cta-left">
+            <span className="dashboard-premium-label">Vyro Premium</span>
+            <p>No ads · 2× rewards · Free daily spin</p>
+          </div>
+          <span className="dashboard-premium-arrow">See plans →</span>
+        </Link>
       </div>
     </div>
   );

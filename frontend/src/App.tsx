@@ -19,6 +19,7 @@ import ProgressionPlans from './pages/ProgressionPlans';
 import RoutePlanner from './pages/RoutePlanner';
 import Admin from './pages/Admin';
 import Contact from './pages/Contact';
+import Premium from './pages/Premium';
 import Terms from './pages/Terms';
 import Privacy from './pages/Privacy';
 import ProtectedRoute from './components/ProtectedRoute';
@@ -53,6 +54,7 @@ function AppContent() {
               <Route path="/" element={<Landing />} />
               <Route path="/app" element={<Home />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/premium" element={<Premium />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/challenges" element={<ChallengesPreview />} />

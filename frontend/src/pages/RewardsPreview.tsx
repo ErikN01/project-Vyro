@@ -93,6 +93,20 @@ const RewardsPreview = () => {
           </div>
         </section>
 
+        <section className="rewards-premium-banner">
+          <div className="rewards-premium-left">
+            <span className="rewards-premium-tag">Vyro Premium</span>
+            <h2>Double your rewards. Zero ads.</h2>
+            <p>
+              Premium members earn 2× coins on every challenge, spin the daily
+              wheel for free, and never see an ad.
+            </p>
+          </div>
+          <Link to="/premium" className="rewards-premium-cta">
+            See plans
+          </Link>
+        </section>
+
         {!user && (
           <div className="marketing-cta-banner">
             <h2>See a challenge you like?</h2>
