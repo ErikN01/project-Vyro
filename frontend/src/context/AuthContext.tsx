@@ -15,6 +15,7 @@ interface User {
   email: string;
   name: string;
   nickname?: string;
+  country?: string;
   points: number;
   role: string;
 }
@@ -22,7 +23,7 @@ interface User {
 interface AuthContextType {
   user: User | null;
   login: (email: string, password: string) => Promise<void>;
-  register: (name: string, email: string, password: string) => Promise<void>;
+  register: (name: string, email: string, password: string, country?: string) => Promise<void>;
   logout: () => void;
   updateNickname: (nickname: string) => Promise<void>;
   deleteAccount: () => Promise<void>;
@@ -47,6 +48,7 @@ async function fetchUserProfile(uid: string, email: string, displayName: string 
       email,
       name: data.name ?? displayName ?? email,
       nickname: data.nickname ?? undefined,
+      country: data.country ?? undefined,
       points: data.points ?? 0,
       role: data.role ?? 'user',
     };
@@ -84,7 +86,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
-  const register = async (name: string, email: string, password: string) => {
+  const register = async (name: string, email: string, password: string, country?: string) => {
     try {
       const { user: firebaseUser } = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(firebaseUser, { displayName: name });
@@ -96,6 +98,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         points: 0,
         role: 'user',
         createdAt: new Date(),
+        ...(country ? { country } : {}),
       });
     } catch (err: any) {
       if (err.code === 'auth/email-already-in-use') throw new Error('An account with this email already exists.');
