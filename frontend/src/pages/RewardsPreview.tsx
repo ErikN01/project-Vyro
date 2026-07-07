@@ -14,7 +14,7 @@ const RewardsPreview = () => {
           <h1>Train more. Earn more.</h1>
           <p>
             Vyro rewards consistency with XP for your rank and coins you can
-            spend in the shop — like Strava meets a loyalty program for fitness.
+            spend in the shop — the more you train, the more you earn.
           </p>
           <AppStoreButtons size="lg" />
         </header>
