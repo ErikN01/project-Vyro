@@ -5,14 +5,16 @@ import {
   signOut,
   onAuthStateChanged,
   updateProfile,
+  deleteUser,
 } from 'firebase/auth';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc, updateDoc, deleteDoc } from 'firebase/firestore';
 import { auth, db } from '../lib/firebase';
 
 interface User {
   id: string;
   email: string;
   name: string;
+  nickname?: string;
   points: number;
   role: string;
 }
@@ -22,6 +24,8 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => void;
+  updateNickname: (nickname: string) => Promise<void>;
+  deleteAccount: () => Promise<void>;
   loading: boolean;
 }
 
@@ -34,7 +38,6 @@ export const useAuth = () => {
 };
 
 async function fetchUserProfile(uid: string, email: string, displayName: string | null): Promise<User> {
-  // Friend's Firestore structure: users/{uid}/profile_info/main
   const ref = doc(db, 'users', uid, 'profile_info', 'main');
   const snap = await getDoc(ref);
   if (snap.exists()) {
@@ -43,6 +46,7 @@ async function fetchUserProfile(uid: string, email: string, displayName: string 
       id: uid,
       email,
       name: data.name ?? displayName ?? email,
+      nickname: data.nickname ?? undefined,
       points: data.points ?? 0,
       role: data.role ?? 'user',
     };
@@ -102,8 +106,24 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const logout = () => signOut(auth);
 
+  const updateNickname = async (nickname: string) => {
+    if (!auth.currentUser) throw new Error('Not logged in');
+    const ref = doc(db, 'users', auth.currentUser.uid, 'profile_info', 'main');
+    await updateDoc(ref, { nickname: nickname.trim() || null });
+    setUser(prev => prev ? { ...prev, nickname: nickname.trim() || undefined } : null);
+  };
+
+  const deleteAccount = async () => {
+    if (!auth.currentUser) throw new Error('Not logged in');
+    const uid = auth.currentUser.uid;
+    try {
+      await deleteDoc(doc(db, 'users', uid, 'profile_info', 'main'));
+    } catch {}
+    await deleteUser(auth.currentUser);
+  };
+
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, loading }}>
+    <AuthContext.Provider value={{ user, login, register, logout, updateNickname, deleteAccount, loading }}>
       {children}
     </AuthContext.Provider>
   );

@@ -97,7 +97,7 @@ const Dashboard = () => {
   return (
     <div className="dashboard">
       <div className="dashboard-header">
-        <h1>Welcome back, {user?.name}!</h1>
+        <h1>Welcome back, {user?.nickname || user?.name}!</h1>
         <div className="points-display">
           <span className="points-label">Your Points:</span>
           <span className="points-value">{userData?.points || 0}</span>

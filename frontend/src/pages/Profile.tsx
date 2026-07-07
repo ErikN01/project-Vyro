@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import './Profile.css';
@@ -52,14 +53,27 @@ const emblemTiers: { level: number; xpRequired: number; emblemKey: string }[] = 
 ];
 
 const Profile = () => {
-  const { user } = useAuth();
+  const { user, updateNickname, deleteAccount } = useAuth();
+  const navigate = useNavigate();
   const [userData, setUserData] = useState<UserData | null>(null);
   const [loading, setLoading] = useState(true);
   const [imgError, setImgError] = useState(false);
 
+  const [nickname, setNickname] = useState('');
+  const [nicknameSaving, setNicknameSaving] = useState(false);
+  const [nicknameMsg, setNicknameMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const [deleteConfirm, setDeleteConfirm] = useState('');
+  const [deleteLoading, setDeleteLoading] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
+
   useEffect(() => {
     fetchUserData();
   }, []);
+
+  useEffect(() => {
+    if (user?.nickname !== undefined) setNickname(user.nickname ?? '');
+  }, [user?.nickname]);
 
   const fetchUserData = async () => {
     try {
@@ -69,6 +83,32 @@ const Profile = () => {
       console.error('Error fetching user data:', error);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleSaveNickname = async () => {
+    setNicknameSaving(true);
+    setNicknameMsg(null);
+    try {
+      await updateNickname(nickname);
+      setNicknameMsg({ ok: true, text: 'Nickname saved.' });
+    } catch {
+      setNicknameMsg({ ok: false, text: 'Failed to save nickname.' });
+    } finally {
+      setNicknameSaving(false);
+    }
+  };
+
+  const handleDeleteAccount = async () => {
+    if (deleteConfirm !== 'DELETE') return;
+    setDeleteLoading(true);
+    setDeleteError('');
+    try {
+      await deleteAccount();
+      navigate('/');
+    } catch (err: any) {
+      setDeleteError(err.message?.includes('recent') ? 'Please log out and log back in before deleting your account.' : 'Failed to delete account. Try again.');
+      setDeleteLoading(false);
     }
   };
 
@@ -164,6 +204,64 @@ const Profile = () => {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      <section className="profile-settings-section">
+        <h2 className="profile-settings-title">Account settings</h2>
+
+        <div className="profile-settings-card">
+          <div className="profile-settings-row">
+            <label className="profile-settings-label" htmlFor="nickname-input">Nickname</label>
+            <p className="profile-settings-hint">Shown instead of your name on the dashboard.</p>
+            <div className="profile-settings-field-row">
+              <input
+                id="nickname-input"
+                className="profile-settings-input"
+                type="text"
+                value={nickname}
+                onChange={(e) => { setNickname(e.target.value); setNicknameMsg(null); }}
+                placeholder={user?.name ?? 'Your nickname'}
+                maxLength={32}
+              />
+              <button
+                className="profile-settings-btn"
+                onClick={handleSaveNickname}
+                disabled={nicknameSaving}
+              >
+                {nicknameSaving ? 'Saving...' : 'Save'}
+              </button>
+            </div>
+            {nicknameMsg && (
+              <p className={`profile-settings-msg ${nicknameMsg.ok ? 'msg-ok' : 'msg-err'}`}>{nicknameMsg.text}</p>
+            )}
+          </div>
+        </div>
+
+        <div className="profile-danger-card">
+          <h3 className="profile-danger-title">Delete account</h3>
+          <p className="profile-danger-desc">
+            This permanently deletes your Vyro account and all associated data. This cannot be undone.
+          </p>
+          <p className="profile-danger-confirm-label">Type <strong>DELETE</strong> to confirm:</p>
+          <div className="profile-settings-field-row">
+            <input
+              className="profile-settings-input profile-danger-input"
+              type="text"
+              value={deleteConfirm}
+              onChange={(e) => { setDeleteConfirm(e.target.value); setDeleteError(''); }}
+              placeholder="DELETE"
+              autoComplete="off"
+            />
+            <button
+              className="profile-danger-btn"
+              onClick={handleDeleteAccount}
+              disabled={deleteConfirm !== 'DELETE' || deleteLoading}
+            >
+              {deleteLoading ? 'Deleting...' : 'Delete account'}
+            </button>
+          </div>
+          {deleteError && <p className="profile-settings-msg msg-err">{deleteError}</p>}
         </div>
       </section>
     </div>
