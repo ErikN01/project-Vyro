@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom';
 import AppStoreButtons from '../components/AppStoreButtons';
+import { useAuth } from '../context/AuthContext';
 import { earnMethods, levelTiers, spendCategories } from '../data/rewardsInfo';
 import './Marketing.css';
 import './RewardsPreview.css';
 
 const RewardsPreview = () => {
+  const { user } = useAuth();
   return (
     <div className="marketing-page rewards-preview">
       <div className="marketing-inner">
@@ -91,17 +93,19 @@ const RewardsPreview = () => {
           </div>
         </section>
 
-        <div className="marketing-cta-banner">
-          <h2>See a challenge you like?</h2>
-          <p>Pick one, download Vyro, and start earning XP and coins today.</p>
-          <AppStoreButtons size="lg" />
-          <Link to="/challenges" className="marketing-btn marketing-btn-primary">
-            Browse challenges
-          </Link>
-          <Link to="/register" className="marketing-btn marketing-btn-secondary">
-            Create account
-          </Link>
-        </div>
+        {!user && (
+          <div className="marketing-cta-banner">
+            <h2>See a challenge you like?</h2>
+            <p>Pick one, download Vyro, and start earning XP and coins today.</p>
+            <AppStoreButtons size="lg" />
+            <Link to="/challenges" className="marketing-btn marketing-btn-primary">
+              Browse challenges
+            </Link>
+            <Link to="/register" className="marketing-btn marketing-btn-secondary">
+              Create account
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   );
