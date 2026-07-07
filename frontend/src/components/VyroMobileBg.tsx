@@ -11,7 +11,11 @@ const START_Y = (360  / 440) * 100;
 
 function ease(t: number) { return (1 - Math.cos(t * Math.PI)) / 2; }
 
-export default function VyroMobileBg() {
+interface Props {
+  className?: string;
+}
+
+export default function VyroMobileBg({ className }: Props) {
   const duotoneRef = useRef<HTMLDivElement>(null);
   const dashRef    = useRef<SVGPathElement>(null);
 
@@ -49,7 +53,7 @@ export default function VyroMobileBg() {
   }, []);
 
   return (
-    <div className="vyro-page-bg" aria-hidden>
+    <div className={`vyro-page-bg${className ? ` ${className}` : ''}`} aria-hidden>
       {/* Swap for a real <img className="vyro-photo"> when the athlete shot is ready */}
       <div className="vyro-photo-placeholder" />
       <div className="vyro-duotone-shade" />

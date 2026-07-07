@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 import DeleteAccountModal from '../components/DeleteAccountModal';
+import VyroMobileBg from '../components/VyroMobileBg';
 import './Profile.css';
 
 interface UserData {
@@ -107,6 +108,7 @@ const Profile = () => {
 
   return (
     <div className="profile-page">
+      <VyroMobileBg className="vyro-page-bg--desktop" />
       <header className="profile-header">
         <h1>Your Profile</h1>
         <span className="profile-name">{user?.name}</span>

@@ -89,3 +89,40 @@
   }
 }
 
+/* Desktop-only variant — used on specific pages (e.g. Profile) */
+.vyro-page-bg--desktop {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .vyro-page-bg--desktop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .vyro-page-bg--desktop .vyro-top-fade {
+    height: 22%;
+  }
+
+  .vyro-page-bg--desktop .vyro-bottom-fade {
+    height: 40%;
+    background: linear-gradient(180deg, transparent, #07070d 88%);
+  }
+
+  .vyro-page-bg--desktop .vyro-route-wrap {
+    top: 22%;
+    width: 80%;
+    left: 10%;
+  }
+
+  .vyro-page-bg--desktop .vyro-duotone-shade {
+    opacity: 0.55;
+  }
+
+  .vyro-page-bg--desktop .vyro-duotone {
+    opacity: 0.6;
+  }
+}
+
