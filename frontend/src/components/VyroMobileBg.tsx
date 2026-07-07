@@ -56,7 +56,11 @@ export default function VyroMobileBg({ className }: Props) {
       <div className="vyro-duotone" ref={duotoneRef} />
       <div className="vyro-top-fade" />
       <div className="vyro-bottom-fade" />
-      <img className="vyro-bg-watermark" src="/images/Vyro-logo2.png" alt="" />
+      <div className="vyro-bg-logos">
+        {[1,2,3,4,5,6].map(i => (
+          <img key={i} src="/images/Vyro-logo2.png" alt="" />
+        ))}
+      </div>
 
       <div className="vyro-route-wrap">
         <svg viewBox="0 0 720 440">

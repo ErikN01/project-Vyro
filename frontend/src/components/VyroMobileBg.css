@@ -84,7 +84,7 @@
   display: none;
 }
 
-.vyro-bg-watermark {
+.vyro-bg-logos {
   display: none;
 }
 
@@ -119,17 +119,70 @@
     opacity: 0.6;
   }
 
-  .vyro-page-bg--desktop .vyro-bg-watermark {
+  .vyro-page-bg--desktop .vyro-bg-logos {
     display: block;
+  }
+
+  .vyro-page-bg--desktop .vyro-bg-logos img {
     position: absolute;
-    width: 340px;
     height: auto;
-    top: 50%;
-    right: 8%;
-    transform: translateY(-50%);
-    opacity: 0.045;
     pointer-events: none;
     filter: saturate(0);
+    object-fit: contain;
+  }
+
+  /* 1 — large, right center */
+  .vyro-page-bg--desktop .vyro-bg-logos img:nth-child(1) {
+    width: 300px;
+    top: 50%;
+    right: 7%;
+    transform: translateY(-50%);
+    opacity: 0.05;
+  }
+
+  /* 2 — top left, tilted */
+  .vyro-page-bg--desktop .vyro-bg-logos img:nth-child(2) {
+    width: 150px;
+    top: 7%;
+    left: 5%;
+    transform: rotate(-18deg);
+    opacity: 0.04;
+  }
+
+  /* 3 — bottom right, small, tilted */
+  .vyro-page-bg--desktop .vyro-bg-logos img:nth-child(3) {
+    width: 90px;
+    bottom: 10%;
+    right: 22%;
+    transform: rotate(22deg);
+    opacity: 0.035;
+  }
+
+  /* 4 — top right area, small */
+  .vyro-page-bg--desktop .vyro-bg-logos img:nth-child(4) {
+    width: 110px;
+    top: 4%;
+    right: 28%;
+    transform: rotate(12deg);
+    opacity: 0.03;
+  }
+
+  /* 5 — bottom left, medium, tilted */
+  .vyro-page-bg--desktop .vyro-bg-logos img:nth-child(5) {
+    width: 170px;
+    bottom: 7%;
+    left: 6%;
+    transform: rotate(-22deg);
+    opacity: 0.04;
+  }
+
+  /* 6 — mid left, large-ish */
+  .vyro-page-bg--desktop .vyro-bg-logos img:nth-child(6) {
+    width: 200px;
+    top: 32%;
+    left: 15%;
+    transform: rotate(8deg);
+    opacity: 0.03;
   }
 }
 
