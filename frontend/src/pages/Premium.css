@@ -137,10 +137,10 @@
 }
 
 .pf-check--yes { color: #4ade80; }
-.pf-check--no  { color: #475569; }
+.pf-check--no  { color: #fb923c; }
 
 .premium-feature-list li:has(.pf-check--no) {
-  color: #475569;
+  color: rgba(226, 232, 240, 0.75);
 }
 
 .premium-plan-btn {
