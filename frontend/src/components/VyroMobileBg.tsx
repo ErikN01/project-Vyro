@@ -51,12 +51,12 @@ export default function VyroMobileBg({ className }: Props) {
 
   return (
     <div className={`vyro-page-bg${className ? ` ${className}` : ''}`} aria-hidden>
-      {/* Swap for a real <img className="vyro-photo"> when the athlete shot is ready */}
       <div className="vyro-photo-placeholder" />
       <div className="vyro-duotone-shade" />
       <div className="vyro-duotone" ref={duotoneRef} />
       <div className="vyro-top-fade" />
       <div className="vyro-bottom-fade" />
+      <img className="vyro-bg-watermark" src="/images/Vyro-logo2.png" alt="" />
 
       <div className="vyro-route-wrap">
         <svg viewBox="0 0 720 440">
