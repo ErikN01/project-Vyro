@@ -329,17 +329,14 @@
   background: #1e293b;
   border: 1px solid rgba(255, 255, 255, 0.06);
   border-radius: 12px;
-  padding: 1.25rem 1.5rem;
-}
-
-.profile-settings-row {
+  padding: 1.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.5rem;
 }
 
 .profile-settings-label {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: #f8fafc;
 }
@@ -347,7 +344,16 @@
 .profile-settings-hint {
   font-size: 0.8125rem;
   color: #94a3b8;
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.25rem 0;
+  line-height: 1.45;
+}
+
+.profile-settings-current {
+  color: #64748b;
+}
+
+.profile-settings-current strong {
+  color: #a5b4fc;
 }
 
 .profile-settings-field-row {
@@ -356,16 +362,22 @@
   align-items: center;
 }
 
-.profile-settings-input {
+.profile-settings-input-wrap {
+  position: relative;
   flex: 1;
+  min-width: 0;
+}
+
+.profile-settings-input {
+  width: 100%;
+  box-sizing: border-box;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 8px;
   color: #f8fafc;
   font-size: 0.9rem;
-  padding: 0.5rem 0.75rem;
+  padding: 0.55rem 3rem 0.55rem 0.875rem;
   outline: none;
-  min-width: 0;
 }
 
 .profile-settings-input:focus {
@@ -373,13 +385,23 @@
   background: rgba(255, 255, 255, 0.07);
 }
 
+.profile-settings-char {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  color: #475569;
+  pointer-events: none;
+}
+
 .profile-settings-btn {
-  background: rgba(99, 102, 241, 0.2);
+  background: rgba(99, 102, 241, 0.18);
   border: 1px solid rgba(99, 102, 241, 0.4);
   color: #a5b4fc;
   font-size: 0.875rem;
   font-weight: 600;
-  padding: 0.5rem 1rem;
+  padding: 0.55rem 1.1rem;
   border-radius: 8px;
   cursor: pointer;
   white-space: nowrap;
@@ -387,7 +409,7 @@
 }
 
 .profile-settings-btn:hover:not(:disabled) {
-  background: rgba(99, 102, 241, 0.35);
+  background: rgba(99, 102, 241, 0.32);
 }
 
 .profile-settings-btn:disabled {
@@ -397,7 +419,7 @@
 
 .profile-settings-msg {
   font-size: 0.8125rem;
-  margin: 0.25rem 0 0 0;
+  margin: 0.1rem 0 0 0;
 }
 
 .msg-ok { color: #4ade80; }
@@ -405,56 +427,54 @@
 
 /* Danger zone */
 .profile-danger-card {
-  background: rgba(239, 68, 68, 0.05);
-  border: 1px solid rgba(239, 68, 68, 0.25);
+  background: rgba(239, 68, 68, 0.04);
+  border: 1px solid rgba(239, 68, 68, 0.2);
   border-radius: 12px;
   padding: 1.25rem 1.5rem;
+}
+
+.profile-danger-header {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .profile-danger-title {
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: #fca5a5;
-  margin: 0;
+  margin: 0 0 0.3rem 0;
 }
 
 .profile-danger-desc {
   font-size: 0.8125rem;
-  color: #94a3b8;
+  color: #64748b;
   margin: 0;
+  line-height: 1.45;
 }
 
-.profile-danger-confirm-label {
-  font-size: 0.8125rem;
-  color: #cbd5e1;
-  margin: 0.25rem 0 0 0;
-}
-
-.profile-danger-input {
-  max-width: 200px;
-}
-
-.profile-danger-btn {
-  background: rgba(239, 68, 68, 0.15);
-  border: 1px solid rgba(239, 68, 68, 0.4);
+.profile-danger-open-btn {
+  background: transparent;
+  border: 1px solid rgba(239, 68, 68, 0.35);
   color: #fca5a5;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 0.875rem;
   border-radius: 8px;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
-.profile-danger-btn:hover:not(:disabled) {
-  background: rgba(239, 68, 68, 0.28);
+.profile-danger-open-btn:hover {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.5);
 }
 
-.profile-danger-btn:disabled {
-  opacity: 0.4;
-  cursor: default;
+@media (max-width: 480px) {
+  .profile-danger-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
