@@ -10,13 +10,11 @@ import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
 import Dashboard from './pages/Dashboard';
 import Profile from './pages/Profile';
-import Challenges from './pages/Challenges';
 import ChallengesPreview from './pages/ChallengesPreview';
 import RewardsPreview from './pages/RewardsPreview';
 import LeaderboardPreview from './pages/LeaderboardPreview';
 import ProgressionPlans from './pages/ProgressionPlans';
 import RoutePlanner from './pages/RoutePlanner';
-import Shop from './pages/Shop';
 import Admin from './pages/Admin';
 import Contact from './pages/Contact';
 import Terms from './pages/Terms';
@@ -66,14 +64,7 @@ function App() {
                   </ProtectedRoute>
                 }
               />
-              <Route
-                path="/app/challenges"
-                element={
-                  <ProtectedRoute>
-                    <Challenges />
-                  </ProtectedRoute>
-                }
-              />
+              <Route path="/app/challenges" element={<Navigate to="/challenges" replace />} />
               <Route
                 path="/progression"
                 element={
@@ -83,14 +74,7 @@ function App() {
                 }
               />
               <Route path="/routes" element={<RoutePlanner />} />
-              <Route
-                path="/shop"
-                element={
-                  <ProtectedRoute>
-                    <Shop />
-                  </ProtectedRoute>
-                }
-              />
+              <Route path="/shop" element={<Navigate to="/rewards" replace />} />
               <Route
                 path="/admin"
                 element={
@@ -110,4 +94,6 @@ function App() {
 }
 
 export default App;
+
+
 

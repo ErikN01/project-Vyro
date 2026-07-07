@@ -31,40 +31,24 @@ const Navbar = () => {
         <div className="navbar-links">
           {user ? (
             <>
-              <Link to="/dashboard">Dashboard</Link>
-              <Link to="/app/challenges">My challenges</Link>
-              <Link to="/routes" className={isActive('/routes')}>
-                Routes
-              </Link>
-              <Link to="/leaderboard" className={isActive('/leaderboard')}>
-                Leaderboard
-              </Link>
-              <Link to="/shop">Shop</Link>
-              {user?.role === 'admin' && <Link to="/admin">Admin</Link>}
+              <Link to="/dashboard"   className={isActive('/dashboard')}>Dashboard</Link>
+              <Link to="/challenges"  className={isActive('/challenges')}>Challenges</Link>
+              <Link to="/rewards"     className={isActive('/rewards')}>Rewards</Link>
+              <Link to="/routes"      className={isActive('/routes')}>Routes</Link>
+              <Link to="/leaderboard" className={isActive('/leaderboard')}>Leaderboard</Link>
+              {user.role === 'admin' && <Link to="/admin">Admin</Link>}
               <Link to="/profile" className="user-info">
-                ðŸ‘¤ {user.name} ({user.points} pts)
+                {user.name} ({user.points} pts)
               </Link>
-              <button onClick={handleLogout} className="logout-btn">
-                Logout
-              </button>
+              <button onClick={handleLogout} className="logout-btn">Logout</button>
             </>
           ) : (
             <>
-              <Link to="/challenges" className={isActive('/challenges')}>
-                Challenges
-              </Link>
-              <Link to="/rewards" className={isActive('/rewards')}>
-                Rewards
-              </Link>
-              <Link to="/leaderboard" className={isActive('/leaderboard')}>
-                Leaderboard
-              </Link>
-              <Link to="/routes" className={isActive('/routes')}>
-                Routes
-              </Link>
-              <Link to="/login" className={isActive('/login')}>
-                Login
-              </Link>
+              <Link to="/challenges"  className={isActive('/challenges')}>Challenges</Link>
+              <Link to="/rewards"     className={isActive('/rewards')}>Rewards</Link>
+              <Link to="/leaderboard" className={isActive('/leaderboard')}>Leaderboard</Link>
+              <Link to="/routes"      className={isActive('/routes')}>Routes</Link>
+              <Link to="/login"       className={isActive('/login')}>Login</Link>
             </>
           )}
         </div>
@@ -74,4 +58,3 @@ const Navbar = () => {
 };
 
 export default Navbar;
-
