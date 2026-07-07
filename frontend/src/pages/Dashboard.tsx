@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
+import VyroMobileBg from '../components/VyroMobileBg';
 import './Dashboard.css';
 
 interface UserData {
@@ -96,6 +97,7 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard">
+      <VyroMobileBg className="vyro-page-bg--desktop" />
       <div className="dashboard-header">
         <h1>Welcome back, {user?.nickname || user?.name}!</h1>
         <div className="points-display">
