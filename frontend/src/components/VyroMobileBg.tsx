@@ -6,9 +6,6 @@ const COLORS = ['#4d9fff', '#8b5cf6', '#d855f0'];
 const DUOTONE_DURATION = 11000;
 const DASH_DURATION = 6000;
 
-const START_X = ((-20) / 720) * 100;
-const START_Y = (360  / 440) * 100;
-
 function ease(t: number) { return (1 - Math.cos(t * Math.PI)) / 2; }
 
 interface Props {
@@ -70,6 +67,7 @@ export default function VyroMobileBg({ className }: Props) {
               <stop offset="100%" stopColor="#d855f0" />
             </linearGradient>
           </defs>
+
           {/* Glow layer */}
           <path d={ROUTE_D} fill="none" stroke="url(#vyroRouteGrad)" strokeWidth="10"
             strokeLinecap="round" strokeLinejoin="round" opacity="0.55"
@@ -77,14 +75,21 @@ export default function VyroMobileBg({ className }: Props) {
           {/* Solid line */}
           <path d={ROUTE_D} fill="none" stroke="url(#vyroRouteGrad)" strokeWidth="4"
             strokeLinecap="round" strokeLinejoin="round" opacity="0.95" />
-          {/* Animated white dash overlay — strokeDashoffset set each frame by rAF */}
+          {/* Animated white dash overlay */}
           <path ref={dashRef} d={ROUTE_D} fill="none" stroke="#ffffff" strokeWidth="3"
             strokeLinecap="round" opacity="0.8" strokeDasharray="3 20" />
-        </svg>
 
-        {/* Start: blue glow dot */}
-        <div className="vyro-route-dot"
-          style={{ left: `${START_X.toFixed(2)}%`, top: `${START_Y.toFixed(2)}%` }} />
+          {/* Start marker — ring + filled dot in pink (bottom of gradient) */}
+          <circle cx="20" cy="351" r="16" fill="#d855f0" opacity="0.18" style={{ filter: 'blur(7px)' }} />
+          <circle cx="20" cy="351" r="11" fill="rgba(216,85,240,0.1)" stroke="#d855f0" strokeWidth="2.5" opacity="0.92" />
+          <circle cx="20" cy="351" r="4.5" fill="#d855f0" opacity="0.95" />
+
+          {/* End marker — circle with checkmark in blue (top of gradient) */}
+          <circle cx="700" cy="190" r="16" fill="#4d9fff" opacity="0.18" style={{ filter: 'blur(7px)' }} />
+          <circle cx="700" cy="190" r="11" fill="rgba(77,159,255,0.1)" stroke="#4d9fff" strokeWidth="2.5" opacity="0.95" />
+          <path d="M694,190.5 L698,194.5 L706.5,186" fill="none" stroke="#4d9fff"
+            strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" opacity="0.95" />
+        </svg>
       </div>
     </div>
   );
