@@ -37,8 +37,9 @@ const Navbar = () => {
               <Link to="/routes"      className={isActive('/routes')}>Routes</Link>
               <Link to="/leaderboard" className={isActive('/leaderboard')}>Leaderboard</Link>
               {user.role === 'admin' && <Link to="/admin">Admin</Link>}
+              <Link to="/profile" className={`navbar-profile-mobile ${isActive('/profile')}`}>Profile</Link>
               <Link to="/profile" className="user-info">
-                {user.name} ({user.points} pts)
+                {user.nickname || user.name} ({user.points} pts)
               </Link>
               <button onClick={handleLogout} className="logout-btn">Logout</button>
             </>
