@@ -199,7 +199,7 @@ const Profile = () => {
         <div className="profile-settings-card">
           <label className="profile-settings-label" htmlFor="nickname-input">Nickname</label>
           <p className="profile-settings-hint">
-            Shown instead of your real name on the dashboard.
+            Your nickname is how you appear on the dashboard and to other users.
             {user?.nickname && <span className="profile-settings-current"> Current: <strong>{user.nickname}</strong></span>}
           </p>
           <div className="profile-settings-field-row">
