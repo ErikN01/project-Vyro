@@ -12,7 +12,6 @@ const FREE_FEATURES = [
 ];
 
 const PREMIUM_FEATURES = [
-  'Everything in Free',
   'No ads',
   'Daily spin — no ad required',
   '2× challenge rewards',
