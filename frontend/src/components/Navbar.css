@@ -12,7 +12,7 @@
   padding: 0 1.75rem;
   display: flex;
   align-items: center;
-  height: 72px;
+  height: 88px;
   gap: 0.5rem;
 }
 
@@ -28,7 +28,7 @@
 }
 
 .navbar-title-logo {
-  height: 64px;
+  height: 84px;
   width: auto;
   display: block;
   object-fit: contain;
@@ -124,7 +124,7 @@
   }
 
   .navbar-title-logo {
-    height: 64px;
+    height: 84px;
   }
 
   .navbar-links {
