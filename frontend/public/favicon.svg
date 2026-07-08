@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Vyro">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="vyro" x1="0%" y1="50%" x2="100%" y2="50%">
-      <stop offset="0%" stop-color="#d946ef"/>
-      <stop offset="45%" stop-color="#a78bfa"/>
-      <stop offset="100%" stop-color="#22d3ee"/>
+    <linearGradient id="vg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#d855f0"/>
+      <stop offset="55%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#4d9fff"/>
     </linearGradient>
   </defs>
-  <rect width="32" height="32" rx="6" fill="#0a1628"/>
-  <path fill="url(#vyro)" d="M6 7 L14 24 L16 18 L18 24 L26 7 L21 7 L16 17 L11 7 Z"/>
+  <rect width="64" height="64" rx="14" fill="#0d0f1a"/>
+  <path d="M4,5 L32,59 L60,5 L47,5 L32,46 L17,5 Z" fill="url(#vg)"/>
 </svg>
