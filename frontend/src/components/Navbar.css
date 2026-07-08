@@ -25,6 +25,13 @@
   text-decoration: none;
   flex-shrink: 0;
   margin-right: 0.5rem;
+  outline: none;
+  border: none;
+}
+
+.navbar-title:focus,
+.navbar-title:focus-visible {
+  outline: none;
 }
 
 .navbar-title-logo {
@@ -124,7 +131,7 @@
   }
 
   .navbar-title-logo {
-    height: 84px;
+    height: 52px;
   }
 
   .navbar-links {
