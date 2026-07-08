@@ -44,11 +44,14 @@
 
 /* Single card wrapping emblem + stats */
 .profile-card {
-  background: rgba(30, 41, 59, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-top: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 .profile-card-inner {
@@ -75,11 +78,12 @@
 
 .profile-emblem {
   flex: 0 0 auto;
-  padding: 1.5rem;
+  padding: 1.75rem 1.5rem;
   min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
+  background: rgba(0, 0, 0, 0.18);
   border-right: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -92,22 +96,21 @@
 
 .profile-stats-section {
   flex: 1;
-  padding: 1.5rem;
+  padding: 1.75rem 1.5rem;
   min-width: 0;
 }
 
 .emblem-wrapper {
-  width: 200px;
-  height: 200px;
+  width: 180px;
+  height: 180px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 0.75rem;
-  padding: 16px;
-  background: rgba(15, 23, 42, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 0.875rem;
+  padding: 12px;
+  background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.08) 0%, rgba(0, 0, 0, 0.25) 70%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
 }
 
 .emblem-img {
@@ -144,8 +147,9 @@
 .emblem-name {
   margin: 0;
   font-size: 1rem;
-  font-weight: 500;
-  color: #f8fafc;
+  font-weight: 600;
+  color: #e2e8f0;
+  letter-spacing: 0.01em;
   text-rendering: optimizeLegibility;
 }
 
@@ -161,8 +165,8 @@
 .stat-row {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
-  padding: 0.5rem 0;
+  align-items: center;
+  padding: 0.6rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.05);
   font-size: 0.875rem;
 }
@@ -184,10 +188,11 @@
 }
 
 .stat-value {
-  font-weight: 600;
-  color: #f8fafc;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #a5b4fc;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 /* Tier orb progression */
