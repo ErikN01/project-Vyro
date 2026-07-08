@@ -42,16 +42,35 @@ const emblemFileNames: Record<string, string> = {
 };
 
 const emblemTiers: { level: number; xpRequired: number; emblemKey: string }[] = [
-  { level: 1, xpRequired: 0, emblemKey: 'pathfinder' },
-  { level: 5, xpRequired: 3000, emblemKey: 'pace-rookie' },
-  { level: 10, xpRequired: 8000, emblemKey: 'trailblazer' },
-  { level: 15, xpRequired: 14000, emblemKey: 'gearhead' },
-  { level: 20, xpRequired: 20000, emblemKey: 'afterburner' },
-  { level: 25, xpRequired: 28333, emblemKey: 'iron-link' },
-  { level: 30, xpRequired: 36667, emblemKey: 'world-walker' },
-  { level: 40, xpRequired: 56667, emblemKey: 'road-legend' },
-  { level: 50, xpRequired: 80000, emblemKey: 'mythic-rider' },
+  { level: 1,  xpRequired: 0,       emblemKey: 'pathfinder'  },
+  { level: 5,  xpRequired: 2090,    emblemKey: 'pace-rookie' },
+  { level: 10, xpRequired: 7155,    emblemKey: 'trailblazer' },
+  { level: 15, xpRequired: 15645,   emblemKey: 'gearhead'    },
+  { level: 20, xpRequired: 28310,   emblemKey: 'afterburner' },
+  { level: 25, xpRequired: 45900,   emblemKey: 'iron-link'   },
+  { level: 30, xpRequired: 69165,   emblemKey: 'world-walker'},
+  { level: 40, xpRequired: 135720,  emblemKey: 'road-legend' },
+  { level: 50, xpRequired: 233975,  emblemKey: 'mythic-rider'},
 ];
+
+const TIERS: { key: string; name: string; minXp: number; startLevel: number; img: string }[] = [
+  { key: 'starter',  name: 'Starter',  minXp: 0,       startLevel: 1,  img: 'Orb_Locked.png'   },
+  { key: 'bronze',   name: 'Bronze',   minXp: 1422,    startLevel: 4,  img: 'Orb_Bronze.png'   },
+  { key: 'silver',   name: 'Silver',   minXp: 4760,    startLevel: 8,  img: 'Orb_Silver.png'   },
+  { key: 'gold',     name: 'Gold',     minXp: 10098,   startLevel: 12, img: 'Orb_Gold.png'     },
+  { key: 'platinum', name: 'Platinum', minXp: 28310,   startLevel: 20, img: 'Orb_Platinum.png' },
+  { key: 'diamond',  name: 'Diamond',  minXp: 98855,   startLevel: 35, img: 'Orb_Diamond.png'  },
+  { key: 'master',   name: 'Master',   minXp: 233975,  startLevel: 50, img: 'Orb_Master.png'   },
+  { key: 'legend',   name: 'Legend',   minXp: 657675,  startLevel: 75, img: 'Orb_Legend.png'   },
+];
+
+const getCurrentTier = (xp: number) => {
+  let current = TIERS[0];
+  for (const t of TIERS) {
+    if (xp >= t.minXp) current = t;
+  }
+  return current;
+};
 
 const Profile = () => {
   const { user, updateNickname } = useAuth();
@@ -158,6 +177,51 @@ const Profile = () => {
           </section>
         </div>
       </div>
+
+      <section className="profile-tiers-section">
+        <h2>Tier progression</h2>
+        {(() => {
+          const userXp = userData?.xp ?? 0;
+          const currentTier = getCurrentTier(userXp);
+          const nextTier = TIERS[TIERS.findIndex(t => t.key === currentTier.key) + 1];
+          return (
+            <p className="profile-levels-intro">
+              Current tier: <strong style={{ color: '#f8fafc' }}>{currentTier.name}</strong>
+              {nextTier && (
+                <> &mdash; <span style={{ color: '#64748b' }}>{(nextTier.minXp - userXp).toLocaleString()} XP to {nextTier.name}</span></>
+              )}
+            </p>
+          );
+        })()}
+        <div className="tier-orbs-row">
+          {TIERS.map((tier) => {
+            const userXp = userData?.xp ?? 0;
+            const isUnlocked = userXp >= tier.minXp;
+            const isCurrent = getCurrentTier(userXp).key === tier.key;
+            return (
+              <div
+                key={tier.key}
+                className={`tier-orb-card${isCurrent ? ' tier-orb-current' : ''}${!isUnlocked ? ' tier-orb-locked' : ''}`}
+              >
+                <div className="tier-orb-img-wrap">
+                  <img
+                    src={`/images/tiers/${tier.img}`}
+                    alt={tier.name}
+                    className="tier-orb-img"
+                  />
+                </div>
+                <div className="tier-orb-info">
+                  <span className="tier-orb-name">{tier.name}</span>
+                  <span className="tier-orb-level">Lv. {tier.startLevel}</span>
+                  {tier.minXp > 0 && (
+                    <span className="tier-orb-xp">{tier.minXp.toLocaleString()} XP</span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       <section className="profile-levels-section">
         <h2>Levels & emblems</h2>
