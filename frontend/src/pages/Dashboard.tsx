@@ -90,12 +90,10 @@ const Dashboard = () => {
     }
   };
 
-  if (loading) {
-    return <div className="loading">Loading...</div>;
-  }
-
   return (
     <div className="dashboard">
+      {loading && <div className="loading">Loading...</div>}
+      {!loading && (<>
       <div className="dashboard-header">
         <h1>Welcome back, {user?.nickname || user?.name}!</h1>
         <div className="points-display">
@@ -285,6 +283,7 @@ const Dashboard = () => {
           <span className="dashboard-premium-arrow">See plans →</span>
         </Link>
       </div>
+    </>)}
     </div>
   );
 };
