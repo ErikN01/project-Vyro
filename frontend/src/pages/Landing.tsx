@@ -36,9 +36,9 @@ const Landing = () => {
           </Link>
           <Link to="/rewards" className="feature-link">
             <div className="feature-item">
-              <div className="feature-icon">🏆</div>
-              <h3>Rewards</h3>
-              <p>Earn points and badges for your achievements</p>
+              <div className="feature-icon">🎡</div>
+              <h3>Daily spin</h3>
+              <p>Spin the wheel every day to win coins and bonus rewards</p>
             </div>
           </Link>
           <Link to="/premium" className="feature-link">

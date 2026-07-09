@@ -29,6 +29,11 @@ export const earnMethods = [
     body: 'Train on consecutive days to multiply your progress and unlock bonus coins.',
   },
   {
+    icon: '🎡',
+    title: 'Daily spin',
+    body: 'Spin the wheel once a day inside the app for a chance to win coins and bonus rewards. Free users watch a short ad — Premium members spin for free.',
+  },
+  {
     icon: '📈',
     title: 'Level up with XP',
     body: 'XP raises your rank and unlocks emblems — your public proof of consistency.',

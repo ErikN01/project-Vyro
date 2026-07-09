@@ -32,8 +32,8 @@ const RewardsPreview = () => {
             <img src="/images/vyro-coin.png" alt="Vyro Coin" className="rewards-dual-icon" style={{ width: '2.5rem', height: '2.5rem', objectFit: 'contain' }} />
             <h2>Coins — your wallet</h2>
             <p>
-              Coins are earned from challenges and streaks. Spend them on badges
-              and exclusive items in the Vyro shop.
+              Coins are earned from challenges, streaks, and the daily spin wheel.
+              Spend them on badges and exclusive items in the Vyro shop.
             </p>
           </div>
         </section>

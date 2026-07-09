@@ -31,9 +31,9 @@ const Home = () => {
           <p>Take on fitness challenges like running 10km and earn points, badges, and exclusive rewards!</p>
         </div>
         <div className="feature-card">
-          <div className="feature-icon">📈</div>
-          <h3>Shop</h3>
-          <p>Explore our shop for amazing rewards.</p>
+          <div className="feature-icon">🎡</div>
+          <h3>Daily spin</h3>
+          <p>Spin the wheel once a day to win coins and bonus rewards. Premium members spin free — others watch a short ad.</p>
         </div>
         <div className="feature-card">
           <div className="feature-icon">🏆</div>
