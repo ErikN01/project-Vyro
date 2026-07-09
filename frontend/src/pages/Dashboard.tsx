@@ -93,7 +93,7 @@ const Dashboard = () => {
   return (
     <div className="dashboard">
       {loading && <div className="loading">Loading...</div>}
-      {!loading && (<>
+      {!loading && (<div className="dashboard-inner">
       <div className="dashboard-header">
         <h1>Welcome back, {user?.nickname || user?.name}!</h1>
         <div className="points-display">
@@ -283,7 +283,7 @@ const Dashboard = () => {
           <span className="dashboard-premium-arrow">See plans →</span>
         </Link>
       </div>
-    </>)}
+    </div>)}
     </div>
   );
 };
