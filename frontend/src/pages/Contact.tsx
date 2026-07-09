@@ -51,8 +51,8 @@ export default function Contact() {
         <section className="contact-email-section">
           <h2>Still need help?</h2>
           <p>Email us and we'll get back to you within 1–2 business days.</p>
-          <a className="contact-email-btn" href="mailto:support@vyroexp.com">
-            support@vyroexp.com
+          <a className="contact-email-btn" href="mailto:vyro.2026@hotmail.com">
+            vyro.2026@hotmail.com
           </a>
         </section>
       </div>
