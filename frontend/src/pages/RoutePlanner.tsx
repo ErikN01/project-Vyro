@@ -88,7 +88,7 @@ export default function RoutePlanner() {
     if (!user) return;
     try {
       const q = query(
-        collection(db, 'users', user.id, 'routes'),
+        collection(db, 'users', user.id, 'plannedroute'),
         orderBy('createdAt', 'desc'),
       );
       const snap = await getDocs(q);
@@ -124,7 +124,7 @@ export default function RoutePlanner() {
     setSaving(true);
     setMessage(null);
     try {
-      await addDoc(collection(db, 'users', user.id, 'routes'), {
+      await addDoc(collection(db, 'users', user.id, 'plannedroute'), {
         name: routeName.trim() || 'My Route',
         waypoints,
         distanceKm: Math.round(totalDistance(waypoints) * 100) / 100,
@@ -148,7 +148,7 @@ export default function RoutePlanner() {
   const deleteRoute = async (id: string) => {
     if (!user) return;
     try {
-      await deleteDoc(doc(db, 'users', user.id, 'routes', id));
+      await deleteDoc(doc(db, 'users', user.id, 'plannedroute', id));
       setSavedRoutes((prev) => prev.filter((r) => r.id !== id));
       if (loadedRoute === id) clearRoute();
     } catch {}
