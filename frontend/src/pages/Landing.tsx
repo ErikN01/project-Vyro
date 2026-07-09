@@ -38,7 +38,7 @@ const Landing = () => {
             <div className="feature-item">
               <div className="feature-icon">🏆</div>
               <h3>Rewards</h3>
-              <p>Earn gift cards, points and badges for your achievements</p>
+              <p>Earn points and badges for your achievements</p>
             </div>
           </Link>
           <Link to="/premium" className="feature-link">

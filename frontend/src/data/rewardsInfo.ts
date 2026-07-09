@@ -13,7 +13,7 @@ export const levelTiers: LevelTier[] = [
   { level: 20, xpRequired: 20000, emblem: 'Afterburner', unlocks: 'Premium reward pool' },
   { level: 25, xpRequired: 28333, emblem: 'Iron Link', unlocks: 'Elite challenges' },
   { level: 30, xpRequired: 36667, emblem: 'World Walker', unlocks: 'Rare badges' },
-  { level: 40, xpRequired: 56667, emblem: 'Road Legend', unlocks: 'Top-tier gift cards' },
+  { level: 40, xpRequired: 56667, emblem: 'Road Legend', unlocks: 'Elite reward pool' },
   { level: 50, xpRequired: 80000, emblem: 'Mythic Rider', unlocks: 'Max rank rewards' },
 ];
 
@@ -36,7 +36,7 @@ export const earnMethods = [
 ];
 
 export const spendCategories = [
-  { icon: '🎁', title: 'Gift cards', body: 'Redeem coins for partner gift cards and real-world rewards.' },
+  { icon: '🛍️', title: 'Shop rewards', body: 'Redeem coins for exclusive items and real-world rewards in the Vyro shop.' },
   { icon: '🏅', title: 'Badges & emblems', body: 'Show off milestones on your profile and in the app.' },
   { icon: '✨', title: 'Exclusive perks', body: 'Higher ranks unlock better shop items and elite challenges.' },
 ];

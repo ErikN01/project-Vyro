@@ -10,7 +10,7 @@ const Home = () => {
       <div className="hero">
         <h1>Get Rewarded for Your Fitness Journey</h1>
         <p className="subtitle">
-          Complete challenges and follow progression plans to earn gift cards, points, and badges!
+          Complete challenges and follow progression plans to earn points, badges, and exclusive rewards!
         </p>
         {!user ? (
           <div className="cta-buttons">
@@ -28,7 +28,7 @@ const Home = () => {
         <div className="feature-card">
           <div className="feature-icon">🎯</div>
           <h3>Challenges</h3>
-          <p>Take on fitness challenges like running 10km and earn rewards like gift cards!</p>
+          <p>Take on fitness challenges like running 10km and earn points, badges, and exclusive rewards!</p>
         </div>
         <div className="feature-card">
           <div className="feature-icon">📈</div>
@@ -38,7 +38,7 @@ const Home = () => {
         <div className="feature-card">
           <div className="feature-icon">🏆</div>
           <h3>Rewards</h3>
-          <p>Earn points, gift cards, and badges as you complete challenges and reach goals.</p>
+          <p>Earn points and badges as you complete challenges and reach your goals.</p>
         </div>
       </div>
     </div>

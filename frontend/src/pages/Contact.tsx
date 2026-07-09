@@ -11,7 +11,7 @@ const FAQ = [
   },
   {
     q: 'Where can I spend my coins?',
-    a: 'Coins can be spent in the Vyro shop on gift cards, badges, and exclusive items.',
+    a: 'Coins can be spent in the Vyro shop on badges, exclusive items, and real-world rewards.',
   },
   {
     q: 'My progress isn\'t syncing — what do I do?',
