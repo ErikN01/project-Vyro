@@ -28,6 +28,14 @@ const startIcon = new L.Icon({
 
 interface Waypoint { lat: number; lng: number; }
 interface SavedRoute { id: string; name: string; distanceKm: number; createdAt: string; waypoints: Waypoint[]; }
+interface TrackedWorkout {
+  id: string;
+  date: string;
+  distanceKm: number;
+  durationSecs: number;
+  type: string;
+  waypoints: Waypoint[];
+}
 
 function haversineKm(a: Waypoint, b: Waypoint): number {
   const R = 6371;
@@ -81,8 +89,11 @@ export default function RoutePlanner() {
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
   const [loadedRoute, setLoadedRoute] = useState<string | null>(null);
+  const [tab, setTab] = useState<'plan' | 'runs'>('plan');
+  const [trackedWorkouts, setTrackedWorkouts] = useState<TrackedWorkout[]>([]);
+  const [selectedRun, setSelectedRun] = useState<TrackedWorkout | null>(null);
 
-  useEffect(() => { if (user) fetchRoutes(); }, [user]);
+  useEffect(() => { if (user) { fetchRoutes(); fetchTrackedWorkouts(); } }, [user]);
 
   const fetchRoutes = async () => {
     if (!user) return;
@@ -104,6 +115,40 @@ export default function RoutePlanner() {
         };
       });
       setSavedRoutes(routes);
+    } catch {}
+  };
+
+  const fetchTrackedWorkouts = async () => {
+    if (!user) return;
+    try {
+      const q = query(
+        collection(db, 'users', user.id, 'tracked_workouts'),
+        orderBy('startTime', 'desc'),
+      );
+      const snap = await getDocs(q);
+      const workouts: TrackedWorkout[] = snap.docs.map((d) => {
+        const data = d.data();
+        const ts = data.startTime instanceof Timestamp ? data.startTime.toDate() : new Date(data.startTime ?? data.date ?? Date.now());
+        // coordinates may be GeoPoints, {latitude,longitude} maps, or {lat,lng} maps
+        const rawCoords: any[] = data.route ?? data.coordinates ?? data.waypoints ?? [];
+        const waypoints: Waypoint[] = rawCoords.map((c: any) => ({
+          lat: c.latitude ?? c.lat ?? 0,
+          lng: c.longitude ?? c.lng ?? 0,
+        }));
+        const rawDist = data.distance ?? data.distanceKm ?? 0;
+        // convert metres → km if value looks like metres (> 500)
+        const distanceKm = rawDist > 500 ? rawDist / 1000 : rawDist;
+        const durationSecs = data.duration ?? data.durationSeconds ?? data.durationSecs ?? 0;
+        return {
+          id: d.id,
+          date: ts.toISOString(),
+          distanceKm: Math.round(distanceKm * 100) / 100,
+          durationSecs,
+          type: data.type ?? data.activityType ?? 'Run',
+          waypoints,
+        };
+      });
+      setTrackedWorkouts(workouts);
     } catch {}
   };
 
@@ -156,13 +201,70 @@ export default function RoutePlanner() {
 
   const distKm = totalDistance(waypoints);
 
+  const fmtDuration = (secs: number) => {
+    const h = Math.floor(secs / 3600);
+    const m = Math.floor((secs % 3600) / 60);
+    const s = Math.floor(secs % 60);
+    return h > 0 ? `${h}h ${m}m` : `${m}m ${s}s`;
+  };
+
   return (
     <div className="route-planner">
       <div className="route-planner-header">
-        <h1>Route Planner</h1>
+        <h1>Routes</h1>
+        <div className="route-tabs">
+          <button className={`route-tab${tab === 'plan' ? ' route-tab--active' : ''}`} onClick={() => setTab('plan')}>Plan a route</button>
+          <button className={`route-tab${tab === 'runs' ? ' route-tab--active' : ''}`} onClick={() => setTab('runs')}>My runs</button>
+        </div>
       </div>
 
-      <div className="route-planner-layout">
+      {tab === 'runs' && (
+        <div className="route-runs-layout">
+          <div className="route-runs-list">
+            {!user && <p className="route-runs-empty">Log in to see your runs.</p>}
+            {user && trackedWorkouts.length === 0 && <p className="route-runs-empty">No runs recorded yet. Start a run in the Vyro app!</p>}
+            {trackedWorkouts.map((run) => (
+              <div
+                key={run.id}
+                className={`route-run-card${selectedRun?.id === run.id ? ' route-run-card--active' : ''}`}
+                onClick={() => setSelectedRun(run)}
+              >
+                <div className="route-run-info">
+                  <span className="route-run-type">{run.type}</span>
+                  <span className="route-run-date">{new Date(run.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+                </div>
+                <div className="route-run-stats">
+                  <span>{run.distanceKm.toFixed(2)} km</span>
+                  {run.durationSecs > 0 && <span>{fmtDuration(run.durationSecs)}</span>}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="route-map-wrap">
+            <MapContainer center={selectedRun?.waypoints[0] ? [selectedRun.waypoints[0].lat, selectedRun.waypoints[0].lng] : [59.9139, 10.7522]} zoom={14} className="route-map" key={selectedRun?.id ?? 'empty'}>
+              <TileLayer
+                attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              />
+              {selectedRun && selectedRun.waypoints.length > 1 && (
+                <Polyline
+                  positions={selectedRun.waypoints.map((w) => [w.lat, w.lng])}
+                  pathOptions={{ color: '#4ade80', weight: 4, opacity: 0.9 }}
+                />
+              )}
+              {selectedRun && selectedRun.waypoints[0] && (
+                <Marker position={[selectedRun.waypoints[0].lat, selectedRun.waypoints[0].lng]} icon={startIcon} />
+              )}
+            </MapContainer>
+            {!selectedRun && (
+              <div className="route-runs-map-placeholder">Select a run to view its route</div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {tab === 'plan' && <div className="route-planner-layout">
         <div className="route-map-wrap">
           <MapContainer center={[59.9139, 10.7522]} zoom={13} className="route-map">
             <TileLayer
@@ -267,7 +369,7 @@ export default function RoutePlanner() {
             </div>
           )}
         </div>
-      </div>
+      </div>}
     </div>
   );
 }

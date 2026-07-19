@@ -18,7 +18,128 @@
   font-weight: 700;
   letter-spacing: -0.03em;
   color: #fff;
-  margin-bottom: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+/* ── Tabs ── */
+.route-tabs {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.route-tab {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.route-tab:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.route-tab--active {
+  background: rgba(167, 139, 250, 0.18);
+  border-color: rgba(167, 139, 250, 0.5);
+  color: #a78bfa;
+}
+
+/* ── My Runs layout ── */
+.route-runs-layout {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.route-runs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-height: 600px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.15) transparent;
+}
+
+.route-runs-empty {
+  color: rgba(148, 163, 184, 0.7);
+  font-size: 0.9rem;
+  padding: 1rem 0;
+}
+
+.route-run-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 0.875rem 1rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.route-run-card:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.route-run-card--active {
+  border-color: rgba(74, 222, 128, 0.5);
+  background: rgba(74, 222, 128, 0.05);
+}
+
+.route-run-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.35rem;
+}
+
+.route-run-type {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #f8fafc;
+  text-transform: capitalize;
+}
+
+.route-run-date {
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.route-run-stats {
+  display: flex;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: #94a3b8;
+  font-variant-numeric: tabular-nums;
+}
+
+.route-runs-map-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(148, 163, 184, 0.5);
+  font-size: 0.9rem;
+  background: rgba(6, 13, 24, 0.6);
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .route-runs-layout {
+    grid-template-columns: 1fr;
+  }
+  .route-runs-list {
+    max-height: 260px;
+  }
 }
 
 .route-planner-sub {
