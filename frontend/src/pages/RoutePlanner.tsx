@@ -122,7 +122,7 @@ export default function RoutePlanner() {
     if (!user) return;
     try {
       const q = query(
-        collection(db, 'users', user.id, 'tracked_workouts'),
+        collection(db, 'users', user.id, 'saved_routes'),
         orderBy('startTime', 'desc'),
       );
       const snap = await getDocs(q);

@@ -39,7 +39,7 @@ export const useAuth = () => {
 };
 
 async function fetchUserProfile(uid: string, email: string, displayName: string | null): Promise<User> {
-  const ref = doc(db, 'users', uid, 'profile_info', 'main');
+  const ref = doc(db, 'users', uid, 'profile_info', uid);
   const snap = await getDoc(ref);
   if (snap.exists()) {
     const data = snap.data();
@@ -92,7 +92,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       await updateProfile(firebaseUser, { displayName: name });
 
       // Create profile at the same path the mobile app uses: users/{uid}/profile_info/main
-      await setDoc(doc(db, 'users', firebaseUser.uid, 'profile_info', 'main'), {
+      await setDoc(doc(db, 'users', firebaseUser.uid, 'profile_info', firebaseUser.uid), {
         name,
         email,
         points: 0,
@@ -111,7 +111,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const updateNickname = async (nickname: string) => {
     if (!auth.currentUser) throw new Error('Not logged in');
-    const ref = doc(db, 'users', auth.currentUser.uid, 'profile_info', 'main');
+    const ref = doc(db, 'users', auth.currentUser.uid, 'profile_info', auth.currentUser.uid);
     await updateDoc(ref, { nickname: nickname.trim() || null });
     setUser(prev => prev ? { ...prev, nickname: nickname.trim() || undefined } : null);
   };
@@ -120,7 +120,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     if (!auth.currentUser) throw new Error('Not logged in');
     const uid = auth.currentUser.uid;
     try {
-      await deleteDoc(doc(db, 'users', uid, 'profile_info', 'main'));
+      await deleteDoc(doc(db, 'users', uid, 'profile_info', uid));
     } catch {}
     await deleteUser(auth.currentUser);
   };
