@@ -9,11 +9,11 @@ export async function onRequest({ request }) {
   try {
     body = await request.json();
   } catch {
-    return json({ error: 'Bad request' }, 400);
+    return json({ ok: false, debug: 'Bad request body' });
   }
 
   const { nickname, idToken } = body;
-  if (!idToken) return json({ error: 'Unauthorized' }, 401);
+  if (!idToken) return json({ ok: false, debug: 'No idToken received' });
 
   // Decode Firebase JWT (base64url) to get uid, email, name
   let uid, email, displayName;
@@ -25,22 +25,27 @@ export async function onRequest({ request }) {
     uid = payload.user_id || payload.sub;
     email = payload.email || '';
     displayName = payload.name || email;
-  } catch {
-    return json({ error: 'Invalid token' }, 401);
+  } catch (e) {
+    return json({ ok: false, debug: 'JWT decode failed: ' + e.message });
   }
 
-  if (!uid) return json({ error: 'Invalid token - no uid' }, 401);
+  if (!uid) return json({ ok: false, debug: 'No uid in JWT' });
 
   const docUrl = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/users/${uid}/profile_info/${uid}`;
   const authHeader = { 'Authorization': `Bearer ${idToken}` };
 
-  // Check if document already exists
+  // Step 1: check if document exists
   const getRes = await fetch(docUrl, { headers: authHeader });
+  const docExists = getRes.ok;
+  let getDetail = '';
+  if (!getRes.ok) {
+    getDetail = await getRes.text();
+  }
 
+  // Step 2: build patch request
   let patchUrl, patchBody;
 
-  if (getRes.ok) {
-    // Document exists — patch only the nickname field
+  if (docExists) {
     patchUrl = docUrl + '?updateMask.fieldPaths=nickname';
     patchBody = JSON.stringify({
       fields: {
@@ -48,7 +53,6 @@ export async function onRequest({ request }) {
       },
     });
   } else {
-    // Document missing (registration was likely blocked) — create it now with full base fields
     patchUrl = docUrl;
     patchBody = JSON.stringify({
       fields: {
@@ -69,17 +73,20 @@ export async function onRequest({ request }) {
   });
 
   if (!patchRes.ok) {
-    const detail = await patchRes.text();
-    // Return the real Firestore error so it can be debugged
-    return json({ error: 'Firestore write failed', status: patchRes.status, detail }, 502);
+    const patchDetail = await patchRes.text();
+    // Return as 200 so the frontend can read and display the exact Firestore error
+    return json({
+      ok: false,
+      debug: `[uid=${uid}] docExists=${docExists} getErr=${getDetail} | patchStatus=${patchRes.status} patchErr=${patchDetail}`,
+    });
   }
 
-  return json({ ok: true }, 200);
+  return json({ ok: true });
 }
 
-function json(data, status) {
+function json(data) {
   return new Response(JSON.stringify(data), {
-    status,
+    status: 200,
     headers: { 'Content-Type': 'application/json' },
   });
 }

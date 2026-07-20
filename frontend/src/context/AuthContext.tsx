@@ -117,9 +117,9 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ nickname, idToken }),
     });
-    if (!res.ok) {
-      const body = await res.json().catch(() => ({}));
-      throw new Error(body.detail || body.error || 'Failed to save');
+    const body = await res.json().catch(() => ({}));
+    if (!body.ok) {
+      throw new Error(body.debug || 'Failed to save');
     }
     setUser(prev => prev ? { ...prev, nickname: nickname.trim() || undefined } : null);
   };
