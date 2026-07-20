@@ -1,9 +1,8 @@
 ﻿import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { AuthProvider } from './context/AuthContext';
 import { useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
-import NicknameSetupModal, { shouldShowNicknamePrompt, markNicknamePromptSeen } from './components/NicknameSetupModal';
 import Landing from './pages/Landing';
 import Home from './pages/Home';
 import Register from './pages/Register';
@@ -31,24 +30,11 @@ import './App.css';
 function AppContent() {
   useEffect(() => { preloadAll(); }, []);
   const { user } = useAuth();
-  const [showNicknameModal, setShowNicknameModal] = useState(false);
-
-  useEffect(() => {
-    if (user && shouldShowNicknamePrompt(user.id, !!user.nickname)) {
-      setShowNicknameModal(true);
-    }
-  }, [user?.id]);
 
   return (
     <div className="app">
       <VyroMobileBg />
       <Navbar />
-      {showNicknameModal && (
-        <NicknameSetupModal onClose={() => {
-          if (user) markNicknamePromptSeen(user.id);
-          setShowNicknameModal(false);
-        }} />
-      )}
       <main className="main-content">
             <Routes>
               <Route path="/" element={<Landing />} />

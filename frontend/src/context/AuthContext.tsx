@@ -7,14 +7,14 @@ import {
   updateProfile,
   deleteUser,
 } from 'firebase/auth';
-import { doc, getDoc, setDoc, deleteDoc } from 'firebase/firestore';
+import { doc, getDoc, deleteDoc } from 'firebase/firestore';
 import { auth, db } from '../lib/firebase';
 
 interface User {
   id: string;
   email: string;
   name: string;
-  nickname?: string;
+  username?: string;
   country?: string;
   points: number;
   role: string;
@@ -23,9 +23,9 @@ interface User {
 interface AuthContextType {
   user: User | null;
   login: (email: string, password: string) => Promise<void>;
-  register: (name: string, email: string, password: string, country?: string) => Promise<void>;
+  register: (name: string, email: string, password: string, username: string, country?: string) => Promise<void>;
   logout: () => void;
-  updateNickname: (nickname: string) => Promise<void>;
+  updateUsername: (username: string) => Promise<void>;
   deleteAccount: () => Promise<void>;
   loading: boolean;
 }
@@ -47,7 +47,7 @@ async function fetchUserProfile(uid: string, email: string, displayName: string 
       id: uid,
       email,
       name: data.name ?? displayName ?? email,
-      nickname: data.nickname ?? undefined,
+      username: data.username ?? undefined,
       country: data.country ?? undefined,
       points: data.points ?? 0,
       role: data.role ?? 'user',
@@ -80,25 +80,28 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const login = async (email: string, password: string) => {
     try {
       await signInWithEmailAndPassword(auth, email, password);
-      // onAuthStateChanged above will update the user state automatically
     } catch {
       throw new Error('Invalid email or password.');
     }
   };
 
-  const register = async (name: string, email: string, password: string, country?: string) => {
+  const register = async (name: string, email: string, password: string, username: string, country?: string) => {
     try {
       const { user: firebaseUser } = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(firebaseUser, { displayName: name });
+      const idToken = await firebaseUser.getIdToken();
 
-      // Create profile at the same path the mobile app uses: users/{uid}/profile_info/main
-      await setDoc(doc(db, 'users', firebaseUser.uid, 'profile_info', firebaseUser.uid), {
-        name,
-        email,
-        points: 0,
-        role: 'user',
-        createdAt: new Date(),
-        ...(country ? { country } : {}),
+      // Create profile via Cloudflare Function (bypasses ad-blocker blocking firestore.googleapis.com)
+      await fetch('/api/profile/username', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username,
+          idToken,
+          name,
+          email,
+          ...(country ? { country } : {}),
+        }),
       });
     } catch (err: any) {
       if (err.code === 'auth/email-already-in-use') throw new Error('An account with this email already exists.');
@@ -109,16 +112,16 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const logout = () => signOut(auth);
 
-  const updateNickname = async (nickname: string) => {
+  const updateUsername = async (username: string) => {
     if (!auth.currentUser) throw new Error('Not logged in');
     const idToken = await auth.currentUser.getIdToken();
-    const res = await fetch('/api/profile/nickname', {
+    const res = await fetch('/api/profile/username', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ nickname, idToken }),
+      body: JSON.stringify({ username, idToken }),
     });
     if (!res.ok) throw new Error('Failed to save');
-    setUser(prev => prev ? { ...prev, nickname: nickname.trim() || undefined } : null);
+    setUser(prev => prev ? { ...prev, username: username.trim() || undefined } : null);
   };
 
   const deleteAccount = async () => {
@@ -131,7 +134,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, updateNickname, deleteAccount, loading }}>
+    <AuthContext.Provider value={{ user, login, register, logout, updateUsername, deleteAccount, loading }}>
       {children}
     </AuthContext.Provider>
   );

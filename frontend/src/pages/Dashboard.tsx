@@ -95,7 +95,7 @@ const Dashboard = () => {
       {loading && <div className="loading">Loading...</div>}
       {!loading && (<div className="dashboard-inner">
       <div className="dashboard-header">
-        <h1>Welcome back, {user?.nickname || user?.name}!</h1>
+        <h1>Welcome back, {user?.username || user?.name}!</h1>
         <div className="points-display">
           <span className="points-label">Your Points:</span>
           <span className="points-value">{userData?.points || 0}</span>

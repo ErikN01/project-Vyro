@@ -12,7 +12,7 @@ export async function onRequest({ request }) {
     return json({ error: 'Bad request' }, 400);
   }
 
-  const { nickname, idToken } = body;
+  const { username, idToken, name: bodyName, email: bodyEmail } = body;
   if (!idToken) return json({ error: 'Unauthorized' }, 401);
 
   let uid, email, displayName;
@@ -22,8 +22,8 @@ export async function onRequest({ request }) {
     const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
     const payload = JSON.parse(atob(padded));
     uid = payload.user_id || payload.sub;
-    email = payload.email || '';
-    displayName = payload.name || email;
+    email = bodyEmail || payload.email || '';
+    displayName = bodyName || payload.name || email;
   } catch {
     return json({ error: 'Invalid token' }, 401);
   }
@@ -41,15 +41,15 @@ export async function onRequest({ request }) {
   let patchUrl, patchBody;
 
   if (getRes.ok) {
-    // Document exists — update only the nickname field
-    patchUrl = docUrl + '?updateMask.fieldPaths=nickname';
+    // Document exists — update only the username field
+    patchUrl = docUrl + '?updateMask.fieldPaths=username';
     patchBody = JSON.stringify({
       fields: {
-        nickname: nickname?.trim() ? { stringValue: nickname.trim() } : { nullValue: null },
+        username: username?.trim() ? { stringValue: username.trim() } : { nullValue: null },
       },
     });
   } else {
-    // Document missing (e.g. registration write was blocked) — create with base fields
+    // Document missing — create with all base fields (handles ad-blocker blocking registration)
     patchUrl = docUrl;
     patchBody = JSON.stringify({
       fields: {
@@ -57,7 +57,7 @@ export async function onRequest({ request }) {
         email:     { stringValue: email },
         points:    { integerValue: '0' },
         role:      { stringValue: 'user' },
-        nickname:  nickname?.trim() ? { stringValue: nickname.trim() } : { nullValue: null },
+        username:  username?.trim() ? { stringValue: username.trim() } : { nullValue: null },
         createdAt: { timestampValue: new Date().toISOString() },
       },
     });

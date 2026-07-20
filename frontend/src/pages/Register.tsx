@@ -28,6 +28,7 @@ const COUNTRIES = [
 
 const Register = () => {
   const [name, setName] = useState('');
+  const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -41,6 +42,11 @@ const Register = () => {
     e.preventDefault();
     setError('');
 
+    if (!username.trim()) {
+      setError('Username is required');
+      return;
+    }
+
     if (password !== confirmPassword) {
       setError('Passwords do not match');
       return;
@@ -49,7 +55,7 @@ const Register = () => {
     setLoading(true);
 
     try {
-      await register(name, email, password, country || undefined);
+      await register(name, email, password, username.trim(), country || undefined);
       navigate('/dashboard');
     } catch (err: any) {
       setError(err.message);
@@ -75,6 +81,18 @@ const Register = () => {
               onChange={(e) => setName(e.target.value)}
               required
               placeholder="Enter your name"
+            />
+          </div>
+
+          <div className="form-group">
+            <label>Username</label>
+            <input
+              type="text"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              required
+              maxLength={32}
+              placeholder="Choose a username"
             />
           </div>
 
