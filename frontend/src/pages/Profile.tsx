@@ -108,8 +108,8 @@ const Profile = () => {
     try {
       await updateNickname(nickname);
       setNicknameMsg({ ok: true, text: 'Nickname saved.' });
-    } catch {
-      setNicknameMsg({ ok: false, text: 'Failed to save nickname.' });
+    } catch (err: any) {
+      setNicknameMsg({ ok: false, text: err?.message || 'Failed to save nickname.' });
     } finally {
       setNicknameSaving(false);
     }
