@@ -1,6 +1,10 @@
 const PROJECT_ID = 'vyro-805eb';
 
-export async function onRequestPut({ request }) {
+export async function onRequest({ request }) {
+  if (request.method !== 'POST') {
+    return new Response('Method not allowed', { status: 405 });
+  }
+
   let body;
   try {
     body = await request.json();
@@ -12,7 +16,7 @@ export async function onRequestPut({ request }) {
   if (!idToken) return json({ error: 'Unauthorized' }, 401);
 
   // Decode Firebase JWT payload (base64url) to extract UID.
-  // Firestore will independently verify the token — we only need the UID for the URL.
+  // Firestore will independently verify the token server-side.
   let uid;
   try {
     const b64 = idToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');

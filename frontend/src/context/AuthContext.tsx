@@ -113,7 +113,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     if (!auth.currentUser) throw new Error('Not logged in');
     const idToken = await auth.currentUser.getIdToken();
     const res = await fetch('/api/profile/nickname', {
-      method: 'PUT',
+      method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ nickname, idToken }),
     });
