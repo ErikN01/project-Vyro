@@ -54,7 +54,7 @@ const Register = () => {
     setLoading(true);
 
     try {
-      await register(username.trim(), email, password, username.trim(), country || undefined);
+      await register(username.trim(), email, password, username.trim());
       navigate('/dashboard');
     } catch (err: any) {
       setError(err.message);

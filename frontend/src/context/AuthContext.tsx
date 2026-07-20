@@ -23,7 +23,7 @@ interface User {
 interface AuthContextType {
   user: User | null;
   login: (email: string, password: string) => Promise<void>;
-  register: (name: string, email: string, password: string, username: string, country?: string) => Promise<void>;
+  register: (name: string, email: string, password: string, username: string) => Promise<void>;
   logout: () => void;
   updateUsername: (username: string) => Promise<void>;
   deleteAccount: () => Promise<void>;
@@ -84,7 +84,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
-  const register = async (name: string, email: string, password: string, username: string, country?: string) => {
+  const register = async (name: string, email: string, password: string, username: string) => {
     try {
       const { user: firebaseUser } = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(firebaseUser, { displayName: name });

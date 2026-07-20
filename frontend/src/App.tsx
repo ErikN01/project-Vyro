@@ -1,7 +1,6 @@
 ﻿import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { AuthProvider } from './context/AuthContext';
-import { useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import Landing from './pages/Landing';
 import Home from './pages/Home';
@@ -29,7 +28,6 @@ import './App.css';
 
 function AppContent() {
   useEffect(() => { preloadAll(); }, []);
-  const { user } = useAuth();
 
   return (
     <div className="app">
