@@ -27,7 +27,6 @@ const COUNTRIES = [
 ];
 
 const Register = () => {
-  const [name, setName] = useState('');
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -55,7 +54,7 @@ const Register = () => {
     setLoading(true);
 
     try {
-      await register(name, email, password, username.trim(), country || undefined);
+      await register(username.trim(), email, password, username.trim(), country || undefined);
       navigate('/dashboard');
     } catch (err: any) {
       setError(err.message);
@@ -73,17 +72,6 @@ const Register = () => {
         {error && <div className="error-message">{error}</div>}
 
         <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label>Name</label>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-              placeholder="Enter your name"
-            />
-          </div>
-
           <div className="form-group">
             <label>Username</label>
             <input
