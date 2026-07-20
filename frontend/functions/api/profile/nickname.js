@@ -15,40 +15,63 @@ export async function onRequest({ request }) {
   const { nickname, idToken } = body;
   if (!idToken) return json({ error: 'Unauthorized' }, 401);
 
-  // Decode Firebase JWT payload (base64url) to extract UID.
-  // Firestore will independently verify the token server-side.
-  let uid;
+  // Decode Firebase JWT (base64url) to get uid, email, name
+  let uid, email, displayName;
   try {
-    const b64 = idToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-    const payload = JSON.parse(atob(b64));
+    const seg = idToken.split('.')[1];
+    const b64 = seg.replace(/-/g, '+').replace(/_/g, '/');
+    const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
+    const payload = JSON.parse(atob(padded));
     uid = payload.user_id || payload.sub;
+    email = payload.email || '';
+    displayName = payload.name || email;
   } catch {
     return json({ error: 'Invalid token' }, 401);
   }
 
-  if (!uid) return json({ error: 'Invalid token' }, 401);
+  if (!uid) return json({ error: 'Invalid token - no uid' }, 401);
 
-  const docPath = `users/${uid}/profile_info/${uid}`;
-  const url =
-    `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/${docPath}` +
-    `?updateMask.fieldPaths=nickname`;
+  const docUrl = `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/users/${uid}/profile_info/${uid}`;
+  const authHeader = { 'Authorization': `Bearer ${idToken}` };
 
-  const nicknameField = nickname?.trim()
-    ? { stringValue: nickname.trim() }
-    : { nullValue: null };
+  // Check if document already exists
+  const getRes = await fetch(docUrl, { headers: authHeader });
 
-  const firestoreRes = await fetch(url, {
+  let patchUrl, patchBody;
+
+  if (getRes.ok) {
+    // Document exists — patch only the nickname field
+    patchUrl = docUrl + '?updateMask.fieldPaths=nickname';
+    patchBody = JSON.stringify({
+      fields: {
+        nickname: nickname?.trim() ? { stringValue: nickname.trim() } : { nullValue: null },
+      },
+    });
+  } else {
+    // Document missing (registration was likely blocked) — create it now with full base fields
+    patchUrl = docUrl;
+    patchBody = JSON.stringify({
+      fields: {
+        name:      { stringValue: displayName },
+        email:     { stringValue: email },
+        points:    { integerValue: '0' },
+        role:      { stringValue: 'user' },
+        nickname:  nickname?.trim() ? { stringValue: nickname.trim() } : { nullValue: null },
+        createdAt: { timestampValue: new Date().toISOString() },
+      },
+    });
+  }
+
+  const patchRes = await fetch(patchUrl, {
     method: 'PATCH',
-    headers: {
-      'Content-Type': 'application/json',
-      'Authorization': `Bearer ${idToken}`,
-    },
-    body: JSON.stringify({ fields: { nickname: nicknameField } }),
+    headers: { 'Content-Type': 'application/json', ...authHeader },
+    body: patchBody,
   });
 
-  if (!firestoreRes.ok) {
-    const err = await firestoreRes.text();
-    return json({ error: 'Firestore error', detail: err }, 502);
+  if (!patchRes.ok) {
+    const detail = await patchRes.text();
+    // Return the real Firestore error so it can be debugged
+    return json({ error: 'Firestore write failed', status: patchRes.status, detail }, 502);
   }
 
   return json({ ok: true }, 200);
