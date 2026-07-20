@@ -111,8 +111,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const updateNickname = async (nickname: string) => {
     if (!auth.currentUser) throw new Error('Not logged in');
-    const ref = doc(db, 'users', auth.currentUser.uid, 'profile_info', auth.currentUser.uid);
-    await setDoc(ref, { nickname: nickname.trim() || null }, { merge: true });
+    const idToken = await auth.currentUser.getIdToken();
+    const res = await fetch('/api/profile/nickname', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nickname, idToken }),
+    });
+    if (!res.ok) throw new Error('Failed to save');
     setUser(prev => prev ? { ...prev, nickname: nickname.trim() || undefined } : null);
   };
 
