@@ -46,11 +46,10 @@ async function fetchUserProfile(uid: string, email: string, displayName: string 
     return {
       id: uid,
       email,
-      name: data.name ?? displayName ?? email,
+      name: displayName ?? email,
       username: data.username ?? undefined,
-      country: data.country ?? undefined,
-      points: data.points ?? 0,
-      role: data.role ?? 'user',
+      points: 0,
+      role: 'user',
     };
   }
   return { id: uid, email, name: displayName ?? email, points: 0, role: 'user' };
@@ -95,13 +94,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       await fetch('/api/profile/username', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          username,
-          idToken,
-          name,
-          email,
-          ...(country ? { country } : {}),
-        }),
+        body: JSON.stringify({ username, idToken }),
       });
     } catch (err: any) {
       if (err.code === 'auth/email-already-in-use') throw new Error('An account with this email already exists.');

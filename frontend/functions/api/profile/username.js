@@ -12,53 +12,58 @@ export async function onRequest({ request }) {
     return json({ error: 'Bad request' }, 400);
   }
 
-  const { username, idToken, name: bodyName, email: bodyEmail } = body;
+  const { username, idToken } = body;
   if (!idToken) return json({ error: 'Unauthorized' }, 401);
 
-  let uid, email, displayName;
+  let uid;
   try {
     const seg = idToken.split('.')[1];
     const b64 = seg.replace(/-/g, '+').replace(/_/g, '/');
     const padded = b64 + '='.repeat((4 - (b64.length % 4)) % 4);
     const payload = JSON.parse(atob(padded));
     uid = payload.user_id || payload.sub;
-    email = bodyEmail || payload.email || '';
-    displayName = bodyName || payload.name || email;
   } catch {
     return json({ error: 'Invalid token' }, 401);
   }
 
   if (!uid) return json({ error: 'Invalid token' }, 401);
 
+  const trimmed = username?.trim() ?? '';
   const docUrl =
     `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents` +
     `/users/${uid}/profile_info/${uid}`;
   const authHeader = { 'Authorization': `Bearer ${idToken}` };
+  const nowMs = Date.now().toString();
 
-  // Check if profile document already exists
+  // Check if document already exists
   const getRes = await fetch(docUrl, { headers: authHeader });
 
   let patchUrl, patchBody;
 
   if (getRes.ok) {
-    // Document exists — update only the username field
-    patchUrl = docUrl + '?updateMask.fieldPaths=username';
+    // Document exists — update only username, usernameLower, updatedAtMs
+    patchUrl =
+      docUrl +
+      '?updateMask.fieldPaths=username' +
+      '&updateMask.fieldPaths=usernameLower' +
+      '&updateMask.fieldPaths=updatedAtMs';
     patchBody = JSON.stringify({
       fields: {
-        username: username?.trim() ? { stringValue: username.trim() } : { nullValue: null },
+        username:      { stringValue: trimmed },
+        usernameLower: { stringValue: trimmed.toLowerCase() },
+        updatedAtMs:   { integerValue: nowMs },
       },
     });
   } else {
-    // Document missing — create with all base fields (handles ad-blocker blocking registration)
+    // Document missing — create with the exact fields the security rules allow
     patchUrl = docUrl;
     patchBody = JSON.stringify({
       fields: {
-        name:      { stringValue: displayName },
-        email:     { stringValue: email },
-        points:    { integerValue: '0' },
-        role:      { stringValue: 'user' },
-        username:  username?.trim() ? { stringValue: username.trim() } : { nullValue: null },
-        createdAt: { timestampValue: new Date().toISOString() },
+        username:      { stringValue: trimmed },
+        usernameLower: { stringValue: trimmed.toLowerCase() },
+        isPremiumUser: { booleanValue: false },
+        createdAtMs:   { integerValue: nowMs },
+        updatedAtMs:   { integerValue: nowMs },
       },
     });
   }
