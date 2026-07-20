@@ -7,7 +7,7 @@ import {
   updateProfile,
   deleteUser,
 } from 'firebase/auth';
-import { doc, getDoc, setDoc, updateDoc, deleteDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc, deleteDoc } from 'firebase/firestore';
 import { auth, db } from '../lib/firebase';
 
 interface User {
@@ -112,7 +112,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const updateNickname = async (nickname: string) => {
     if (!auth.currentUser) throw new Error('Not logged in');
     const ref = doc(db, 'users', auth.currentUser.uid, 'profile_info', auth.currentUser.uid);
-    await updateDoc(ref, { nickname: nickname.trim() || null });
+    await setDoc(ref, { nickname: nickname.trim() || null }, { merge: true });
     setUser(prev => prev ? { ...prev, nickname: nickname.trim() || undefined } : null);
   };
 
