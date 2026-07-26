@@ -96,6 +96,17 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, idToken }),
       });
+
+      // onAuthStateChanged fires before updateProfile sets displayName, so user.name ends up as
+      // the email. Override that here with the actual chosen username.
+      setUser({
+        id: firebaseUser.uid,
+        email: firebaseUser.email ?? '',
+        name,
+        username: username.trim() || undefined,
+        points: 0,
+        role: 'user',
+      });
     } catch (err: any) {
       if (err.code === 'auth/email-already-in-use') throw new Error('An account with this email already exists.');
       if (err.code === 'auth/weak-password') throw new Error('Password must be at least 6 characters.');
@@ -113,7 +124,10 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ username, idToken }),
     });
-    if (!res.ok) throw new Error('Failed to save');
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      throw new Error(body.detail ? `Firestore ${body.firestoreStatus}: ${body.detail}` : 'Failed to save');
+    }
     setUser(prev => prev ? { ...prev, username: username.trim() || undefined } : null);
   };
 

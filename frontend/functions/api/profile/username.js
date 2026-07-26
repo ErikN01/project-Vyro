@@ -75,7 +75,8 @@ export async function onRequest({ request }) {
   });
 
   if (!patchRes.ok) {
-    return json({ error: 'Failed to save' }, 502);
+    const errBody = await patchRes.text().catch(() => '');
+    return json({ error: 'Failed to save', firestoreStatus: patchRes.status, detail: errBody }, 502);
   }
 
   return json({ ok: true }, 200);
