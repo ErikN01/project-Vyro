@@ -1,10 +1,11 @@
-﻿.navbar {
+.navbar {
   background: rgba(6, 5, 20, 0.82);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  z-index: 100;
 }
 
 .navbar::before {
@@ -31,7 +32,6 @@
   gap: 0.5rem;
 }
 
-/* Spacer kept in DOM for backwards compat — hidden in new layout */
 .navbar-spacer { display: none; }
 
 .navbar-title {
@@ -56,6 +56,7 @@
   object-fit: contain;
 }
 
+/* ─── Desktop links ─────────────────────────────────────────────── */
 .navbar-links {
   display: flex;
   align-items: center;
@@ -84,10 +85,6 @@
 .navbar-link--active {
   color: #fff !important;
   background: rgba(255, 255, 255, 0.09) !important;
-}
-
-.navbar-profile-mobile {
-  display: none;
 }
 
 .user-info {
@@ -119,6 +116,7 @@
   transition: background 0.15s, color 0.15s, border-color 0.15s;
   white-space: nowrap;
   flex-shrink: 0;
+  text-decoration: none;
 }
 
 .logout-btn:hover,
@@ -128,17 +126,53 @@
   border-color: rgba(255, 255, 255, 0.3);
 }
 
-/* ─── Mobile ─────────────────────────────────────────────────────── */
+/* ─── Hamburger button (hidden on desktop) ────────────────────── */
+.navbar-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+}
+
+.navbar-hamburger span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 2px;
+  transition: transform 0.22s ease, opacity 0.22s ease;
+  transform-origin: center;
+}
+
+.navbar-hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.navbar-hamburger.is-open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.navbar-hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ─── Mobile drawer (hidden on desktop) ──────────────────────── */
+.navbar-mobile-menu {
+  display: none;
+}
+
+/* ─── Mobile breakpoint ────────────────────────────────────────── */
 @media (max-width: 768px) {
   .navbar {
-    padding: 0;
+    overflow: visible;
   }
 
   .navbar-container {
-    flex-direction: column;
-    height: auto;
-    padding: 0.5rem 0.75rem 0.4rem;
-    gap: 0.25rem;
+    flex-direction: row;
+    height: 64px;
+    padding: 0 1rem;
+    gap: 0;
   }
 
   .navbar-title {
@@ -149,39 +183,96 @@
     height: 52px;
   }
 
+  /* Hide the desktop link row on mobile */
   .navbar-links {
+    display: none;
+  }
+
+  /* Show hamburger on mobile */
+  .navbar-hamburger {
+    display: flex;
+  }
+
+  /* Mobile drawer */
+  .navbar-mobile-menu {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(6, 5, 20, 0.97);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 99;
+    /* Hidden by default */
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.28s ease;
+  }
+
+  .navbar-mobile-menu.is-open {
+    max-height: 600px;
+  }
+
+  .navbar-mobile-menu a,
+  .navbar-mobile-logout {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 1.25rem;
+    color: rgba(255, 255, 255, 0.82);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 500;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background: transparent;
+    cursor: pointer;
     width: 100%;
-    margin-left: 0;
-    overflow-x: auto;
-    overflow-y: hidden;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    gap: 0.1rem;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 0.1rem;
+    text-align: left;
+    transition: background 0.12s;
   }
 
-  .navbar-links::-webkit-scrollbar { display: none; }
+  .navbar-mobile-menu a:hover,
+  .navbar-mobile-logout:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+  }
 
-  .navbar-links a,
-  .logout-btn,
-  .register-btn {
+  .navbar-mobile-menu .navbar-link--active {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .navbar-mobile-user {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    color: #a78bfa;
     font-size: 0.8rem;
-    padding: 0.32rem 0.5rem;
-    flex-shrink: 0;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(167, 139, 250, 0.06);
   }
 
-  .navbar-profile-mobile {
-    display: inline-flex;
-    flex-shrink: 0;
+  .navbar-mobile-logout {
+    color: rgba(252, 129, 129, 0.9) !important;
   }
 
-  .user-info {
-    display: none !important;
+  .navbar-mobile-signup {
+    margin: 0.75rem 1rem !important;
+    min-height: 48px !important;
+    border-radius: 10px !important;
+    background: linear-gradient(135deg, #a78bfa, #60a5fa) !important;
+    color: #fff !important;
+    font-weight: 700 !important;
+    justify-content: center !important;
+    border-bottom: none !important;
   }
 }
-
-
-
-

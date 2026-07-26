@@ -71,7 +71,7 @@
   padding: 0.75rem;
   border: 2px solid #e0e0e0;
   border-radius: 6px;
-  font-size: 1rem;
+  font-size: 1rem; /* ≥16px prevents iOS auto-zoom on focus */
   transition: border-color 0.3s;
   box-sizing: border-box;
 }
@@ -115,7 +115,8 @@
 
 .submit-btn {
   width: 100%;
-  padding: 0.75rem;
+  padding: 0.875rem;
+  min-height: 48px;
   background: #667eea;
   color: white;
   border: none;
