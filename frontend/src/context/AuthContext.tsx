@@ -7,7 +7,7 @@ import {
   updateProfile,
   deleteUser,
 } from 'firebase/auth';
-import { doc, getDoc, getDocs, collection, deleteDoc } from 'firebase/firestore';
+import { doc, getDoc, deleteDoc } from 'firebase/firestore';
 import { auth, db } from '../lib/firebase';
 
 interface User {
@@ -18,8 +18,6 @@ interface User {
   country?: string;
   points: number;
   role: string;
-  // Raw Firestore progress fields — populated once we confirm the schema
-  firestoreProgress?: Record<string, unknown>;
 }
 
 interface AuthContextType {
@@ -43,25 +41,12 @@ async function fetchUserProfile(uid: string, email: string, displayName: string 
   const ref = doc(db, 'users', uid, 'profile_info', uid);
   const snap = await getDoc(ref);
 
-  // Read all documents in the progress subcollection so we can see the schema
-  let firestoreProgress: Record<string, unknown> | undefined;
-  try {
-    const progressSnap = await getDocs(collection(db, 'users', uid, 'progress'));
-    if (!progressSnap.empty) {
-      const first = progressSnap.docs[0];
-      firestoreProgress = { _docId: first.id, ...first.data() };
-    }
-  } catch {
-    // Security rules may not yet allow reads — firestoreProgress stays undefined
-  }
-
   const base: User = {
     id: uid,
     email,
     name: displayName ?? email,
     points: 0,
     role: 'user',
-    firestoreProgress,
   };
 
   if (snap.exists()) {
