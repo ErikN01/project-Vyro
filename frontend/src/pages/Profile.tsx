@@ -259,6 +259,53 @@ const Profile = () => {
         </div>
       </section>
 
+      {/* TEMP DEBUG — shows raw Firestore progress fields so we can confirm the schema */}
+      {user?.firestoreProgress !== undefined ? (
+        <section style={{ padding: '1.5rem', maxWidth: 720, margin: '0 auto' }}>
+          <div style={{
+            background: 'rgba(16,185,129,0.08)',
+            border: '1px solid rgba(16,185,129,0.35)',
+            borderRadius: 12,
+            padding: '1.25rem 1.5rem',
+          }}>
+            <p style={{ color: '#34d399', fontWeight: 700, fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '0.75rem' }}>
+              Firestore progress — raw fields (debug, will be removed)
+            </p>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
+              <thead>
+                <tr>
+                  <th style={{ textAlign: 'left', color: '#94a3b8', fontWeight: 600, paddingBottom: '0.5rem', paddingRight: '1rem' }}>Field</th>
+                  <th style={{ textAlign: 'left', color: '#94a3b8', fontWeight: 600, paddingBottom: '0.5rem' }}>Value</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Object.entries(user.firestoreProgress).map(([key, val]) => (
+                  <tr key={key} style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+                    <td style={{ color: '#a5b4fc', padding: '0.35rem 1rem 0.35rem 0', fontFamily: 'monospace' }}>{key}</td>
+                    <td style={{ color: '#e2e8f0', padding: '0.35rem 0', fontFamily: 'monospace', wordBreak: 'break-all' }}>
+                      {Array.isArray(val) ? `[${(val as unknown[]).length} items] ${JSON.stringify(val)}` : String(val)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ) : (
+        <section style={{ padding: '0 1.5rem 1.5rem', maxWidth: 720, margin: '0 auto' }}>
+          <div style={{
+            background: 'rgba(239,68,68,0.08)',
+            border: '1px solid rgba(239,68,68,0.3)',
+            borderRadius: 12,
+            padding: '1rem 1.5rem',
+            fontSize: '0.875rem',
+            color: '#fca5a5',
+          }}>
+            Firestore progress: could not read (security rules may block it, or no document exists yet)
+          </div>
+        </section>
+      )}
+
       {showDeleteModal && <DeleteAccountModal onClose={() => setShowDeleteModal(false)} />}
     </div>
   );
