@@ -465,8 +465,15 @@
 .profile-settings-hint {
   font-size: 0.8125rem;
   color: #94a3b8;
-  margin: 0 0 0.25rem 0;
+  margin: 0 0 0.75rem 0;
   line-height: 1.45;
+}
+
+.profile-settings-username-value {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #a5b4fc;
+  letter-spacing: 0.01em;
 }
 
 .profile-settings-current {

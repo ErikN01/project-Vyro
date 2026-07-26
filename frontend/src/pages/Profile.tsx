@@ -72,46 +72,24 @@ const getCurrentTier = (xp: number) => {
 };
 
 const Profile = () => {
-  const { user, updateUsername } = useAuth();
+  const { user } = useAuth();
   const [userData, setUserData] = useState<UserData | null>(null);
   const [loading, setLoading] = useState(true);
   const [imgError, setImgError] = useState(false);
-
-  const [username, setUsername] = useState('');
-  const [usernameSaving, setUsernameSaving] = useState(false);
-  const [usernameMsg, setUsernameMsg] = useState<{ ok: boolean; text: string } | null>(null);
-
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   useEffect(() => {
     fetchUserData();
   }, []);
 
-  useEffect(() => {
-    if (user?.username !== undefined) setUsername(user.username ?? '');
-  }, [user?.username]);
-
   const fetchUserData = async () => {
     try {
       const response = await axios.get('/api/users/me');
       setUserData(response.data);
-    } catch (error) {
-      console.error('Error fetching user data:', error);
+    } catch {
+      // API unavailable — show profile with Firebase user data
     } finally {
       setLoading(false);
-    }
-  };
-
-  const handleSaveUsername = async () => {
-    setUsernameSaving(true);
-    setUsernameMsg(null);
-    try {
-      await updateUsername(username);
-      setUsernameMsg({ ok: true, text: 'Username saved.' });
-    } catch (err: any) {
-      setUsernameMsg({ ok: false, text: err.message || 'Failed to save username.' });
-    } finally {
-      setUsernameSaving(false);
     }
   };
 
@@ -259,35 +237,11 @@ const Profile = () => {
         <h2 className="profile-settings-title">Account settings</h2>
 
         <div className="profile-settings-card">
-          <label className="profile-settings-label" htmlFor="username-input">Username</label>
+          <p className="profile-settings-label">Username</p>
           <p className="profile-settings-hint">
-            Your username is how you appear on the dashboard and to other users.
-            {user?.username && <span className="profile-settings-current"> Current: <strong>{user.username}</strong></span>}
+            Your username was set when you created your account.
           </p>
-          <div className="profile-settings-field-row">
-            <div className="profile-settings-input-wrap">
-              <input
-                id="username-input"
-                className="profile-settings-input"
-                type="text"
-                value={username}
-                onChange={(e) => { setUsername(e.target.value.slice(0, 32)); setUsernameMsg(null); }}
-                placeholder={user?.name ?? 'Enter a username'}
-                maxLength={32}
-              />
-              <span className="profile-settings-char">{username.length}/32</span>
-            </div>
-            <button
-              className="profile-settings-btn"
-              onClick={handleSaveUsername}
-              disabled={usernameSaving}
-            >
-              {usernameSaving ? 'Saving...' : 'Save'}
-            </button>
-          </div>
-          {usernameMsg && (
-            <p className={`profile-settings-msg ${usernameMsg.ok ? 'msg-ok' : 'msg-err'}`}>{usernameMsg.text}</p>
-          )}
+          <p className="profile-settings-username-value">{user?.username || user?.name}</p>
         </div>
 
         <div className="profile-danger-card">

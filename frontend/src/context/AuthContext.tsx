@@ -25,7 +25,6 @@ interface AuthContextType {
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string, username: string) => Promise<void>;
   logout: () => void;
-  updateUsername: (username: string) => Promise<void>;
   deleteAccount: () => Promise<void>;
   loading: boolean;
 }
@@ -116,21 +115,6 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
 
   const logout = () => signOut(auth);
 
-  const updateUsername = async (username: string) => {
-    if (!auth.currentUser) throw new Error('Not logged in');
-    const idToken = await auth.currentUser.getIdToken();
-    const res = await fetch('/api/profile/username', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ username, idToken }),
-    });
-    if (!res.ok) {
-      const body = await res.json().catch(() => ({}));
-      throw new Error(body.detail ? `Firestore ${body.firestoreStatus}: ${body.detail}` : 'Failed to save');
-    }
-    setUser(prev => prev ? { ...prev, username: username.trim() || undefined } : null);
-  };
-
   const deleteAccount = async () => {
     if (!auth.currentUser) throw new Error('Not logged in');
     const uid = auth.currentUser.uid;
@@ -141,7 +125,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, updateUsername, deleteAccount, loading }}>
+    <AuthContext.Provider value={{ user, login, register, logout, deleteAccount, loading }}>
       {children}
     </AuthContext.Provider>
   );
