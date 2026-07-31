@@ -18,6 +18,8 @@ interface User {
   country?: string;
   points: number;
   role: string;
+  level: number;
+  totalXp: number;
 }
 
 interface AuthContextType {
@@ -38,22 +40,44 @@ export const useAuth = () => {
 };
 
 async function fetchUserProfile(uid: string, email: string, displayName: string | null): Promise<User> {
-  const ref = doc(db, 'users', uid, 'profile_info', uid);
-  const snap = await getDoc(ref);
+  // Read username from profile_info/main (document ID is always "main" per Firestore security rules)
+  let username: string | undefined;
+  try {
+    const profileSnap = await getDoc(doc(db, 'users', uid, 'profile_info', 'main'));
+    if (profileSnap.exists()) username = profileSnap.data().username ?? undefined;
+  } catch {}
 
-  const base: User = {
+  // Read level and totalXp from social_public/{uid} (readable by any signed-in user)
+  let level = 1;
+  let totalXp = 0;
+  try {
+    const socialSnap = await getDoc(doc(db, 'social_public', uid));
+    if (socialSnap.exists()) {
+      const d = socialSnap.data();
+      level = d.level ?? 1;
+      totalXp = d.totalXp ?? 0;
+    }
+  } catch {}
+
+  // Read coins/points from progress/main
+  let points = 0;
+  try {
+    const progressSnap = await getDoc(doc(db, 'users', uid, 'progress', 'main'));
+    if (progressSnap.exists()) {
+      points = progressSnap.data().coinsBalance ?? 0;
+    }
+  } catch {}
+
+  return {
     id: uid,
     email,
     name: displayName ?? email,
-    points: 0,
+    username,
+    points,
     role: 'user',
+    level,
+    totalXp,
   };
-
-  if (snap.exists()) {
-    const data = snap.data();
-    return { ...base, username: data.username ?? undefined };
-  }
-  return base;
 }
 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
@@ -107,6 +131,8 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         username: username.trim() || undefined,
         points: 0,
         role: 'user',
+        level: 1,
+        totalXp: 0,
       });
     } catch (err: any) {
       if (err.code === 'auth/email-already-in-use') throw new Error('An account with this email already exists.');
@@ -121,7 +147,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     if (!auth.currentUser) throw new Error('Not logged in');
     const uid = auth.currentUser.uid;
     try {
-      await deleteDoc(doc(db, 'users', uid, 'profile_info', uid));
+      await deleteDoc(doc(db, 'users', uid, 'profile_info', 'main'));
     } catch {}
     await deleteUser(auth.currentUser);
   };

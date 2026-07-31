@@ -31,7 +31,7 @@ export async function onRequest({ request }) {
   const trimmed = username?.trim() ?? '';
   const docUrl =
     `https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents` +
-    `/users/${uid}/profile_info/${uid}`;
+    `/users/${uid}/profile_info/main`;
   const authHeader = { 'Authorization': `Bearer ${idToken}` };
   const nowMs = Date.now().toString();
 

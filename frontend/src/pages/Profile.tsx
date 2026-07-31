@@ -97,7 +97,12 @@ const Profile = () => {
     return <div className="profile-loading">Loading...</div>;
   }
 
-  const emblemKey = userData?.emblem ?? 'pathfinder';
+  // Compute emblem from Firestore level (derived, not stored on Railway)
+  const userLevel = user?.level ?? 1;
+  let emblemKey = 'pathfinder';
+  for (const tier of emblemTiers) {
+    if (userLevel >= tier.level) emblemKey = tier.emblemKey;
+  }
   const fileName = (emblemFileNames[emblemKey] ?? emblemKey) + '.png';
   const emblemUrl = `/images/emblems/${encodeURIComponent(fileName)}`;
   const emblemName = emblemNames[emblemKey] ?? emblemKey;
@@ -135,15 +140,15 @@ const Profile = () => {
             <dl className="profile-stats">
               <div className="stat-row">
                 <dt className="stat-label">Level</dt>
-                <dd className="stat-value">{userData?.level ?? 1}</dd>
+                <dd className="stat-value">{user?.level ?? 1}</dd>
               </div>
               <div className="stat-row">
                 <dt className="stat-label">Total XP</dt>
-                <dd className="stat-value">{userData?.xp ?? 0}</dd>
+                <dd className="stat-value">{(user?.totalXp ?? 0).toLocaleString()}</dd>
               </div>
               <div className="stat-row">
-                <dt className="stat-label">Points (shop)</dt>
-                <dd className="stat-value">{userData?.points ?? 0}</dd>
+                <dt className="stat-label">Coins</dt>
+                <dd className="stat-value">{(user?.points ?? 0).toLocaleString()}</dd>
               </div>
               <div className="stat-row">
                 <dt className="stat-label">Challenges completed</dt>
@@ -157,7 +162,7 @@ const Profile = () => {
       <section className="profile-tiers-section">
         <h2>Tier progression</h2>
         {(() => {
-          const userXp = userData?.xp ?? 0;
+          const userXp = user?.totalXp ?? 0;
           const currentTier = getCurrentTier(userXp);
           const nextTier = TIERS[TIERS.findIndex(t => t.key === currentTier.key) + 1];
           return (
@@ -171,7 +176,7 @@ const Profile = () => {
         })()}
         <div className="tier-orbs-row">
           {TIERS.map((tier) => {
-            const userXp = userData?.xp ?? 0;
+            const userXp = user?.totalXp ?? 0;
             const isUnlocked = userXp >= tier.minXp;
             const isCurrent = getCurrentTier(userXp).key === tier.key;
             return (
@@ -207,9 +212,9 @@ const Profile = () => {
             const fileName = (emblemFileNames[tier.emblemKey] ?? tier.emblemKey) + '.png';
             const tierEmblemUrl = `/images/emblems/${encodeURIComponent(fileName)}`;
             const tierName = emblemNames[tier.emblemKey] ?? tier.emblemKey;
-            const userXp = userData?.xp ?? 0;
+            const userXp = user?.totalXp ?? 0;
             const isUnlocked = userXp >= tier.xpRequired;
-            const isCurrent = (userData?.emblem ?? 'pathfinder') === tier.emblemKey;
+            const isCurrent = emblemKey === tier.emblemKey;
             return (
               <div
                 key={tier.emblemKey}

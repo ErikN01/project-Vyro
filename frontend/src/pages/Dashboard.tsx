@@ -98,7 +98,7 @@ const Dashboard = () => {
         <h1>Welcome back, {user?.username || user?.name}!</h1>
         <div className="points-display">
           <span className="points-label">Your Points:</span>
-          <span className="points-value">{userData?.points || 0}</span>
+          <span className="points-value">{user?.points || 0}</span>
         </div>
       </div>
 
@@ -269,6 +269,14 @@ const Dashboard = () => {
         )}
 
         <div className="stats">
+          <div className="stat-card">
+            <h3>Level</h3>
+            <p className="stat-value">{user?.level ?? 1}</p>
+          </div>
+          <div className="stat-card">
+            <h3>Total XP</h3>
+            <p className="stat-value">{(user?.totalXp ?? 0).toLocaleString()}</p>
+          </div>
           <div className="stat-card">
             <h3>Completed Challenges</h3>
             <p className="stat-value">{userData?.completedChallenges?.length ?? 0}</p>
