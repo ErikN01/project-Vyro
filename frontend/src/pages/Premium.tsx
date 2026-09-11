@@ -60,10 +60,10 @@ export default function Premium() {
             <div className="premium-plan-header">
               <span className="premium-plan-name">Premium</span>
               <div className="premium-plan-price">
-                <span className="premium-plan-amount">$4.99</span>
+                <span className="premium-plan-amount">$3.99</span>
                 <span className="premium-plan-period">/month</span>
               </div>
-              <p className="premium-plan-yearly">or $34.99/year — save 42%</p>
+              <p className="premium-plan-yearly">or $27.99/year — save 42%</p>
               <p className="premium-plan-desc">The complete Vyro experience</p>
             </div>
             <ul className="premium-feature-list">
