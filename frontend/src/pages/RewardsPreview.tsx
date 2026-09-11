@@ -83,7 +83,7 @@ const RewardsPreview = () => {
                 {levelTiers.map((tier) => (
                   <tr key={tier.level}>
                     <td>Lvl {tier.level}</td>
-                    <td>{tier.xpRequired.toLocaleString()} XP</td>
+                    <td>{tier.xpRequired.toLocaleString('en-US')} XP</td>
                     <td className="tier-emblem">{tier.emblem}</td>
                     <td>{tier.unlocks}</td>
                   </tr>

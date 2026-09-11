@@ -98,7 +98,7 @@ const Dashboard = () => {
         <h1>Welcome back, {user?.username || user?.name}!</h1>
         <div className="points-display">
           <img src="/images/vyro-coin.png" alt="Vyro coin" className="points-coin-icon" />
-          <span className="points-value">{(user?.points || 0).toLocaleString()}</span>
+          <span className="points-value">{(user?.points || 0).toLocaleString('en-US')}</span>
         </div>
       </div>
 
@@ -275,7 +275,7 @@ const Dashboard = () => {
           </div>
           <div className="stat-card">
             <h3>Total XP</h3>
-            <p className="stat-value">{(user?.totalXp ?? 0).toLocaleString()}</p>
+            <p className="stat-value">{(user?.totalXp ?? 0).toLocaleString('en-US')}</p>
           </div>
           <div className="stat-card">
             <h3>Completed Challenges</h3>

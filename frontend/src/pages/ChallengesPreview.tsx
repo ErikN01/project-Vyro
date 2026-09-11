@@ -116,7 +116,7 @@ const ChallengesPreview = () => {
                 {!usingLiveData && challenge.participants > 0 && (
                   <li className="meta-wide">
                     <span className="meta-label">Athletes joined</span>
-                    <span>{challenge.participants.toLocaleString()}</span>
+                    <span>{challenge.participants.toLocaleString('en-US')}</span>
                   </li>
                 )}
               </ul>

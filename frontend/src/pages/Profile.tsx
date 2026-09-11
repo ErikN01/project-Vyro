@@ -144,11 +144,11 @@ const Profile = () => {
               </div>
               <div className="stat-row">
                 <dt className="stat-label">Total XP</dt>
-                <dd className="stat-value">{(user?.totalXp ?? 0).toLocaleString()}</dd>
+                <dd className="stat-value">{(user?.totalXp ?? 0).toLocaleString('en-US')}</dd>
               </div>
               <div className="stat-row">
                 <dt className="stat-label">Coins</dt>
-                <dd className="stat-value">{(user?.points ?? 0).toLocaleString()}</dd>
+                <dd className="stat-value">{(user?.points ?? 0).toLocaleString('en-US')}</dd>
               </div>
               <div className="stat-row">
                 <dt className="stat-label">Challenges completed</dt>
@@ -169,7 +169,7 @@ const Profile = () => {
             <p className="profile-levels-intro">
               Current tier: <strong style={{ color: '#f8fafc' }}>{currentTier.name}</strong>
               {nextTier && (
-                <> &mdash; <span style={{ color: '#64748b' }}>{(nextTier.minXp - userXp).toLocaleString()} XP to {nextTier.name}</span></>
+                <> &mdash; <span style={{ color: '#64748b' }}>{(nextTier.minXp - userXp).toLocaleString('en-US')} XP to {nextTier.name}</span></>
               )}
             </p>
           );
@@ -195,7 +195,7 @@ const Profile = () => {
                   <span className="tier-orb-name">{tier.name}</span>
                   <span className="tier-orb-level">Lv. {tier.startLevel}</span>
                   {tier.minXp > 0 && (
-                    <span className="tier-orb-xp">{tier.minXp.toLocaleString()} XP</span>
+                    <span className="tier-orb-xp">{tier.minXp.toLocaleString('en-US')} XP</span>
                   )}
                 </div>
               </div>
@@ -230,7 +230,7 @@ const Profile = () => {
                 <div className="emblem-tier-info">
                   <span className="emblem-tier-name">{tierName}</span>
                   <span className="emblem-tier-level">Level {tier.level}</span>
-                  <span className="emblem-tier-xp">{tier.xpRequired.toLocaleString()} XP</span>
+                  <span className="emblem-tier-xp">{tier.xpRequired.toLocaleString('en-US')} XP</span>
                 </div>
               </div>
             );

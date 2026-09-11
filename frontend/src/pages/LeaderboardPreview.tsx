@@ -52,8 +52,8 @@ const LeaderboardPreview = () => {
                   </td>
                   <td className="lb-emblem">{entry.emblem}</td>
                   <td>Lvl {entry.level}</td>
-                  <td className="lb-xp">{entry.xp.toLocaleString()}</td>
-                  <td className="lb-weekly">+{entry.weeklyXp.toLocaleString()}</td>
+                  <td className="lb-xp">{entry.xp.toLocaleString('en-US')}</td>
+                  <td className="lb-weekly">+{entry.weeklyXp.toLocaleString('en-US')}</td>
                 </tr>
               ))}
             </tbody>
