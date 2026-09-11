@@ -42,9 +42,7 @@ const Navbar = () => {
               <Link to="/leaderboard" className={isActive('/leaderboard')}>Leaderboard</Link>
               {user.role === 'admin' && <Link to="/admin">Admin</Link>}
               <Link to="/profile" className="user-info">
-                {user.username || user.name}
-                <img src="/images/vyro-coin.png" alt="coin" className="navbar-coin-icon" />
-                {user.points}
+                {user.username || user.name} · {user.points}
               </Link>
               <button onClick={handleLogout} className="logout-btn">Logout</button>
             </>
