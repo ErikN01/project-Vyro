@@ -95,6 +95,15 @@
   border: 1px solid rgba(255, 255, 255, 0.1) !important;
   border-radius: 8px;
   white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.navbar-coin-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
 }
 
 .user-info:hover {
