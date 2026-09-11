@@ -19,7 +19,6 @@ const Landing = () => {
           We're building a platform where you can earn rewards for training and goals.
           Track your progress, complete challenges, and level up.
         </p>
-        <AppStoreButtons size="lg" />
       </div>
 
       <div className="features-section">
@@ -49,10 +48,12 @@ const Landing = () => {
             </div>
           </Link>
         </div>
+        <div className="features-store-buttons">
+          <AppStoreButtons size="lg" />
+        </div>
       </div>
     </div>
   );
 };
 
 export default Landing;
-

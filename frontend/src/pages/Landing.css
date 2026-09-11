@@ -107,6 +107,12 @@
   gap: 1.25rem;
 }
 
+.features-store-buttons {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+
 .feature-link {
   display: block;
   text-decoration: none;
