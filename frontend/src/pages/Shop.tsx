@@ -97,7 +97,7 @@ const Shop = () => {
         {user && (
           <div className="points-display">
             <span className="points-label">Your Points:</span>
-            <span className="points-value">{user.points}</span>
+            <span className="points-value">{user.points.toLocaleString()}</span>
           </div>
         )}
       </div>
@@ -138,7 +138,7 @@ const Shop = () => {
                 <div className="product-footer">
                   <div className="product-cost">
                     <span className="cost-label">Cost:</span>
-                    <span className="cost-value">{product.pointsCost} pts</span>
+                    <span className="cost-value">{product.pointsCost.toLocaleString()} pts</span>
                   </div>
                   {product.stock >= 0 && (
                     <div className="product-stock">

@@ -98,7 +98,7 @@ const Dashboard = () => {
         <h1>Welcome back, {user?.username || user?.name}!</h1>
         <div className="points-display">
           <img src="/images/vyro-coin.png" alt="Vyro coin" className="points-coin-icon" />
-          <span className="points-value">{user?.points || 0}</span>
+          <span className="points-value">{(user?.points || 0).toLocaleString()}</span>
         </div>
       </div>
 
