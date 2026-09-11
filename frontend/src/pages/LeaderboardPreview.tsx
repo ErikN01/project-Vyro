@@ -11,7 +11,7 @@ const LeaderboardPreview = () => {
         <header className="marketing-hero">
           <h1>Global leaderboard</h1>
           <p>
-            See who&apos;s climbing the ranks. Compete on XP, earn your emblem,
+            See who&apos;s climbing the ranks. Compete with XP, earn your emblem,
             and prove you belong at the top — all inside the Vyro app.
           </p>
           <AppStoreButtons size="lg" />

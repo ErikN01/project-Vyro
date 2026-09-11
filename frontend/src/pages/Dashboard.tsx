@@ -98,6 +98,7 @@ const Dashboard = () => {
         <h1>Welcome back, {user?.username || user?.name}!</h1>
         <div className="points-display">
           <span className="points-label">Your Points:</span>
+          <img src="/images/vyro-coin.png" alt="coin" className="points-coin-icon" />
           <span className="points-value">{user?.points || 0}</span>
         </div>
       </div>

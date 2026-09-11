@@ -42,7 +42,7 @@ const Navbar = () => {
               <Link to="/leaderboard" className={isActive('/leaderboard')}>Leaderboard</Link>
               {user.role === 'admin' && <Link to="/admin">Admin</Link>}
               <Link to="/profile" className="user-info">
-                {user.username || user.name} ({user.points} pts)
+                {user.username || user.name}
               </Link>
               <button onClick={handleLogout} className="logout-btn">Logout</button>
             </>

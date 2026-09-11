@@ -60,6 +60,12 @@
   opacity: 0.9;
 }
 
+.points-coin-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
 .points-value {
   font-size: 1.75rem;
   font-weight: 700;
