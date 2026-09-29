@@ -93,6 +93,14 @@
   font-weight: 500;
 }
 
+.lb-emblem-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
 .lb-xp {
   color: #93c5fd;
   font-weight: 600;

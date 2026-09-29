@@ -50,7 +50,14 @@ const LeaderboardPreview = () => {
                       <span className="lb-country">{entry.country}</span>
                     )}
                   </td>
-                  <td className="lb-emblem">{entry.emblem}</td>
+                  <td className="lb-emblem">
+                    <img
+                      src={`/images/emblems/${encodeURIComponent(entry.emblem.toLowerCase())}.png`}
+                      alt={entry.emblem}
+                      className="lb-emblem-img"
+                      title={entry.emblem}
+                    />
+                  </td>
                   <td>Lvl {entry.level}</td>
                   <td className="lb-xp">{entry.xp.toLocaleString('en-US')}</td>
                   <td className="lb-weekly">+{entry.weeklyXp.toLocaleString('en-US')}</td>
