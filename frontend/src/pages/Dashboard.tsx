@@ -203,67 +203,79 @@ const Dashboard = () => {
                 {progressMessage && (
                   <div className={`log-progress-message ${progressMessage.type}`}>{progressMessage.text}</div>
                 )}
-                <form onSubmit={submitProgressionProgress} className="log-progress-form">
-                  <div className="form-row">
-                    <label>Exercise type</label>
-                    <input
-                      type="text"
-                      value={progressForm.exerciseType || userData.activeProgressionPlan.exerciseType || ''}
-                      onChange={(e) => setProgressForm((f) => ({ ...f, exerciseType: e.target.value }))}
-                      placeholder="e.g. running"
-                      required
-                    />
-                  </div>
-                  <div className="form-row">
-                    <label>Distance (km)</label>
-                    <input
-                      type="number"
-                      step="0.1"
-                      value={progressForm.distance}
-                      onChange={(e) => setProgressForm((f) => ({ ...f, distance: e.target.value }))}
-                      placeholder="0"
-                    />
-                  </div>
-                  <div className="form-row">
-                    <label>Duration (min)</label>
-                    <input
-                      type="number"
-                      value={progressForm.duration}
-                      onChange={(e) => setProgressForm((f) => ({ ...f, duration: e.target.value }))}
-                      placeholder="0"
-                    />
-                  </div>
-                  <div className="form-row">
-                    <label>Reps</label>
-                    <input
-                      type="number"
-                      value={progressForm.reps}
-                      onChange={(e) => setProgressForm((f) => ({ ...f, reps: e.target.value }))}
-                      placeholder="0"
-                    />
-                  </div>
-                  <div className="form-row">
-                    <label>Notes (optional)</label>
-                    <input
-                      type="text"
-                      value={progressForm.notes}
-                      onChange={(e) => setProgressForm((f) => ({ ...f, notes: e.target.value }))}
-                      placeholder="Optional"
-                    />
-                  </div>
-                  <button type="submit" className="btn btn-primary" disabled={progressLoading}>
-                    {progressLoading ? 'Submitting...' : 'Submit progress'}
-                  </button>
-                </form>
+                {(() => {
+                  const et = (progressForm.exerciseType || userData.activeProgressionPlan.exerciseType || '').toLowerCase();
+                  const isRepBased = ['strength', 'weight', 'gym', 'bodyweight'].some(k => et.includes(k));
+                  const showDistance = !isRepBased;
+                  return (
+                    <form onSubmit={submitProgressionProgress} className="log-progress-form">
+                      <div className="form-row">
+                        <label>Exercise type</label>
+                        <input
+                          type="text"
+                          value={progressForm.exerciseType || userData.activeProgressionPlan.exerciseType || ''}
+                          onChange={(e) => setProgressForm((f) => ({ ...f, exerciseType: e.target.value }))}
+                          placeholder="e.g. running"
+                          required
+                        />
+                      </div>
+                      {showDistance && (
+                        <div className="form-row">
+                          <label>Distance (km)</label>
+                          <input
+                            type="number"
+                            step="0.1"
+                            value={progressForm.distance}
+                            onChange={(e) => setProgressForm((f) => ({ ...f, distance: e.target.value }))}
+                            placeholder="0"
+                          />
+                        </div>
+                      )}
+                      <div className="form-row">
+                        <label>Duration (min)</label>
+                        <input
+                          type="number"
+                          value={progressForm.duration}
+                          onChange={(e) => setProgressForm((f) => ({ ...f, duration: e.target.value }))}
+                          placeholder="0"
+                        />
+                      </div>
+                      {isRepBased && (
+                        <div className="form-row">
+                          <label>Reps</label>
+                          <input
+                            type="number"
+                            value={progressForm.reps}
+                            onChange={(e) => setProgressForm((f) => ({ ...f, reps: e.target.value }))}
+                            placeholder="0"
+                          />
+                        </div>
+                      )}
+                      <div className="form-row">
+                        <label>Notes (optional)</label>
+                        <input
+                          type="text"
+                          value={progressForm.notes}
+                          onChange={(e) => setProgressForm((f) => ({ ...f, notes: e.target.value }))}
+                          placeholder="Optional"
+                        />
+                      </div>
+                      <button type="submit" className="btn btn-primary" disabled={progressLoading}>
+                        {progressLoading ? 'Submitting...' : 'Submit progress'}
+                      </button>
+                    </form>
+                  );
+                })()}
               </div>
             </div>
           </div>
         ) : (
           <div className="no-active">
             <h2>Get Started</h2>
-            <p>You don't have an active challenge.</p>
+            <p>You don't have an active challenge or progression plan.</p>
             <div className="action-buttons">
               <Link to="/app/challenges" className="btn btn-primary">Browse Challenges</Link>
+              <Link to="/progression" className="btn btn-secondary">Browse Plans</Link>
             </div>
           </div>
         )}
