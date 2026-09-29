@@ -210,6 +210,10 @@ export default function RoutePlanner() {
 
   return (
     <div className="route-planner">
+      <div className="route-coming-soon-banner">
+        <span className="route-coming-soon-badge">Coming soon</span>
+        <p>Routes is still in development — full integration with the Vyro app is on the way.</p>
+      </div>
       <div className="route-planner-header">
         <h1>Routes</h1>
         <div className="route-tabs">

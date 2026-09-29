@@ -38,6 +38,7 @@ const Navbar = () => {
               <Link to="/dashboard"   className={isActive('/dashboard')}>Dashboard</Link>
               <Link to="/challenges"  className={isActive('/challenges')}>Challenges</Link>
               <Link to="/rewards"     className={isActive('/rewards')}>Rewards</Link>
+              <Link to="/minigames"   className={isActive('/minigames')}>Minigames</Link>
               <Link to="/routes"      className={isActive('/routes')}>Routes</Link>
               <Link to="/leaderboard" className={isActive('/leaderboard')}>Leaderboard</Link>
               {user.role === 'admin' && <Link to="/admin">Admin</Link>}
@@ -50,6 +51,7 @@ const Navbar = () => {
             <>
               <Link to="/challenges"  className={isActive('/challenges')}>Challenges</Link>
               <Link to="/rewards"     className={isActive('/rewards')}>Rewards</Link>
+              <Link to="/minigames"   className={isActive('/minigames')}>Minigames</Link>
               <Link to="/leaderboard" className={isActive('/leaderboard')}>Leaderboard</Link>
               <Link to="/routes"      className={isActive('/routes')}>Routes</Link>
               <Link to="/login"       className={isActive('/login')}>Login</Link>
@@ -77,6 +79,7 @@ const Navbar = () => {
             <Link to="/dashboard"   className={isActive('/dashboard')}   onClick={close}>Dashboard</Link>
             <Link to="/challenges"  className={isActive('/challenges')}  onClick={close}>Challenges</Link>
             <Link to="/rewards"     className={isActive('/rewards')}     onClick={close}>Rewards</Link>
+            <Link to="/minigames"   className={isActive('/minigames')}   onClick={close}>Minigames</Link>
             <Link to="/routes"      className={isActive('/routes')}      onClick={close}>Routes</Link>
             <Link to="/leaderboard" className={isActive('/leaderboard')} onClick={close}>Leaderboard</Link>
             <Link to="/profile"     className={isActive('/profile')}     onClick={close}>Profile</Link>
@@ -87,6 +90,7 @@ const Navbar = () => {
           <>
             <Link to="/challenges"  className={isActive('/challenges')}  onClick={close}>Challenges</Link>
             <Link to="/rewards"     className={isActive('/rewards')}     onClick={close}>Rewards</Link>
+            <Link to="/minigames"   className={isActive('/minigames')}   onClick={close}>Minigames</Link>
             <Link to="/leaderboard" className={isActive('/leaderboard')} onClick={close}>Leaderboard</Link>
             <Link to="/routes"      className={isActive('/routes')}      onClick={close}>Routes</Link>
             <Link to="/login"       className={isActive('/login')}       onClick={close}>Login</Link>

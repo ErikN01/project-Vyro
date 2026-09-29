@@ -1,0 +1,610 @@
+/* Shared styles for all game pages */
+
+.game-page {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 5rem;
+  color: #f8fafc;
+}
+
+.game-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.game-back {
+  display: inline-block;
+  color: rgba(148, 163, 184, 0.7);
+  text-decoration: none;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  transition: color 0.15s;
+}
+
+.game-back:hover {
+  color: #f8fafc;
+}
+
+.game-header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.game-header p {
+  color: rgba(148, 163, 184, 0.85);
+  font-size: 0.95rem;
+}
+
+/* Instructions box */
+.game-instructions {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 14px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  width: 100%;
+  max-width: 480px;
+}
+
+.game-instructions h3 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.6);
+  margin-bottom: 0.75rem;
+}
+
+.game-instructions ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.game-instructions li {
+  font-size: 0.9rem;
+  color: rgba(226, 232, 240, 0.88);
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  line-height: 1.4;
+}
+
+/* Play count badge */
+.game-plays-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: rgba(148, 163, 184, 0.75);
+}
+
+.game-plays-dots {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.game-plays-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.25);
+}
+
+.game-plays-dot--used {
+  background: #7c3aed;
+}
+
+.game-no-plays {
+  font-size: 0.95rem;
+  color: #f87171;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Start screen */
+.game-start-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 2rem 1rem;
+}
+
+/* Memory preview countdown */
+.memory-preview-banner {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.memory-preview-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fbbf24;
+}
+
+.memory-preview-countdown {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: #fbbf24;
+  line-height: 1.1;
+}
+
+.memory-card--preview .memory-card-inner {
+  transform: rotateY(180deg);
+  pointer-events: none;
+}
+
+.memory-card--preview .memory-card-front {
+  border-color: rgba(251, 191, 36, 0.5);
+  background: rgba(251, 191, 36, 0.08);
+}
+
+.btn-lg {
+  font-size: 1.15rem;
+  padding: 0.9rem 3rem;
+}
+
+/* Result screen */
+.game-result {
+  text-align: center;
+  padding: 2rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.game-result h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.game-result-time,
+.game-result-taps {
+  font-size: 1.1rem;
+  color: rgba(148, 163, 184, 0.85);
+}
+
+.game-result-coins {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #a78bfa;
+}
+
+.game-result-rating {
+  font-size: 1.1rem;
+}
+
+.game-status {
+  font-size: 1rem;
+  margin: 0.25rem 0;
+}
+
+.game-success {
+  color: #34d399;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.game-error {
+  color: #f87171;
+}
+
+.game-practice-note {
+  color: rgba(148, 163, 184, 0.65);
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.game-retry-btn {
+  margin-top: 0.25rem;
+}
+
+/* ── Reaction Game ── */
+.reaction-arena {
+  min-height: 320px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  border: 2px solid rgba(148, 163, 184, 0.15);
+  transition: background-color 0.12s, border-color 0.12s;
+  outline: none;
+}
+
+.reaction-arena:focus-visible {
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.5);
+}
+
+.reaction-idle {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.reaction-waiting {
+  background: rgba(40, 15, 15, 0.85);
+  border-color: rgba(200, 50, 50, 0.3);
+}
+
+.reaction-ready {
+  background: #15803d;
+  border-color: #22c55e;
+}
+
+.reaction-early {
+  background: rgba(185, 28, 28, 0.45);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.reaction-done {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.reaction-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+  padding: 2rem;
+}
+
+.reaction-msg {
+  font-size: 2rem;
+  font-weight: 700;
+  color: rgba(148, 163, 184, 0.7);
+}
+
+.reaction-go {
+  font-size: 3.5rem;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.5);
+}
+
+.reaction-early-msg {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #f87171;
+}
+
+.reaction-time {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #f8fafc;
+  line-height: 1;
+}
+
+.reaction-rating {
+  font-size: 1.2rem;
+}
+
+.reaction-coins-label {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #a78bfa;
+}
+
+/* ── Memory Game ── */
+
+/* Two-column layout: legend left, grid+controls right */
+.memory-game-layout {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+/* Symbol legend */
+.memory-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 84px;
+  flex-shrink: 0;
+}
+
+.memory-legend-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.55);
+  margin-bottom: 0.2rem;
+}
+
+.memory-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 10px;
+  background: rgba(30, 41, 59, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.memory-legend-item--matched {
+  background: rgba(52, 211, 153, 0.1);
+  border-color: rgba(52, 211, 153, 0.35);
+}
+
+.memory-legend-emoji {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.memory-legend-check {
+  color: #34d399;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.memory-legend-placeholder {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+}
+
+/* Game area (grid + peek + results) */
+.memory-game-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.memory-stats {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: rgba(226, 232, 240, 0.9);
+  flex-wrap: wrap;
+}
+
+.memory-stats-coins {
+  color: #a78bfa;
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7rem;
+  max-width: 440px;
+  margin: 0 auto;
+  transition: box-shadow 0.2s;
+}
+
+.memory-grid--peeking {
+  box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.5);
+  border-radius: 14px;
+}
+
+/* Peek button area */
+.memory-peek-area {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.memory-peek-btn {
+  font-size: 0.9rem;
+  padding: 0.5rem 1.1rem;
+}
+
+.memory-peek-penalty {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #f87171;
+}
+
+.memory-peek-hint {
+  font-size: 0.82rem;
+  color: rgba(148, 163, 184, 0.55);
+}
+
+.memory-peek-penalty-note {
+  font-size: 0.85rem;
+  color: #f87171;
+  font-style: italic;
+}
+
+/* Peeking card state: amber border instead of purple */
+.memory-card--peeking .memory-card-front {
+  border-color: rgba(251, 191, 36, 0.5);
+  background: rgba(251, 191, 36, 0.06);
+}
+
+/* Mobile: stack legend above grid */
+@media (max-width: 600px) {
+  .memory-game-layout {
+    flex-direction: column;
+  }
+
+  .memory-legend {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    min-width: unset;
+  }
+
+  .memory-legend-title {
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .memory-legend-item {
+    padding: 0.25rem 0.45rem;
+    gap: 0.35rem;
+  }
+
+  .memory-legend-emoji {
+    font-size: 1.15rem;
+  }
+}
+
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.7rem;
+  max-width: 440px;
+  margin: 0 auto;
+  transition: box-shadow 0.2s;
+}
+
+.memory-card {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  cursor: pointer;
+  perspective: 600px;
+}
+
+.memory-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.35s;
+  border-radius: 12px;
+}
+
+.memory-card--flipped .memory-card-inner {
+  transform: rotateY(180deg);
+}
+
+.memory-card-back,
+.memory-card-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.memory-card-back {
+  background: rgba(30, 41, 59, 0.85);
+  border: 2px solid rgba(148, 163, 184, 0.2);
+  font-size: 1.4rem;
+  color: rgba(148, 163, 184, 0.4);
+  font-weight: 700;
+}
+
+.memory-card-front {
+  background: rgba(15, 23, 42, 0.9);
+  border: 2px solid rgba(124, 58, 237, 0.4);
+  font-size: 2rem;
+  transform: rotateY(180deg);
+}
+
+.memory-card--matched .memory-card-back,
+.memory-card--matched .memory-card-front {
+  border-color: rgba(52, 211, 153, 0.5);
+  background: rgba(52, 211, 153, 0.08);
+}
+
+/* ── Tap Game ── */
+.tap-countdown-screen {
+  min-height: 300px;
+  border-radius: 20px;
+  border: 2px solid rgba(245, 158, 11, 0.3);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(251, 191, 36, 0.05));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.tap-countdown-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: rgba(245, 158, 11, 0.75);
+  letter-spacing: 0.05em;
+}
+
+.tap-countdown-number {
+  font-size: 7rem;
+  font-weight: 900;
+  color: #fbbf24;
+  line-height: 1;
+  text-shadow: 0 0 40px rgba(251, 191, 36, 0.4);
+  animation: tap-cd-pulse 0.9s ease-in-out infinite;
+}
+
+@keyframes tap-cd-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.08); opacity: 0.85; }
+}
+
+.tap-arena {
+  min-height: 300px;
+  border-radius: 20px;
+  border: 2px solid rgba(245, 158, 11, 0.3);
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.08), rgba(251, 191, 36, 0.05));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  gap: 0.25rem;
+  transition: background 0.08s, transform 0.05s;
+  outline: none;
+}
+
+.tap-arena:active {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(251, 191, 36, 0.18));
+  transform: scale(0.97);
+}
+
+.tap-timer {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: rgba(245, 158, 11, 0.7);
+}
+
+.tap-count {
+  font-size: 5.5rem;
+  font-weight: 900;
+  color: #f8fafc;
+  line-height: 1;
+}
+
+.tap-hint {
+  font-size: 1.1rem;
+  color: rgba(148, 163, 184, 0.55);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .game-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .memory-grid {
+    gap: 0.5rem;
+  }
+
+  .memory-card-front {
+    font-size: 1.5rem;
+  }
+
+  .tap-count {
+    font-size: 4rem;
+  }
+}

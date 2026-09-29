@@ -1,0 +1,147 @@
+.minigames-page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 5rem;
+  color: #f8fafc;
+}
+
+.minigames-hero {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.minigames-hero h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+  background: linear-gradient(135deg, #f8fafc, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.minigames-subtitle {
+  color: rgba(148, 163, 184, 0.9);
+  font-size: 1.05rem;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.minigames-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.25rem;
+}
+
+.mg-card {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 20px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.mg-card:hover {
+  border-color: rgba(148, 163, 184, 0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.mg-card--done {
+  opacity: 0.72;
+}
+
+.mg-card-emoji {
+  font-size: 2.75rem;
+  line-height: 1;
+}
+
+.mg-card-body {
+  flex: 1;
+}
+
+.mg-card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: #f8fafc;
+}
+
+.mg-card-desc {
+  color: rgba(148, 163, 184, 0.85);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin-bottom: 0.9rem;
+}
+
+.mg-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.mg-card-reward {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--game-color, #7c3aed);
+  background: rgba(124, 58, 237, 0.12);
+  padding: 0.22rem 0.65rem;
+  border-radius: 6px;
+}
+
+.mg-card-badge {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #34d399;
+  background: rgba(52, 211, 153, 0.12);
+  padding: 0.22rem 0.65rem;
+  border-radius: 6px;
+}
+
+.mg-card-plays {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.6rem;
+}
+
+.mg-plays-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.2);
+}
+
+.mg-plays-dot--used {
+  background: #7c3aed;
+}
+
+.mg-plays-label {
+  font-size: 0.78rem;
+  color: rgba(148, 163, 184, 0.65);
+  margin-left: 0.3rem;
+}
+
+.minigames-login-note {
+  text-align: center;
+  margin-top: 2.5rem;
+  color: rgba(148, 163, 184, 0.8);
+  font-size: 0.95rem;
+}
+
+.minigames-login-note a {
+  color: #a78bfa;
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .minigames-hero h1 {
+    font-size: 2rem;
+  }
+}

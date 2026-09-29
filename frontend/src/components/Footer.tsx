@@ -11,6 +11,7 @@ export default function Footer() {
         </div>
 
         <nav className="footer-links" aria-label="Footer">
+          <Link to="/about">About</Link>
           <Link to="/premium">Premium</Link>
           <Link to="/contact">Support</Link>
           <Link to="/terms">Terms</Link>

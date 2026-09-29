@@ -36,18 +36,28 @@ const Landing = () => {
           <Link to="/rewards" className="feature-link">
             <div className="feature-item">
               <div className="feature-icon">🎡</div>
-              <h3>Daily spin</h3>
+              <h3>Daily Spin</h3>
               <p>Spin the wheel every day to win coins and bonus rewards</p>
             </div>
           </Link>
-          <Link to="/premium" className="feature-link">
-            <div className="feature-item feature-item--premium">
-              <div className="feature-icon">⚡</div>
-              <h3>Premium</h3>
-              <p>No ads, 2× rewards and exclusive challenges</p>
+          <Link to="/minigames" className="feature-link">
+            <div className="feature-item feature-item--minigames">
+              <div className="feature-icon">🎮</div>
+              <h3>Minigames</h3>
+              <p>Quick daily games that earn you bonus coins — play up to 5 times a day</p>
             </div>
           </Link>
         </div>
+
+        <Link to="/premium" className="feature-link feature-premium-strip">
+          <div className="feature-premium-inner">
+            <div className="feature-premium-left">
+              <span className="feature-premium-badge">⚡ Premium</span>
+              <p>No ads, 2× rewards, exclusive challenges — level up your Vyro experience.</p>
+            </div>
+            <span className="feature-premium-cta">Learn more →</span>
+          </div>
+        </Link>
         <div className="features-store-buttons">
           <AppStoreButtons size="lg" />
         </div>

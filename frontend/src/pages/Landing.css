@@ -114,9 +114,14 @@
 }
 
 .feature-link {
-  display: block;
+  display: flex;
+  flex-direction: column;
   text-decoration: none;
   color: inherit;
+}
+
+.feature-link .feature-item {
+  flex: 1;
 }
 
 .feature-item {
@@ -162,17 +167,80 @@
   font-size: 1rem;
 }
 
-.feature-item--premium {
-  border-color: rgba(139, 92, 246, 0.3);
-  background: rgba(139, 92, 246, 0.08);
+.feature-item--minigames {
+  border-color: rgba(245, 158, 11, 0.25);
+  background: rgba(245, 158, 11, 0.06);
 }
 
-.feature-item--premium:hover {
-  border-color: rgba(139, 92, 246, 0.6);
+.feature-item--minigames:hover {
+  border-color: rgba(245, 158, 11, 0.55);
   box-shadow:
-    0 12px 40px rgba(139, 92, 246, 0.18),
-    0 0 0 1px rgba(139, 92, 246, 0.15),
+    0 12px 40px rgba(245, 158, 11, 0.14),
+    0 0 0 1px rgba(245, 158, 11, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Premium strip */
+.feature-premium-strip {
+  display: block;
+  margin-top: 1.25rem;
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.feature-premium-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem 2rem;
+  border-radius: 16px;
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 0.25s, background 0.25s, box-shadow 0.25s, transform 0.25s;
+  flex-wrap: wrap;
+}
+
+.feature-premium-strip:hover .feature-premium-inner {
+  border-color: rgba(139, 92, 246, 0.6);
+  background: rgba(139, 92, 246, 0.13);
+  box-shadow:
+    0 10px 36px rgba(139, 92, 246, 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform: translateY(-3px);
+}
+
+.feature-premium-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  text-align: left;
+}
+
+.feature-premium-badge {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #c4b5fd;
+  letter-spacing: -0.01em;
+}
+
+.feature-premium-left p {
+  font-size: 0.97rem;
+  color: rgba(226, 232, 240, 0.75);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.feature-premium-cta {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #a78bfa;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Mobile/tablet: transparent so VyroMobileBg animated rings show through */

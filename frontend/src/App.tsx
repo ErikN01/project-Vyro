@@ -20,6 +20,11 @@ import Contact from './pages/Contact';
 import Premium from './pages/Premium';
 import Terms from './pages/Terms';
 import Privacy from './pages/Privacy';
+import Minigames from './pages/Minigames';
+import ReactionGame from './pages/ReactionGame';
+import MemoryGame from './pages/MemoryGame';
+import TapGame from './pages/TapGame';
+import About from './pages/About';
 import ProtectedRoute from './components/ProtectedRoute';
 import Footer from './components/Footer';
 import VyroMobileBg from './components/VyroMobileBg';
@@ -38,6 +43,7 @@ function AppContent() {
               <Route path="/" element={<Landing />} />
               <Route path="/app" element={<Home />} />
               <Route path="/contact" element={<Contact />} />
+              <Route path="/about" element={<About />} />
               <Route path="/premium" element={<Premium />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/privacy" element={<Privacy />} />
@@ -74,6 +80,19 @@ function AppContent() {
                 }
               />
               <Route path="/routes" element={<RoutePlanner />} />
+              <Route path="/minigames" element={<Minigames />} />
+              <Route
+                path="/minigames/reaction"
+                element={<ProtectedRoute><ReactionGame /></ProtectedRoute>}
+              />
+              <Route
+                path="/minigames/memory"
+                element={<ProtectedRoute><MemoryGame /></ProtectedRoute>}
+              />
+              <Route
+                path="/minigames/tap"
+                element={<ProtectedRoute><TapGame /></ProtectedRoute>}
+              />
               <Route path="/shop" element={<Navigate to="/rewards" replace />} />
               <Route
                 path="/admin"

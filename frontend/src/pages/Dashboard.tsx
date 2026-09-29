@@ -295,6 +295,14 @@ const Dashboard = () => {
           </div>
         </div>
 
+        <Link to="/minigames" className="dashboard-minigames-cta">
+          <div className="dashboard-minigames-cta-left">
+            <span className="dashboard-minigames-label">🎮 Minigames</span>
+            <p>Play daily games to earn bonus coins</p>
+          </div>
+          <span className="dashboard-minigames-arrow">Play now →</span>
+        </Link>
+
         <Link to="/premium" className="dashboard-premium-cta">
           <div className="dashboard-premium-cta-left">
             <span className="dashboard-premium-label">Vyro Premium</span>

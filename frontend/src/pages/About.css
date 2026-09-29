@@ -1,0 +1,146 @@
+.about-page {
+  min-height: calc(100vh - 4rem);
+  color: #f8fafc;
+  padding: 0 1.25rem 5rem;
+}
+
+.about-hero {
+  text-align: center;
+  padding: 3.5rem 1.25rem 2rem;
+  max-width: 700px;
+  margin: 0 auto;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.about-hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #fff;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+
+.about-hero-sub {
+  font-size: 1.2rem;
+  color: rgba(226, 232, 240, 0.8);
+  line-height: 1.6;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.about-content {
+  max-width: 760px;
+  margin: 0 auto;
+  animation: fadeInUp 0.6s ease-out 0.12s both;
+}
+
+.about-section {
+  margin-bottom: 2.75rem;
+}
+
+.about-section h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.02em;
+}
+
+.about-section p {
+  font-size: 1.05rem;
+  color: rgba(226, 232, 240, 0.82);
+  line-height: 1.75;
+  margin-bottom: 0.85rem;
+}
+
+.about-section p:last-of-type {
+  margin-bottom: 1.25rem;
+}
+
+.about-contact-btn {
+  display: inline-block;
+  text-decoration: none;
+  margin-top: 0.25rem;
+}
+
+/* Highlight cards */
+.about-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2.75rem;
+}
+
+.about-highlight-card {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 14px;
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s;
+}
+
+.about-highlight-card:hover {
+  border-color: rgba(167, 139, 250, 0.4);
+  background: rgba(30, 41, 59, 0.65);
+  transform: translateY(-4px);
+}
+
+.about-highlight-icon {
+  font-size: 2rem;
+  margin-bottom: 0.7rem;
+  line-height: 1;
+}
+
+.about-highlight-card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.45rem;
+}
+
+.about-highlight-card p {
+  font-size: 0.875rem;
+  color: rgba(148, 163, 184, 0.8);
+  line-height: 1.5;
+}
+
+/* App store section */
+.about-app-section {
+  text-align: center;
+  padding: 2rem 1rem 0;
+  border-top: 1px solid rgba(148, 163, 184, 0.1);
+  margin-top: 0.5rem;
+}
+
+.about-app-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+  color: rgba(148, 163, 184, 0.55);
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+  .about-hero {
+    padding-top: 2.5rem;
+  }
+
+  .about-highlights {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .about-highlights {
+    grid-template-columns: 1fr;
+  }
+}
