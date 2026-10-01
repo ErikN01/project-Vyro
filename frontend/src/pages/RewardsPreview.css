@@ -1,3 +1,20 @@
+/* ── Page background + navbar bleed-through ─────────────────────── */
+.rewards-preview {
+  background-image: url('/images/vyropicture2.png') !important;
+  background-size: cover;
+  background-position: center 40%;
+  margin-top: -88px;
+  padding-top: calc(88px + 2.5rem);
+}
+
+@media (max-width: 768px) {
+  .rewards-preview {
+    margin-top: -64px;
+    padding-top: calc(64px + 2.5rem);
+  }
+}
+
+/* ── Content ────────────────────────────────────────────────────── */
 .rewards-dual {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));

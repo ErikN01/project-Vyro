@@ -18,7 +18,7 @@
 
 .main-content {
   flex: 1;
-  padding: 0;
+  padding-top: 88px;
   max-width: 100%;
   width: 100%;
   margin: 0;
@@ -29,6 +29,6 @@
 
 @media (max-width: 768px) {
   .main-content {
-    padding: 0;
+    padding-top: 64px;
   }
 }

@@ -1,3 +1,20 @@
+/* ── Page background + navbar bleed-through ─────────────────────── */
+.leaderboard-preview {
+  background-image: url('/images/vyropicture.png') !important;
+  background-size: cover;
+  background-position: center 30%;
+  margin-top: -88px;
+  padding-top: calc(88px + 2.5rem);
+}
+
+@media (max-width: 768px) {
+  .leaderboard-preview {
+    margin-top: -64px;
+    padding-top: calc(64px + 2.5rem);
+  }
+}
+
+/* ── Table ──────────────────────────────────────────────────────── */
 .leaderboard-table-wrap {
   overflow-x: auto;
   border-radius: 16px;

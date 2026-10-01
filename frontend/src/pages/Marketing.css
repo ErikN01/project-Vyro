@@ -41,6 +41,7 @@
 
 .marketing-hero .app-store-buttons {
   margin-top: 1.5rem;
+  justify-content: center;
 }
 
 .marketing-hero h1 {
@@ -112,19 +113,13 @@
   margin-left: 0.75rem;
 }
 
-/* Mobile/tablet: transparent so VyroMobileBg animated rings show through */
 @media (max-width: 1023px) {
-  .marketing-page {
-    background-image: none;
-    background-color: transparent;
-  }
-
   .marketing-page::before {
     background: linear-gradient(
       180deg,
-      rgba(6, 13, 24, 0.2) 0%,
-      rgba(6, 13, 24, 0.4) 50%,
-      rgba(6, 13, 24, 0.55) 100%
+      rgba(6, 13, 24, 0.6) 0%,
+      rgba(6, 13, 24, 0.78) 50%,
+      rgba(6, 13, 24, 0.92) 100%
     );
   }
 }

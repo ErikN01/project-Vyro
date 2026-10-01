@@ -2,66 +2,212 @@ import { Link } from 'react-router-dom';
 import AppStoreButtons from '../components/AppStoreButtons';
 import './Landing.css';
 
+const CHALLENGES = [
+  { label: 'Daily Steps',   sub: '3,000 steps', diff: 'Easy',   xp: '+100 XP', coins: '+10' },
+  { label: 'Run 2.5 km',    sub: 'Outdoor run',  diff: 'Medium', xp: '+220 XP', coins: '+22' },
+  { label: 'Cycle 10 km',   sub: 'Any bike',     diff: 'Hard',   xp: '+500 XP', coins: '+50' },
+  { label: 'Weekly Combo',  sub: '4 activities', diff: 'Elite',  xp: '+900 XP', coins: '+90' },
+];
+
+const LEADERBOARD = [
+  { rank: 1, name: 'Sara K.',    xp: '24,320 XP' },
+  { rank: 2, name: 'Marcus L.',  xp: '22,410 XP' },
+  { rank: 3, name: 'Emma R.',    xp: '21,180 XP' },
+  { rank: 4, name: 'Jonas H.',   xp: '20,450 XP' },
+  { rank: 5, name: 'Mia T.',     xp: '19,820 XP' },
+];
+
+const DIFF_COLOR: Record<string, string> = {
+  Easy: '#34d399', Medium: '#60a5fa', Hard: '#f97316', Elite: '#a78bfa',
+};
+
 const Landing = () => {
   return (
     <div className="landing">
-      <div className="landing-hero">
-        <h1>
-          Welcome to{' '}
-          <span className="vyro-brand-text-glow">
-            <span className="vyro-brand-text">Vyro</span>
-          </span>
-        </h1>
-        <p className="hero-subtitle">
-          The future of fitness and rewards. Be part of something big.
-        </p>
-        <p className="hero-description">
-          We're building a platform where you can earn rewards for training and goals.
-          Track your progress, complete challenges, and level up.
-        </p>
-      </div>
 
-      <div className="features-section">
-        <h2>
-        Take your first step today!
-        </h2>
-        <div className="features-grid">
-          <Link to="/challenges" className="feature-link">
-            <div className="feature-item">
-              <div className="feature-icon">🎯</div>
-              <h3>Challenges</h3>
-              <p>Take on fitness challenges and earn rewards</p>
+      {/* ── Hero ─────────────────────────────────────────────────────────── */}
+      <section className="lp-hero">
+        <div className="lp-hero-overlay" />
+        <div className="lp-hero-inner">
+
+          {/* Left column */}
+          <div className="lp-hero-left">
+            <div className="lp-hero-text">
+              <h1>
+                <span className="lp-h1-line">Turn fitness</span>
+                <span className="lp-h1-line lp-h1-line2">into <span className="lp-accent">a game.</span></span>
+              </h1>
+              <p className="lp-hero-sub">
+                Complete challenges. Earn XP. Collect coins.<br />
+                Level up. Compete with others.
+              </p>
+              <AppStoreButtons size="lg" />
             </div>
-          </Link>
-          <Link to="/rewards" className="feature-link">
-            <div className="feature-item">
-              <div className="feature-icon">🎡</div>
-              <h3>Daily Spin</h3>
-              <p>Spin the wheel every day to win coins and bonus rewards</p>
+            <div className="lp-hero-pills">
+              <div className="lp-pill-item">
+                <span className="lp-pill-icon">⚡</span>
+                <span className="lp-pill-label">Track</span>
+                <span className="lp-pill-sub">your activity</span>
+              </div>
+              <div className="lp-pill-item">
+                <span className="lp-pill-icon">🎯</span>
+                <span className="lp-pill-label">Complete</span>
+                <span className="lp-pill-sub">challenges</span>
+              </div>
+              <div className="lp-pill-item">
+                <span className="lp-pill-icon">🪙</span>
+                <span className="lp-pill-label">Earn XP</span>
+                <span className="lp-pill-sub">and coins</span>
+              </div>
+              <div className="lp-pill-item">
+                <span className="lp-pill-icon">📈</span>
+                <span className="lp-pill-label">Level up</span>
+                <span className="lp-pill-sub">your avatar</span>
+              </div>
+              <div className="lp-pill-item">
+                <span className="lp-pill-icon">🏆</span>
+                <span className="lp-pill-label">Compete</span>
+                <span className="lp-pill-sub">with others</span>
+              </div>
             </div>
-          </Link>
-          <Link to="/minigames" className="feature-link">
-            <div className="feature-item feature-item--minigames">
-              <div className="feature-icon">🎮</div>
-              <h3>Minigames</h3>
-              <p>Quick daily games that earn you bonus coins — play up to 5 times a day</p>
-            </div>
-          </Link>
+          </div>
+
+          {/* Right column — phone mockup */}
+          <div className="lp-hero-mockup">
+            <img
+              src="/images/vyroapppc.png"
+              alt="Vyro app"
+              className="lp-hero-mockup-img"
+            />
+          </div>
+
         </div>
+      </section>
 
-        <Link to="/premium" className="feature-link feature-premium-strip">
-          <div className="feature-premium-inner">
-            <div className="feature-premium-left">
-              <span className="feature-premium-badge">⚡ Premium</span>
-              <p>No ads, 2× rewards, exclusive challenges — level up your Vyro experience.</p>
+      {/* ── Bento grid ───────────────────────────────────────────────────── */}
+      <section className="lp-bento">
+
+        {/* Challenges */}
+        <Link to="/challenges" className="lp-card lp-card--challenges">
+          <p className="lp-card-overline">Challenges</p>
+          <h2 className="lp-card-heading">Real activity.<br />Real progress.</h2>
+          <p className="lp-card-body">
+            Choose a challenge, get moving and earn XP and coins. From daily steps to weekly goals.
+          </p>
+          <ul className="lp-challenge-list">
+            {CHALLENGES.map(c => (
+              <li key={c.label} className="lp-challenge-item">
+                <div className="lp-challenge-info">
+                  <span className="lp-challenge-name">{c.label}</span>
+                  <span className="lp-challenge-sub">{c.sub}</span>
+                </div>
+                <div className="lp-challenge-right">
+                  <span className="lp-challenge-xp">{c.xp}</span>
+                  <span className="lp-challenge-coins">
+                    <img src="/images/vyro-coin.png" alt="coins" className="lp-coin-icon" />{c.coins}
+                  </span>
+                  <span
+                    className="lp-challenge-diff"
+                    style={{ color: DIFF_COLOR[c.diff] }}
+                  >{c.diff}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <span className="lp-card-cta">View all challenges →</span>
+        </Link>
+
+        {/* Leaderboard — uses vyropicture.png */}
+        <Link
+          to="/leaderboard"
+          className="lp-card lp-card--leaderboard"
+          style={{ backgroundImage: "url('/images/vyropicture.png')" }}
+        >
+          <div className="lp-card-photo-overlay" />
+          <div className="lp-card-photo-content">
+            <p className="lp-card-overline">Global Leaderboard</p>
+            <h2 className="lp-card-heading">Compete with a<br />global community.</h2>
+            <p className="lp-card-body">
+              Climb the rankings, earn seasonal rewards and see how you compare.
+            </p>
+            <div className="lp-leaderboard-preview">
+              {LEADERBOARD.map(e => (
+                <div key={e.rank} className="lp-lb-row">
+                  <span className="lp-lb-rank">{e.rank}</span>
+                  <span className="lp-lb-name">{e.name}</span>
+                  <span className="lp-lb-xp">{e.xp}</span>
+                </div>
+              ))}
             </div>
-            <span className="feature-premium-cta">Learn more →</span>
+            <span className="lp-card-cta">View full leaderboard →</span>
           </div>
         </Link>
-        <div className="features-store-buttons">
+
+        {/* Minigames */}
+        <Link to="/minigames" className="lp-card lp-card--minigames">
+          <p className="lp-card-overline">Daily Minigames</p>
+          <h2 className="lp-card-heading">Earn coins.<br />Every day.</h2>
+          <p className="lp-card-body">
+            Play quick games for bonus coins — up to 5 rounds each day.
+          </p>
+          <div className="lp-mini-list">
+            <div className="lp-mini-item">
+              <span className="lp-mini-icon">⚡</span>
+              <div>
+                <p className="lp-mini-name">Reaction Tap</p>
+                <p className="lp-mini-reward">Up to 50 coins</p>
+              </div>
+            </div>
+            <div className="lp-mini-item">
+              <span className="lp-mini-icon">🧠</span>
+              <div>
+                <p className="lp-mini-name">Memory Match</p>
+                <p className="lp-mini-reward">Up to 40 coins</p>
+              </div>
+            </div>
+            <div className="lp-mini-item">
+              <span className="lp-mini-icon">👆</span>
+              <div>
+                <p className="lp-mini-name">Tap Rush</p>
+                <p className="lp-mini-reward">Up to 30 coins</p>
+              </div>
+            </div>
+          </div>
+          <span className="lp-card-cta">Play now →</span>
+        </Link>
+
+        {/* Premium */}
+        <Link to="/premium" className="lp-card lp-card--premium">
+          <p className="lp-card-overline">Vyro Premium</p>
+          <h2 className="lp-card-heading">More rewards.<br />More to explore.</h2>
+          <p className="lp-card-body">
+            Get 2× rewards, exclusive challenges, a free daily spin and unique cosmetics.
+          </p>
+          <ul className="lp-premium-list">
+            <li>✓ No ads</li>
+            <li>✓ 2× coin rewards</li>
+            <li>✓ Exclusive challenges</li>
+            <li>✓ Free daily spin</li>
+            <li>✓ Exclusive cosmetics</li>
+          </ul>
+          <span className="lp-card-cta">See Premium →</span>
+        </Link>
+
+      </section>
+
+      {/* ── Join CTA — uses vyropicture2.png ─────────────────────────────── */}
+      <section
+        className="lp-join"
+        style={{ backgroundImage: "url('/images/vyropicture2.png')" }}
+      >
+        <div className="lp-join-overlay" />
+        <div className="lp-join-content">
+          <h2>Join the Vyro community.</h2>
+          <p>Start your journey today and turn your fitness into a game.</p>
           <AppStoreButtons size="lg" />
         </div>
-      </div>
+      </section>
+
     </div>
   );
 };

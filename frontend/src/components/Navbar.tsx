@@ -55,10 +55,10 @@ const Navbar = () => {
               <Link to="/leaderboard" className={isActive('/leaderboard')}>Leaderboard</Link>
               <Link to="/routes"      className={isActive('/routes')}>Routes</Link>
               <Link to="/login"       className={isActive('/login')}>Login</Link>
-              <Link to="/register"    className="register-btn">Sign up</Link>
             </>
           )}
         </div>
+        <Link to="/register" className="navbar-download-btn">Download</Link>
 
         {/* Hamburger — mobile only */}
         <button
@@ -94,7 +94,7 @@ const Navbar = () => {
             <Link to="/leaderboard" className={isActive('/leaderboard')} onClick={close}>Leaderboard</Link>
             <Link to="/routes"      className={isActive('/routes')}      onClick={close}>Routes</Link>
             <Link to="/login"       className={isActive('/login')}       onClick={close}>Login</Link>
-            <Link to="/register"    className="navbar-mobile-signup"     onClick={close}>Sign up free</Link>
+            <Link to="/register"    className="navbar-mobile-signup"     onClick={close}>Download</Link>
           </>
         )}
       </div>

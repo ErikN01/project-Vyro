@@ -1,3 +1,15 @@
+.challenges-preview {
+  margin-top: -88px;
+  padding-top: calc(88px + 2.5rem);
+}
+
+@media (max-width: 768px) {
+  .challenges-preview {
+    margin-top: -64px;
+    padding-top: calc(64px + 2.5rem);
+  }
+}
+
 .challenges-preview-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
