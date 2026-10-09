@@ -51,9 +51,18 @@ function mapApiChallenge(c: ApiChallenge): ShowcaseChallenge {
   };
 }
 
+const CATEGORIES = [
+  { key: 'all',     label: 'All',     icon: '🏅' },
+  { key: 'Walking', label: 'Walking', icon: '🚶' },
+  { key: 'Running', label: 'Running', icon: '🏃' },
+  { key: 'Cycling', label: 'Cycling', icon: '🚴' },
+  { key: 'Mixed',   label: 'Mixed',   icon: '🔥' },
+];
+
 const ChallengesPreview = () => {
   const [challenges, setChallenges] = useState<ShowcaseChallenge[]>(showcaseChallenges);
   const [usingLiveData, setUsingLiveData] = useState(false);
+  const [activeCategory, setActiveCategory] = useState('all');
 
   useEffect(() => {
     axios
@@ -69,6 +78,10 @@ const ChallengesPreview = () => {
       });
   }, []);
 
+  const filtered = activeCategory === 'all'
+    ? challenges
+    : challenges.filter(c => c.exerciseType === activeCategory);
+
   return (
     <div className="marketing-page challenges-preview">
       <div className="marketing-inner">
@@ -81,8 +94,20 @@ const ChallengesPreview = () => {
           <AppStoreButtons size="lg" />
         </header>
 
+        <div className="challenges-category-tabs">
+          {CATEGORIES.map(cat => (
+            <button
+              key={cat.key}
+              className={`challenges-cat-tab${activeCategory === cat.key ? ' challenges-cat-tab--active' : ''}`}
+              onClick={() => setActiveCategory(cat.key)}
+            >
+              <span>{cat.icon}</span> {cat.label}
+            </button>
+          ))}
+        </div>
+
         <div className="challenges-preview-grid">
-          {challenges.map((challenge) => (
+          {filtered.map((challenge) => (
             <article key={challenge.id} className="preview-challenge-card">
               <div className="preview-challenge-top">
                 <span className={`preview-status preview-status--${challenge.status}`}>
