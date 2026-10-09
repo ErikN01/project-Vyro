@@ -1,3 +1,18 @@
+.premium-page {
+  background-image: url('/images/Syklist_over_fjorden_i_skumringen.png') !important;
+  background-size: cover;
+  background-position: center 20%;
+  margin-top: -88px;
+  padding-top: calc(88px + 2.5rem);
+}
+
+@media (max-width: 768px) {
+  .premium-page {
+    margin-top: -64px;
+    padding-top: calc(64px + 2.5rem);
+  }
+}
+
 .premium-page .marketing-hero h1 {
   font-size: clamp(2.2rem, 5.5vw, 3.4rem);
 }

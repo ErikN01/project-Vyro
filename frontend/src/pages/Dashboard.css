@@ -16,9 +16,11 @@
   inset: 0;
   z-index: -1;
   background-color: #060d18;
-  background-image: url('/images/landing-bg.png?v=3');
+  background-image:
+    linear-gradient(180deg, rgba(6,13,24,0.62) 0%, rgba(6,13,24,0.70) 50%, rgba(6,13,24,0.82) 100%),
+    url('/images/Lpesteg_i_solnedgang_ved_vannet.png');
   background-size: cover;
-  background-position: center top;
+  background-position: center 40%;
   background-repeat: no-repeat;
 }
 
@@ -30,7 +32,7 @@
   flex-wrap: wrap;
   gap: 1.5rem;
   padding-bottom: 2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .dashboard-header h1 {
@@ -44,15 +46,15 @@
 }
 
 .points-display {
-  background: linear-gradient(135deg, rgba(167, 139, 250, 0.2) 0%, rgba(96, 165, 250, 0.2) 100%);
+  background: rgba(15, 23, 42, 0.75);
   padding: 0.6rem 1rem;
   border-radius: 14px;
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .points-label {
@@ -200,10 +202,11 @@
 .no-active {
   text-align: center;
   padding: 4rem 2rem;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(15, 23, 42, 0.72);
   border-radius: 20px;
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
 }
 
 .no-active h2 {
@@ -267,20 +270,21 @@
 }
 
 .stat-card {
-  background: linear-gradient(135deg, rgba(167, 139, 250, 0.15) 0%, rgba(96, 165, 250, 0.15) 100%);
+  background: rgba(15, 23, 42, 0.72);
   padding: 2rem;
   border-radius: 16px;
   text-align: center;
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(167, 139, 250, 0.25);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .stat-card:hover {
   transform: translateY(-8px) scale(1.05);
-  background: linear-gradient(135deg, rgba(167, 139, 250, 0.25) 0%, rgba(96, 165, 250, 0.25) 100%);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(167, 139, 250, 0.45);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
 }
 
 .stat-card h3 {
@@ -315,17 +319,18 @@
   gap: 1rem;
   margin-top: 2rem;
   padding: 1.25rem 1.5rem;
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(52, 211, 153, 0.06));
-  border: 1px solid rgba(245, 158, 11, 0.28);
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(245, 158, 11, 0.4);
   border-radius: 14px;
   text-decoration: none;
   flex-wrap: wrap;
+  backdrop-filter: blur(12px);
   transition: border-color 0.2s, background 0.2s;
 }
 
 .dashboard-minigames-cta:hover {
-  border-color: rgba(245, 158, 11, 0.5);
-  background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(52, 211, 153, 0.1));
+  border-color: rgba(245, 158, 11, 0.65);
+  background: rgba(15, 23, 42, 0.85);
 }
 
 .dashboard-minigames-cta-left {
@@ -360,16 +365,18 @@
   gap: 1rem;
   margin-top: 2rem;
   padding: 1.25rem 1.5rem;
-  background: linear-gradient(135deg, rgba(139,92,246,0.12), rgba(77,159,255,0.08));
-  border: 1px solid rgba(139,92,246,0.3);
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(139, 92, 246, 0.4);
   border-radius: 14px;
   text-decoration: none;
   flex-wrap: wrap;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.2s, background 0.2s;
 }
 
 .dashboard-premium-cta:hover {
-  border-color: rgba(139,92,246,0.55);
-  background: linear-gradient(135deg, rgba(139,92,246,0.18), rgba(77,159,255,0.12));
+  border-color: rgba(139, 92, 246, 0.65);
+  background: rgba(15, 23, 42, 0.85);
 }
 
 .dashboard-premium-cta-left {

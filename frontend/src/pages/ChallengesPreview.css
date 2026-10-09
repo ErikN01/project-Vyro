@@ -1,4 +1,7 @@
 .challenges-preview {
+  background-image: url('/images/Lpetur_mot_solnedgangen.png') !important;
+  background-size: cover;
+  background-position: center 30%;
   margin-top: -88px;
   padding-top: calc(88px + 2.5rem);
 }
