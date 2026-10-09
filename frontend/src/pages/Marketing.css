@@ -83,6 +83,7 @@
 
 .marketing-cta-banner .app-store-buttons {
   margin-bottom: 1rem;
+  justify-content: center;
 }
 
 .marketing-btn {
