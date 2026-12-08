@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import AppStoreButtons from '../components/AppStoreButtons';
@@ -52,11 +53,11 @@ function mapApiChallenge(c: ApiChallenge): ShowcaseChallenge {
 }
 
 const CATEGORIES = [
-  { key: 'all',     label: 'All',     icon: '🏅' },
-  { key: 'Walking', label: 'Walking', icon: '🚶' },
-  { key: 'Running', label: 'Running', icon: '🏃' },
-  { key: 'Cycling', label: 'Cycling', icon: '🚴' },
-  { key: 'Mixed',   label: 'Mixed',   icon: '🔥' },
+  { key: 'all',     label: 'All'     },
+  { key: 'Walking', label: 'Walking' },
+  { key: 'Running', label: 'Running' },
+  { key: 'Cycling', label: 'Cycling' },
+  { key: 'Mixed',   label: 'Mixed'   },
 ];
 
 const ChallengesPreview = () => {
@@ -83,6 +84,8 @@ const ChallengesPreview = () => {
     : challenges.filter(c => c.exerciseType === activeCategory);
 
   return (
+    <>
+    {createPortal(<div className="challenges-fixed-bg" aria-hidden="true" />, document.body)}
     <div className="marketing-page challenges-preview">
       <div className="marketing-inner">
         <header className="marketing-hero">
@@ -101,7 +104,7 @@ const ChallengesPreview = () => {
               className={`challenges-cat-tab${activeCategory === cat.key ? ' challenges-cat-tab--active' : ''}`}
               onClick={() => setActiveCategory(cat.key)}
             >
-              <span>{cat.icon}</span> {cat.label}
+              {cat.label}
             </button>
           ))}
         </div>
@@ -170,6 +173,7 @@ const ChallengesPreview = () => {
         </div>
       </div>
     </div>
+    </>
   );
 };
 

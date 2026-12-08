@@ -41,7 +41,7 @@ export const earnMethods = [
 ];
 
 export const spendCategories = [
-  { icon: '🛍️', title: 'Shop rewards', body: 'Redeem coins for exclusive items and real-world rewards in the Vyro shop.' },
+  { icon: '🛍️', title: 'Shop rewards', body: 'Redeem coins for exclusive in-game items and cosmetics in the Vyro shop.' },
   { icon: '🏅', title: 'Badges & emblems', body: 'Show off milestones on your profile and in the app.' },
   { icon: '✨', title: 'Exclusive perks', body: 'Higher ranks unlock better shop items and elite challenges.' },
 ];

@@ -195,6 +195,26 @@ const Landing = () => {
 
       </section>
 
+      {/* ── How it works ─────────────────────────────────────────────────── */}
+      <section className="lp-how">
+        <div className="lp-how-inner">
+          <p className="lp-how-overline">See it in action</p>
+          <h2 className="lp-how-heading">How Vyro works</h2>
+          <p className="lp-how-sub">
+            Track your workouts, complete challenges, earn XP and coins — all inside the app.
+          </p>
+          <div className="lp-how-video-wrap">
+            <video
+              className="lp-how-video"
+              src="/videos/Vyro-HowItWorks.mp4"
+              controls
+              playsInline
+              preload="metadata"
+            />
+          </div>
+        </div>
+      </section>
+
       {/* ── Join CTA — uses vyropicture2.png ─────────────────────────────── */}
       <section
         className="lp-join"

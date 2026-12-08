@@ -93,7 +93,7 @@ const Shop = () => {
     <div className="shop-page">
       <div className="shop-header">
         <h1>Rewards Shop</h1>
-        <p className="shop-subtitle">Redeem your points for amazing rewards!</p>
+        <p className="shop-subtitle">Redeem your coins for exclusive in-game items and cosmetics.</p>
         {user && (
           <div className="points-display">
             <span className="points-label">Your Points:</span>

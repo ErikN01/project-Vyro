@@ -1,9 +1,28 @@
 .challenges-preview {
-  background-image: url('/images/Lpetur_mot_solnedgangen.png') !important;
-  background-size: cover;
-  background-position: center 30%;
+  background-image: none !important;
   margin-top: -88px;
   padding-top: calc(88px + 2.5rem);
+}
+
+/* Suppress Marketing.css overlay — we include it in the fixed bg below */
+.challenges-preview::before {
+  display: none !important;
+}
+
+.challenges-fixed-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
+  background-color: #060d18;
+  background-image:
+    linear-gradient(180deg, rgba(6,13,24,0.55) 0%, rgba(6,13,24,0.75) 45%, rgba(6,13,24,0.9) 100%),
+    url('/images/Lpetur_mot_solnedgangen.png');
+  background-size: cover;
+  background-position: center 30%;
 }
 
 @media (max-width: 768px) {
