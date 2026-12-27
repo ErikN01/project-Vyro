@@ -2,6 +2,7 @@
   background-image: none !important;
   margin-top: -88px;
   padding-top: calc(88px + 2.5rem);
+  z-index: 2;
 }
 
 /* Suppress Marketing.css overlay — we include it in the fixed bg below */
