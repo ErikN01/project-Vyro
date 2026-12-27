@@ -45,27 +45,27 @@ const Landing = () => {
             </div>
             <div className="lp-hero-pills">
               <div className="lp-pill-item">
-                <span className="lp-pill-icon">⚡</span>
+                <span className="lp-pill-icon"></span>
                 <span className="lp-pill-label">Track</span>
                 <span className="lp-pill-sub">your activity</span>
               </div>
               <div className="lp-pill-item">
-                <span className="lp-pill-icon">🎯</span>
+                <span className="lp-pill-icon"></span>
                 <span className="lp-pill-label">Complete</span>
                 <span className="lp-pill-sub">challenges</span>
               </div>
               <div className="lp-pill-item">
-                <span className="lp-pill-icon">🪙</span>
+                <span className="lp-pill-icon"></span>
                 <span className="lp-pill-label">Earn XP</span>
                 <span className="lp-pill-sub">and coins</span>
               </div>
               <div className="lp-pill-item">
-                <span className="lp-pill-icon">📈</span>
+                <span className="lp-pill-icon"></span>
                 <span className="lp-pill-label">Level up</span>
                 <span className="lp-pill-sub">your avatar</span>
               </div>
               <div className="lp-pill-item">
-                <span className="lp-pill-icon">🏆</span>
+                <span className="lp-pill-icon"></span>
                 <span className="lp-pill-label">Compete</span>
                 <span className="lp-pill-sub">with others</span>
               </div>
