@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import axios from 'axios';
 import AppStoreButtons from '../components/AppStoreButtons';
@@ -84,8 +83,6 @@ const ChallengesPreview = () => {
     : challenges.filter(c => c.exerciseType === activeCategory);
 
   return (
-    <>
-    {createPortal(<div className="challenges-fixed-bg" aria-hidden="true" />, document.body)}
     <div className="marketing-page challenges-preview">
       <div className="marketing-inner">
         <header className="marketing-hero">
@@ -173,7 +170,6 @@ const ChallengesPreview = () => {
         </div>
       </div>
     </div>
-    </>
   );
 };
 
