@@ -16,8 +16,6 @@ Fitness rewards platform. Users complete challenges and progression plans to ear
 
 Backend: `http://localhost:5001`. Copy `backend/appsettings.Development.json.example` to `appsettings.Development.json` if needed.
 
-Firebase web configuration is stored in `frontend/src/lib/firebase.ts`. Never commit Firebase service-account credentials or private environment values.
-
 ## License
 
 ISC
