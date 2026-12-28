@@ -21,7 +21,11 @@ interface Challenge {
   targetDistance?: number;
   targetDuration?: number;
   targetReps?: number;
-  reward: any;
+  reward: {
+    type: string;
+    value: string | number;
+    description: string;
+  };
   difficulty: string;
   isActive: boolean;
 }
@@ -511,7 +515,6 @@ const Admin = () => {
             </table>
             )}
             
-            {/* Edit User Modal */}
             {editingUser && (
               <div className="modal-overlay" onClick={() => setEditingUser(null)}>
                 <div className="modal-content" onClick={(e) => e.stopPropagation()}>
@@ -525,7 +528,6 @@ const Admin = () => {
               </div>
             )}
 
-            {/* Reward Modal */}
             {showRewardModal && (
               <div className="modal-overlay" onClick={() => setShowRewardModal(false)}>
                 <div className="modal-content" onClick={(e) => e.stopPropagation()}>
@@ -553,7 +555,6 @@ const Admin = () => {
 
       </div>
 
-      {/* Add Product Modal - Outside tabs, always available */}
       {showProductModal && (
         <div className="modal-overlay" onClick={() => setShowProductModal(false)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
@@ -574,7 +575,6 @@ const Admin = () => {
         </div>
       )}
 
-      {/* Add Challenge Modal - Outside tabs, always available */}
       {showChallengeModal && (
         <div className="modal-overlay" onClick={() => setShowChallengeModal(false)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
@@ -598,8 +598,11 @@ const Admin = () => {
   );
 };
 
-// Edit User Form Component
-const EditUserForm = ({ user, onSave, onCancel }: { user: User; onSave: (updates: any) => void; onCancel: () => void }) => {
+const EditUserForm = ({ user, onSave, onCancel }: {
+  user: User;
+  onSave: (updates: { name?: string; email?: string; points?: number }) => void;
+  onCancel: () => void;
+}) => {
   const [name, setName] = useState(user.name);
   const [email, setEmail] = useState(user.email);
   const [points, setPoints] = useState(user.points);
@@ -644,8 +647,7 @@ const EditUserForm = ({ user, onSave, onCancel }: { user: User; onSave: (updates
   );
 };
 
-// Add Product Form Component
-const AddProductForm = ({ onSave, onCancel }: { onSave: (product: any) => void; onCancel: () => void }) => {
+const AddProductForm = ({ onSave, onCancel }: { onSave: (product: Omit<Product, '_id'>) => void; onCancel: () => void }) => {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState('giftcard');
@@ -735,8 +737,7 @@ const AddProductForm = ({ onSave, onCancel }: { onSave: (product: any) => void; 
   );
 };
 
-// Add Challenge Form Component
-const AddChallengeForm = ({ onSave, onCancel }: { onSave: (challenge: any) => void; onCancel: () => void }) => {
+const AddChallengeForm = ({ onSave, onCancel }: { onSave: (challenge: Omit<Challenge, '_id'>) => void; onCancel: () => void }) => {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [exerciseType, setExerciseType] = useState('running');
@@ -818,7 +819,7 @@ const AddChallengeForm = ({ onSave, onCancel }: { onSave: (challenge: any) => vo
           <option value="hard">Hard</option>
         </select>
       </label>
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem' }}>
+      <div className="challenge-targets">
         <label>
           Target Distance (km):
           <input
