@@ -6,6 +6,7 @@ import {
   onAuthStateChanged,
   updateProfile,
   deleteUser,
+  User as FirebaseUser,
 } from 'firebase/auth';
 import { doc, getDoc, deleteDoc } from 'firebase/firestore';
 import { auth, db } from '../lib/firebase';
@@ -29,6 +30,7 @@ interface AuthContextType {
   logout: () => void;
   deleteAccount: () => Promise<void>;
   loading: boolean;
+  error: string | null;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -45,7 +47,9 @@ async function fetchUserProfile(uid: string, email: string, displayName: string 
   try {
     const profileSnap = await getDoc(doc(db, 'users', uid, 'profile_info', 'main'));
     if (profileSnap.exists()) username = profileSnap.data().username ?? undefined;
-  } catch {}
+  } catch {
+    throw new Error('Could not load your profile.');
+  }
 
   // Read level and totalXp from social_public/{uid} (readable by any signed-in user)
   let level = 1;
@@ -57,7 +61,9 @@ async function fetchUserProfile(uid: string, email: string, displayName: string 
       level = d.level ?? 1;
       totalXp = d.totalXp ?? 0;
     }
-  } catch {}
+  } catch {
+    throw new Error('Could not load your progression.');
+  }
 
   // Read coins/points from progress/main
   let points = 0;
@@ -66,7 +72,9 @@ async function fetchUserProfile(uid: string, email: string, displayName: string 
     if (progressSnap.exists()) {
       points = progressSnap.data().coinsBalance ?? 0;
     }
-  } catch {}
+  } catch {
+    throw new Error('Could not load your coins.');
+  }
 
   return {
     id: uid,
@@ -83,20 +91,29 @@ async function fetchUserProfile(uid: string, email: string, displayName: string 
 export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
-      if (firebaseUser) {
-        const profile = await fetchUserProfile(
-          firebaseUser.uid,
-          firebaseUser.email ?? '',
-          firebaseUser.displayName,
-        );
-        setUser(profile);
-      } else {
+      try {
+        if (firebaseUser) {
+          const profile = await fetchUserProfile(
+            firebaseUser.uid,
+            firebaseUser.email ?? '',
+            firebaseUser.displayName,
+          );
+          setUser(profile);
+          setError(null);
+        } else {
+          setUser(null);
+          setError(null);
+        }
+      } catch {
         setUser(null);
+        setError('Could not load your profile. Please try again.');
+      } finally {
+        setLoading(false);
       }
-      setLoading(false);
     });
     return unsub;
   }, []);
@@ -104,23 +121,30 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const login = async (email: string, password: string) => {
     try {
       await signInWithEmailAndPassword(auth, email, password);
+      setError(null);
     } catch {
       throw new Error('Invalid email or password.');
     }
   };
 
   const register = async (name: string, email: string, password: string, username: string) => {
+    let firebaseUser: FirebaseUser | null = null;
+
     try {
-      const { user: firebaseUser } = await createUserWithEmailAndPassword(auth, email, password);
+      const result = await createUserWithEmailAndPassword(auth, email, password);
+      firebaseUser = result.user;
       await updateProfile(firebaseUser, { displayName: name });
       const idToken = await firebaseUser.getIdToken();
 
       // Create profile via Cloudflare Function (bypasses ad-blocker blocking firestore.googleapis.com)
-      await fetch('/api/profile/username', {
+      const profileResponse = await fetch('/api/profile/username', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, idToken }),
       });
+      if (!profileResponse.ok) {
+        throw new Error('Profile setup failed. Please try again.');
+      }
 
       // onAuthStateChanged fires before updateProfile sets displayName, so user.name ends up as
       // the email. Override that here with the actual chosen username.
@@ -134,9 +158,19 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         level: 1,
         totalXp: 0,
       });
+      setError(null);
     } catch (err: any) {
       if (err.code === 'auth/email-already-in-use') throw new Error('An account with this email already exists.');
       if (err.code === 'auth/weak-password') throw new Error('Password must be at least 6 characters.');
+
+      if (firebaseUser) {
+        try {
+          await deleteUser(firebaseUser);
+        } catch {
+          throw new Error('Registration failed and the account could not be cleaned up. Please contact support.');
+        }
+      }
+
       throw new Error('Registration failed. Please try again.');
     }
   };
@@ -146,14 +180,12 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const deleteAccount = async () => {
     if (!auth.currentUser) throw new Error('Not logged in');
     const uid = auth.currentUser.uid;
-    try {
-      await deleteDoc(doc(db, 'users', uid, 'profile_info', 'main'));
-    } catch {}
+    await deleteDoc(doc(db, 'users', uid, 'profile_info', 'main'));
     await deleteUser(auth.currentUser);
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, deleteAccount, loading }}>
+    <AuthContext.Provider value={{ user, login, register, logout, deleteAccount, loading, error }}>
       {children}
     </AuthContext.Provider>
   );

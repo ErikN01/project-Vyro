@@ -50,11 +50,11 @@ const coinsForTaps = (taps: number): number => {
 };
 
 const ratingForTaps = (taps: number): string => {
-  if (taps >= 40) return '🔥 Unreal speed!';
-  if (taps >= 30) return '⚡ Super fast!';
-  if (taps >= 20) return '👍 Nice tapping!';
-  if (taps >= 12) return '😊 Keep it up!';
-  return '💪 Train those fingers!';
+  if (taps >= 40) return 'Unreal speed!';
+  if (taps >= 30) return 'Super fast!';
+  if (taps >= 20) return 'Nice tapping!';
+  if (taps >= 12) return 'Keep it up!';
+  return 'Train those fingers!';
 };
 
 const PlayDots = ({ used }: { used: number }) => (
@@ -168,7 +168,7 @@ const TapGame = () => {
     <div className="game-page">
       <div className="game-header">
         <Link to="/minigames" className="game-back">← Back to Minigames</Link>
-        <h1>👆 Tap Rush</h1>
+        <h1>Tap Rush</h1>
         <p>Tap as many times as you can in 5 seconds. Up to 30 coins per day.</p>
       </div>
 

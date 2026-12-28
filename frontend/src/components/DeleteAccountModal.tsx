@@ -36,7 +36,7 @@ export default function DeleteAccountModal({ onClose }: Props) {
     <div className="dam-overlay" onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div className="dam-modal" role="dialog" aria-modal="true" aria-labelledby="dam-title">
         <div className="dam-header">
-          <div className="dam-icon">⚠</div>
+          <div className="dam-icon">!</div>
           <h2 id="dam-title">Delete your account</h2>
           <p className="dam-subtitle">This action is permanent and cannot be undone.</p>
         </div>

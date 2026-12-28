@@ -19,29 +19,29 @@ export const levelTiers: LevelTier[] = [
 
 export const earnMethods = [
   {
-    icon: '🎯',
+    icon: '01',
     title: 'Complete challenges',
     body: 'Finish running, strength, cycling, and step goals to earn XP and coins in one go.',
   },
   {
-    icon: '🔥',
+    icon: '02',
     title: 'Keep your streak',
     body: 'Train on consecutive days to multiply your progress and unlock bonus coins.',
   },
   {
-    icon: '🎡',
+    icon: '03',
     title: 'Daily spin',
     body: 'Spin the wheel once a day inside the app for a chance to win coins and bonus rewards. Free users watch a short ad — Premium members spin for free.',
   },
   {
-    icon: '📈',
+    icon: '04',
     title: 'Level up with XP',
     body: 'XP raises your rank and unlocks emblems — your public proof of consistency.',
   },
 ];
 
 export const spendCategories = [
-  { icon: '🛍️', title: 'Shop rewards', body: 'Redeem coins for exclusive in-game items and cosmetics in the Vyro shop.' },
-  { icon: '🏅', title: 'Badges & emblems', body: 'Show off milestones on your profile and in the app.' },
-  { icon: '✨', title: 'Exclusive perks', body: 'Higher ranks unlock better shop items and elite challenges.' },
+  { icon: '01', title: 'Shop rewards', body: 'Redeem coins for exclusive in-game items and cosmetics in the Vyro shop.' },
+  { icon: '02', title: 'Badges & emblems', body: 'Show off milestones on your profile and in the app.' },
+  { icon: '03', title: 'Exclusive perks', body: 'Higher ranks unlock better shop items and elite challenges.' },
 ];

@@ -152,21 +152,21 @@ const Landing = () => {
           </p>
           <div className="lp-mini-list">
             <div className="lp-mini-item">
-              <span className="lp-mini-icon">⚡</span>
+              <span className="lp-mini-icon">01</span>
               <div>
                 <p className="lp-mini-name">Reaction Tap</p>
                 <p className="lp-mini-reward">Up to 50 coins</p>
               </div>
             </div>
             <div className="lp-mini-item">
-              <span className="lp-mini-icon">🧠</span>
+              <span className="lp-mini-icon">02</span>
               <div>
                 <p className="lp-mini-name">Memory Match</p>
                 <p className="lp-mini-reward">Up to 40 coins</p>
               </div>
             </div>
             <div className="lp-mini-item">
-              <span className="lp-mini-icon">👆</span>
+              <span className="lp-mini-icon">03</span>
               <div>
                 <p className="lp-mini-name">Tap Rush</p>
                 <p className="lp-mini-reward">Up to 30 coins</p>

@@ -128,7 +128,7 @@ const Profile = () => {
                 />
               ) : (
                 <div className="emblem-placeholder">
-                  <span className="emblem-placeholder-icon">🏅</span>
+                  <span className="emblem-placeholder-icon">V</span>
                   <span>{emblemName}</span>
                 </div>
               )}

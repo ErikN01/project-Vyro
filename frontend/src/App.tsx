@@ -3,7 +3,6 @@ import { useEffect } from 'react';
 import { AuthProvider } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import Landing from './pages/Landing';
-import Home from './pages/Home';
 import Register from './pages/Register';
 import Login from './pages/Login';
 import ForgotPassword from './pages/ForgotPassword';
@@ -41,7 +40,7 @@ function AppContent() {
       <main className="main-content">
             <Routes>
               <Route path="/" element={<Landing />} />
-              <Route path="/app" element={<Home />} />
+              <Route path="/app" element={<Navigate to="/" replace />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/about" element={<About />} />
               <Route path="/premium" element={<Premium />} />

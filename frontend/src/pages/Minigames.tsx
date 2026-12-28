@@ -6,7 +6,7 @@ import './Minigames.css';
 const GAMES = [
   {
     id: 'reaction',
-    emoji: '⚡',
+    icon: '01',
     title: 'Reaction Tap',
     description: 'Wait for the screen to turn green, then tap as fast as you can. The quicker you react, the more coins you earn.',
     maxCoins: 50,
@@ -15,7 +15,7 @@ const GAMES = [
   },
   {
     id: 'memory',
-    emoji: '🧠',
+    icon: '02',
     title: 'Memory Match',
     description: 'Flip cards to find matching pairs. Match all 6 pairs as fast as possible to maximise your coin reward.',
     maxCoins: 40,
@@ -24,7 +24,7 @@ const GAMES = [
   },
   {
     id: 'tap',
-    emoji: '👆',
+    icon: '03',
     title: 'Tap Rush',
     description: 'Tap as many times as you can in 5 seconds. More taps means more coins — how fast are you?',
     maxCoins: 30,
@@ -87,7 +87,7 @@ const Minigames = () => {
               className={`mg-card${maxedOut ? ' mg-card--done' : ''}`}
               style={{ '--game-color': game.color } as React.CSSProperties}
             >
-              <div className="mg-card-emoji">{game.emoji}</div>
+              <div className="mg-card-emoji">{game.icon}</div>
               <div className="mg-card-body">
                 <h2 className="mg-card-title">{game.title}</h2>
                 <p className="mg-card-desc">{game.description}</p>

@@ -40,22 +40,22 @@ const About = () => {
 
         <div className="about-highlights">
           <div className="about-highlight-card">
-            <div className="about-highlight-icon">🎯</div>
+            <div className="about-highlight-icon">01</div>
             <h3>Challenges</h3>
             <p>Daily and weekly fitness challenges that push you to do more.</p>
           </div>
           <div className="about-highlight-card">
-            <div className="about-highlight-icon">🪙</div>
+            <div className="about-highlight-icon">02</div>
             <h3>Coin rewards</h3>
             <p>Earn coins for completing workouts, challenges, and minigames.</p>
           </div>
           <div className="about-highlight-card">
-            <div className="about-highlight-icon">🎮</div>
+            <div className="about-highlight-icon">03</div>
             <h3>Minigames</h3>
             <p>Quick daily games — a fun way to earn bonus coins every day.</p>
           </div>
           <div className="about-highlight-card">
-            <div className="about-highlight-icon">📈</div>
+            <div className="about-highlight-icon">04</div>
             <h3>Progression</h3>
             <p>Level up over time and see your fitness journey grow.</p>
           </div>

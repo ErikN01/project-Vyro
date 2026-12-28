@@ -12,11 +12,11 @@ const PLAY_LIMIT = 5;
 const PREVIEW_SECONDS = 5;
 const PEEK_DURATION_MS = 5000;
 const PEEK_COIN_PENALTY = 7; // coins deducted per peek
-const EMOJIS = ['🏃', '🚴', '🏋️', '🤸', '🧘', '🏊'];
+const CARD_LABELS = ['Run', 'Bike', 'Lift', 'Stretch', 'Yoga', 'Swim'];
 
 interface Card {
   id: number;
-  emoji: string;
+  symbol: string;
   flipped: boolean;
   matched: boolean;
 }
@@ -33,9 +33,9 @@ const shuffle = <T,>(arr: T[]): T[] => {
 };
 
 const makeCards = (visible: boolean): Card[] =>
-  shuffle([...EMOJIS, ...EMOJIS].map((emoji, i) => ({
+  shuffle([...CARD_LABELS, ...CARD_LABELS].map((symbol, i) => ({
     id: i,
-    emoji,
+    symbol,
     flipped: visible,
     matched: false,
   })));
@@ -50,11 +50,11 @@ const coinsForGame = (secs: number, peeks: number): number =>
   Math.max(5, coinsForSeconds(secs) - peeks * PEEK_COIN_PENALTY);
 
 const ratingForSeconds = (secs: number): string => {
-  if (secs <= 15) return '🔥 Incredible memory!';
-  if (secs <= 25) return '⚡ Very fast!';
-  if (secs <= 40) return '👍 Nice work!';
-  if (secs <= 60) return '😊 Good effort!';
-  return '🧠 Keep training!';
+  if (secs <= 15) return 'Incredible memory!';
+  if (secs <= 25) return 'Very fast!';
+  if (secs <= 40) return 'Nice work!';
+  if (secs <= 60) return 'Good effort!';
+  return 'Keep training!';
 };
 
 const todayKey = () => new Date().toDateString();
@@ -200,7 +200,7 @@ const MemoryGame = () => {
     if (newFlipped.length === 2) {
       setLocked(true);
       const [a, b] = newFlipped;
-      if (updated[a].emoji === updated[b].emoji) {
+      if (updated[a].symbol === updated[b].symbol) {
         const withMatch = updated.map((c, i) =>
           i === a || i === b ? { ...c, matched: true } : c
         );
@@ -209,7 +209,7 @@ const MemoryGame = () => {
         setLocked(false);
         const newMatches = matches + 1;
         setMatches(newMatches);
-        if (newMatches === EMOJIS.length) {
+        if (newMatches === CARD_LABELS.length) {
           clearInterval(gameTimerRef.current!);
           setPhase('done');
         }
@@ -250,8 +250,7 @@ const MemoryGame = () => {
 
   useEffect(() => () => clearTimers(), []);
 
-  // Which emoji symbols have been fully matched
-  const matchedEmojis = new Set(cards.filter(c => c.matched).map(c => c.emoji));
+  const matchedSymbols = new Set(cards.filter(c => c.matched).map(c => c.symbol));
   const coins = coinsForGame(seconds, peeks);
   const currentPlaysLeft = PLAY_LIMIT - playCount;
 
@@ -259,7 +258,7 @@ const MemoryGame = () => {
     <div className="game-page">
       <div className="game-header">
         <Link to="/minigames" className="game-back">← Back to Minigames</Link>
-        <h1>🧠 Memory Match</h1>
+        <h1>Memory Match</h1>
         <p>Memorize the cards, then match all 6 pairs. Up to 40 coins per day.</p>
       </div>
 
@@ -308,14 +307,14 @@ const MemoryGame = () => {
           {/* Symbol legend */}
           <div className="memory-legend">
             <p className="memory-legend-title">Pairs</p>
-            {EMOJIS.map(emoji => {
-              const isMatched = matchedEmojis.has(emoji);
+            {CARD_LABELS.map(symbol => {
+              const isMatched = matchedSymbols.has(symbol);
               return (
                 <div
-                  key={emoji}
+                  key={symbol}
                   className={`memory-legend-item${isMatched ? ' memory-legend-item--matched' : ''}`}
                 >
-                  <span className="memory-legend-emoji">{emoji}</span>
+                  <span className="memory-legend-symbol">{symbol}</span>
                   {isMatched
                     ? <span className="memory-legend-check">✓</span>
                     : <span className="memory-legend-placeholder" />
@@ -329,15 +328,15 @@ const MemoryGame = () => {
           <div className="memory-game-area">
             {phase === 'playing' && (
               <div className="memory-stats">
-                <span>⏱ {seconds}s</span>
-                <span>✓ {matches} / {EMOJIS.length}</span>
+                <span>{seconds}s</span>
+                <span>✓ {matches} / {CARD_LABELS.length}</span>
                 <span className="memory-stats-coins">~{coins} coins</span>
               </div>
             )}
             {phase === 'done' && (
               <div className="memory-stats">
-                <span>⏱ {seconds}s</span>
-                <span>✓ {EMOJIS.length} / {EMOJIS.length}</span>
+                <span>{seconds}s</span>
+                <span>✓ {CARD_LABELS.length} / {CARD_LABELS.length}</span>
               </div>
             )}
 
@@ -355,12 +354,12 @@ const MemoryGame = () => {
                   onClick={() => flipCard(idx)}
                   role="button"
                   tabIndex={0}
-                  aria-label={card.flipped || card.matched ? card.emoji : 'Hidden card'}
+                  aria-label={card.flipped || card.matched ? card.symbol : 'Hidden card'}
                   onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && flipCard(idx)}
                 >
                   <div className="memory-card-inner">
                     <div className="memory-card-back">?</div>
-                    <div className="memory-card-front">{card.emoji}</div>
+                    <div className="memory-card-front">{card.symbol}</div>
                   </div>
                 </div>
               ))}
@@ -374,7 +373,7 @@ const MemoryGame = () => {
                   onClick={handlePeek}
                   disabled={isPeeking || locked}
                 >
-                  {isPeeking ? '👁 Peeking...' : '👁 Peek'}
+                  {isPeeking ? 'Peeking...' : 'Peek'}
                 </button>
                 {peeks > 0 && (
                   <span className="memory-peek-penalty">
@@ -390,7 +389,7 @@ const MemoryGame = () => {
             {/* Done result */}
             {phase === 'done' && (
               <div className="game-result">
-                <h2>🎉 All matched!</h2>
+                <h2>All matched!</h2>
                 <p className="game-result-time">
                   Time: {seconds}s{peeks > 0 ? ` · ${peeks} peek${peeks !== 1 ? 's' : ''}` : ''}
                 </p>

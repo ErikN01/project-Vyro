@@ -21,7 +21,7 @@ const RewardsPreview = () => {
 
         <section className="rewards-dual">
           <div className="rewards-dual-card">
-            <span className="rewards-dual-icon">⚡</span>
+            <span className="rewards-dual-icon">XP</span>
             <h2>XP — your rank</h2>
             <p>
               XP tracks long-term progress. Level up to unlock emblems on your

@@ -4,8 +4,9 @@ Fitness rewards platform. Users complete challenges and progression plans to ear
 
 ## Stack
 
-- **Backend:** .NET 8, MongoDB, JWT
-- **Frontend:** React, TypeScript, Vite
+- **Website:** React, TypeScript, Vite
+- **Authentication and profile data:** Firebase Authentication and Firestore
+- **Backend API:** .NET 8, MongoDB, JWT
 
 ## Run locally
 
@@ -13,7 +14,9 @@ Fitness rewards platform. Users complete challenges and progression plans to ear
 2. **Frontend:** `cd frontend` → `npm install` → `npm run dev`
 3. Open `http://localhost:3000`
 
-Backend: `http://localhost:5000`. Copy `backend/appsettings.Development.json.example` to `appsettings.Development.json` if needed.
+Backend: `http://localhost:5001`. Copy `backend/appsettings.Development.json.example` to `appsettings.Development.json` if needed.
+
+Firebase configuration is stored in `frontend/src/lib/firebase.ts`. Keep service credentials and private environment values out of Git.
 
 ## License
 

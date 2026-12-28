@@ -51,11 +51,11 @@ const coinsForMs = (ms: number): number => {
 };
 
 const ratingForMs = (ms: number): string => {
-  if (ms < 200) return '🔥 Insane!';
-  if (ms < 280) return '⚡ Lightning fast!';
-  if (ms < 400) return '👍 Nice reaction!';
-  if (ms < 600) return '😊 Not bad!';
-  return '🐢 Keep practicing!';
+  if (ms < 200) return 'Insane!';
+  if (ms < 280) return 'Lightning fast!';
+  if (ms < 400) return 'Nice reaction!';
+  if (ms < 600) return 'Not bad!';
+  return 'Keep practicing!';
 };
 
 // ── Play-count dots UI ────────────────────────────────────────────────────────
@@ -145,7 +145,7 @@ const ReactionGame = () => {
     <div className="game-page">
       <div className="game-header">
         <Link to="/minigames" className="game-back">← Back to Minigames</Link>
-        <h1>⚡ Reaction Tap</h1>
+        <h1>Reaction Tap</h1>
         <p>Tap the moment the screen turns green. Up to 50 coins per day.</p>
       </div>
 
@@ -192,7 +192,7 @@ const ReactionGame = () => {
 
         {phase === 'early' && (
           <div className="reaction-content">
-            <p className="reaction-early-msg">Too early! 🚨</p>
+            <p className="reaction-early-msg">Too early!</p>
             {currentPlaysLeft > 0 ? (
               <button
                 className="btn btn-primary"

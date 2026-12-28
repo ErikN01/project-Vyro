@@ -26,17 +26,17 @@ const Home = () => {
 
       <div className="features">
         <div className="feature-card">
-          <div className="feature-icon">🎯</div>
+          <div className="feature-icon">01</div>
           <h3>Challenges</h3>
           <p>Take on fitness challenges like running 10km and earn points, badges, and exclusive rewards!</p>
         </div>
         <div className="feature-card">
-          <div className="feature-icon">🎡</div>
+          <div className="feature-icon">02</div>
           <h3>Daily spin</h3>
           <p>Spin the wheel once a day to win coins and bonus rewards. Premium members spin free — others watch a short ad.</p>
         </div>
         <div className="feature-card">
-          <div className="feature-icon">🏆</div>
+          <div className="feature-icon">03</div>
           <h3>Rewards</h3>
           <p>Earn points and badges as you complete challenges and reach your goals.</p>
         </div>
